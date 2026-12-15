@@ -115,6 +115,7 @@ Ogni comando di `strumenti/` risponde a `--help` e dice a cosa serve e come si u
 | --- | --- |
 | `npm run genera` | ricompone `generato/` da `edizione/` e dai moduli accesi |
 | `npm run moduli` | elenca i moduli accesi, spenti o in attesa di dipendenze |
+| `npm run nuova-edizione` | procedura guidata: fa le domande in italiano e scrive `edizione/edizione.yaml`, `edizione/firebase.yaml` e `.firebaserc` |
 | `npx tsx strumenti/importa-iscritti.ts --progetto prod --file lista.xlsx` | importa gli iscritti (prima solo anteprima, poi `--conferma`) |
 | `npx tsx strumenti/aggiungi-iscritti.ts …` | aggiunge persone senza togliere nessuno |
 | `npx tsx strumenti/converti-riassunto.ts …` | prepara la lista unica per l'import dal «Riassunto iscrizioni» |

@@ -3,6 +3,7 @@
 // edizione/edizione.yaml, edizione/firebase.yaml e .firebaserc. Si può anche dare tutto da riga di comando,
 // per esempio:  npm run nuova-edizione -- --nome="PN Bologna" --sigla=PN --inizio=2027-12-10 ... --conferma
 // Non tocca nient'altro: moduli, testi e grafica si cambiano dopo (docs/NUOVA-EDIZIONE.md).
+import "./lib/aiuto.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
