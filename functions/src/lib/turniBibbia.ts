@@ -6,22 +6,21 @@
 // Scheda «Spiegazioni»: GIORNO | TURNO | COSA FARE | ORARIO | CHI → la descrizione di ogni turno.
 // «Turni navette» e «Ritiri» (solo luogo e note) si leggono in turniAltriFogli.ts (dei partecipanti sotto le corse non si legge nulla).
 import { chiaveNome, indicePersone, trovaPersona, type Alias, type Persona } from "./nomi.js";
-import { compatto, idTurno, type Turno } from "./turni.js";
+import { compatto, giornoDeiTurni, idTurno, type Turno } from "./turni.js";
 
 export type FoglioBibbia = { nome: string; righe: string[][]; unioni: string[] };
 // descrizione/luogo/note: già decisi da chi crea il blocco (navette, ritiri); se mancano la descrizione viene da «Spiegazioni»
 export type Blocco = { scheda: string; giornoScheda: string; giorno: string; inizio: string; fine: string; etichetta: string; nome: string; riga: number; descrizione?: string; luogo?: string; note?: string };
 export type Spiegazione = { giorno: string; turno: string; cosaFare: string; orario: string; chi: string };
 
-const ANNO_MESE = "2026-12";
 const pulito = (v: unknown) => compatto(v).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-/** «Venerdì 11», «VENERDÌ 11» → "2026-12-11"; null se non è un giorno della settimana con il numero. */
+/** «Venerdì 11», «VENERDÌ 11» → "AAAA-MM-11" (la data dei turni con quel numero); null se non è un giorno dei turni. */
 export const dataDaGiorno = (testo: string): string | null => {
   const m = /^(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\s+(\d{1,2})$/.exec(pulito(testo));
-  return m ? `${ANNO_MESE}-${m[2]!.padStart(2, "0")}` : null;
+  return m ? giornoDeiTurni(Number(m[2])) : null;
 };
-/** Il giorno scritto dentro un titolo («TURNI NAVETTE – SABATO 12 DICEMBRE» → "2026-12-12"). */
+/** Il giorno scritto dentro un titolo («TURNI NAVETTE – SABATO 12 DICEMBRE» → la data di quel sabato). */
 export const giornoNelTesto = (testo: string): string | null => {
   const m = /(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\s+(\d{1,2})\b/.exec(pulito(testo));
   return m ? dataDaGiorno(`${m[1]} ${m[2]}`) : null;
@@ -131,7 +130,7 @@ export type TurniCalcolati = {
   turni: (Turno & { id: string })[];
   nonAbbinati: string[];                          // nomi della griglia che non sono tra gli iscritti OC/Staff
   ambigui: { nome: string; uids: string[] }[];    // omonimi: si sceglie con --alias "Nome=email"
-  senzaDescrizione: string[];                     // «2026-12-11 COFFEE BREAK»
+  senzaDescrizione: string[];                     // «AAAA-MM-GG COFFEE BREAK»
 };
 
 /** Blocchi → turni (un documento per giorno, orario e attività, con tutte le sue persone). */
@@ -170,7 +169,7 @@ export const calcolaTurni = (blocchi: readonly Blocco[], spiegazioni: readonly S
 /** Persone con due turni nello stesso momento (segno di un errore nel file o nella lettura): «Nome: 12/12 21:00–22:00 A ↔ 21:30–22:15 B». */
 export const sovrapposizioni = (turni: readonly Pick<Turno, "giorno" | "inizio" | "fine" | "attivita" | "persone" | "nomi">[]): string[] => {
   const assoluti = (t: (typeof turni)[number]) => {
-    const giorni = Math.round((Date.parse(`${t.giorno}T12:00:00Z`) - Date.parse("2026-12-01T12:00:00Z")) / 864e5);
+    const giorni = Math.round((Date.parse(`${t.giorno}T12:00:00Z`) - Date.parse("2000-01-01T12:00:00Z")) / 864e5);
     const da = giorni * 1440 + minutiDa(t.inizio)!, a0 = giorni * 1440 + minutiDa(t.fine)!;
     return { da, a: a0 <= da ? a0 + 1440 : a0 };
   };

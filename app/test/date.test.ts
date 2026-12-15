@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dataInFuso, formattaPeriodo, giorniEvento, oraLocale, oraLocaleIn } from "../src/lib/date";
+import { dataInFuso, formattaPeriodo, giorniEvento, giorniIntorno, oraLocale, oraLocaleIn } from "../src/lib/date";
 import { EDIZIONE } from "../src/lib/edizione";
 
 describe("date dell'edizione", () => {
@@ -35,5 +35,12 @@ describe("periodo leggibile dell'edizione", () => {
     expect(formattaPeriodo("2027-11-30", "2027-12-02").it).toBe("30 novembre–2 dicembre 2027");
     expect(formattaPeriodo("2027-12-31", "2028-01-02").en).toBe("31 December 2027–2 January 2028");
     expect(formattaPeriodo("2027-12-10", "2027-12-10").it).toBe("10 dicembre 2027");
+  });
+  it("giorniIntorno aggiunge i giorni prima e dopo l'evento", () => {
+    const evento = giorniEvento();
+    const intorno = giorniIntorno(2, 1);
+    expect(intorno).toHaveLength(evento.length + 3);
+    expect(intorno.slice(2, 2 + evento.length)).toEqual(evento);
+    expect(giorniIntorno(0, 0)).toEqual(evento);
   });
 });

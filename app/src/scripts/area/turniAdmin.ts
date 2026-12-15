@@ -3,11 +3,17 @@
 // Parla solo con la callable turniGestione (functions/src/turniGestione.ts), che ricontrolla il ruolo.
 import { httpsCallable } from "firebase/functions";
 import { functions } from "../../lib/firebase";
+import { giorniIntorno } from "../../lib/date";
 import { calendarioTurni, serataDi } from "../turni";
 
 type Turno = { id: string; giorno: string; inizio: string; fine: string; attivita: string; descrizione?: string; luogo?: string; note?: string; persone: string[]; nomi?: string[]; origine?: string };
 type Persona = { uid: string; nome: string; categoria: string };
-const GIORNI: [string, string][] = [["2026-12-09", "Mer 9"], ["2026-12-10", "Gio 10"], ["2026-12-11", "Ven 11"], ["2026-12-12", "Sab 12"], ["2026-12-13", "Dom 13"], ["2026-12-14", "Lun 14"]];
+// I giorni dei turni (dai due prima al giorno dopo l'evento), con il nome breve: «Mer 9».
+const NOME_GIORNO = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", timeZone: "UTC" });
+const GIORNI: [string, string][] = giorniIntorno(2, 1).map((g) => {
+  const nome = NOME_GIORNO.format(new Date(`${g}T12:00:00Z`));
+  return [g, nome.charAt(0).toUpperCase() + nome.slice(1)];
+});
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const chiama = async <T,>(dati: Record<string, unknown>): Promise<T> => (await httpsCallable(functions, "turniGestione")(dati)).data as T;
 const motivo = (e: unknown) => { const c = (e as { code?: string; message?: string }); return c.code?.endsWith("permission-denied") ? "Non hai i permessi per questa operazione." : c.code?.endsWith("invalid-argument") || c.code?.endsWith("not-found") ? String(c.message).replace(/\s*\[\d+\]$/, "") : "Operazione non riuscita: riprova tra poco."; };

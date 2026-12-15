@@ -1,9 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import writeXlsxFile from "write-excel-file/node";
 import { leggiUnioniExcel } from "../src/lib/excelUnioni.js";
 import { leggiFogliExcel } from "../src/lib/roomingExcel.js";
 import { calcolaTurni, dataDaGiorno, descrizioneDi, leggiGriglia, leggiSpiegazioni, type FoglioBibbia } from "../src/lib/turniBibbia.js";
 import { idTurno } from "../src/lib/turni.js";
+
+// I fogli di prova sono quelli del 2026 (11–13 dicembre): i giorni dei turni vengono dall'edizione, quindi la si fissa qui.
+vi.mock("../src/lib/edizione.js", () => ({ EDIZIONE: { inizio: "2026-12-11", fine: "2026-12-13", fuso: "Europe/Rome" } }));
 
 // Nomi inventati: nessun dato vero nella repo.
 type Cella = { value: string; columnSpan?: number } | null;

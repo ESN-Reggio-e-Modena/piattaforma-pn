@@ -1,6 +1,9 @@
 // Turni OC/Staff nell'area (R18): li scrive l'import della Bibbia (strumenti/importa-turni.ts) o il pannello (turniGestione).
 // Qui solo la logica pura per mostrarli: per giorno, con quello in corso e il prossimo in evidenza e i finiti in fondo.
 
+import { giorniEvento } from "../lib/date";
+import { EDIZIONE } from "../lib/edizione";
+
 export type Turno = {
   giorno: string; inizio: string; fine: string; attivita: string; descrizione?: string; luogo?: string; note?: string;
   persone: string[]; nomi?: string[];
@@ -9,8 +12,8 @@ export type Stato = "finito" | "inCorso" | "futuro";
 type Base = Pick<Turno, "giorno" | "inizio" | "fine">;
 
 const giornoDopo = (g: string) => new Date(Date.parse(`${g}T12:00:00Z`) + 864e5).toISOString().slice(0, 10);
-/** "2026-12-12 10:30" nell'ora di Roma. */
-export const romaOra = (adesso: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short" }).format(adesso);
+/** "AAAA-MM-GG HH:MM" nell'ora dell'edizione. */
+export const romaOra = (adesso: Date) => new Intl.DateTimeFormat("sv-SE", { timeZone: EDIZIONE.fuso, dateStyle: "short", timeStyle: "short" }).format(adesso);
 /** Fine vera del turno: se finisce prima di quando comincia (23:00–01:00) è il giorno dopo. */
 const fineDi = (t: Base) => `${t.fine > t.inizio ? t.giorno : giornoDopo(t.giorno)} ${t.fine}`;
 /** La sera a cui appartiene il turno: quelli che cominciano prima delle 6 sono della notte prima (nella Bibbia stanno nella scheda del giorno prima). */
@@ -40,12 +43,12 @@ export const raggruppaTurni = <T extends Base>(turni: readonly T[], adesso: Date
 export const colleghi = (t: Pick<Turno, "persone" | "nomi">, mioUid: string): string[] =>
   (t.nomi ?? []).filter((n, i) => n && t.persone[i] !== mioUid);
 
-/** I tre giorni della PN, per il calendario dei turni. */
-export const GIORNI_PN = ["2026-12-11", "2026-12-12", "2026-12-13"] as const;
+/** I giorni dell'edizione, per il calendario dei turni. */
+export const GIORNI_PN: readonly string[] = giorniEvento();
 const minuti = (h: string) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5));
 export type Blocco<T> = { turno: T; da: number; a: number; corsia: number; corsie: number };
 export type Calendario<T> = { da: number; a: number; giorni: { giorno: string; blocchi: Blocco<T>[] }[] };
-/** Calendario dei miei turni nei tre giorni: ogni turno è un blocco con inizio e fine in minuti dalla mezzanotte della sua serata
+/** Calendario dei miei turni nei giorni dell'edizione: ogni turno è un blocco con inizio e fine in minuti dalla mezzanotte della sua serata
  *  (un turno dopo mezzanotte sta con la sera prima, oltre le 24:00); turni sovrapposti si affiancano in corsie. null se non ce ne sono. */
 export const calendarioTurni = <T extends Pick<Turno, "giorno" | "inizio" | "fine">>(turni: readonly T[], giornate: readonly string[] = GIORNI_PN): Calendario<T> | null => {
   const giorni = giornate.map((giorno) => {

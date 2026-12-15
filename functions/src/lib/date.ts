@@ -43,9 +43,14 @@ export const oraLocaleIn = (fuso: string, giorno: string, ora: string): Date => 
 export const oraLocale = (giorno: string, ora: string): Date => oraLocaleIn(EDIZIONE.fuso, giorno, ora);
 
 /** Tutti i giorni dell'edizione, da inizio a fine. */
-export const giorniEvento = (): string[] => {
+export const giorniEvento = (): string[] => giorniIntorno(0, 0);
+
+/** I giorni da `prima` giorni prima dell'inizio a `dopo` giorni dopo la fine dell'edizione (per esempio i giorni dei turni). */
+export const giorniIntorno = (prima: number, dopo: number): string[] => {
   const inizio = new Date(`${EDIZIONE.inizio}T12:00:00Z`);
+  inizio.setUTCDate(inizio.getUTCDate() - prima);
   const fine = new Date(`${EDIZIONE.fine}T12:00:00Z`);
+  fine.setUTCDate(fine.getUTCDate() + dopo);
   const giorni: string[] = [];
   for (const d = new Date(inizio); d <= fine; d.setUTCDate(d.getUTCDate() + 1)) {
     giorni.push(d.toISOString().slice(0, 10));

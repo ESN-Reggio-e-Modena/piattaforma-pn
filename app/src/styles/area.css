@@ -810,7 +810,7 @@ html.flappy-aperto { overflow: hidden; }
 @media (min-width: 560px) { #sez-survival .sv-titolo { justify-self: center !important; text-align: center !important; } #sez-survival .ar-card > p { text-align: center !important; } }
 
 
-/* In fondo all'area: i social di ESN MoRe e la riga finale, con i pulsanti dei colori dell'area (blu, rosso o giallo) */
+/* In fondo all'area: i social di chi organizza e la riga finale, con i pulsanti dei colori dell'area (blu, rosso o giallo) */
 .ar-fine { display: grid; justify-items: center; gap: 14px; margin: clamp(30px, 5vw, 48px) auto 10px; padding-top: 22px; border-top: 1px solid rgba(70, 45, 20, 0.15); max-width: 760px; text-align: center; }
 .ar-fine .fine { margin: 0; font-size: 0.85rem; color: var(--inchiostro); }
 .ar-fine .social a { background: var(--btn, var(--blu)); color: var(--btn-testo, #fff); }

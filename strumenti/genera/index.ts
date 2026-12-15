@@ -86,6 +86,8 @@ export const genera = (o: OpzioniGenera = {}): EsitoGenera => {
   writeFileSync(join(generato, "sito.generato.ts"), sitoGenerato);
   writeFileSync(join(generato, "moduli-clienti.generati.ts"), clientiGenerati);
   writeFileSync(join(radice, "functions", "src", "lib", "import.generato.ts"), importGenerato);
+  // Anche la cartella functions/ della radice (che gli strumenti da terminale importano) ha bisogno delle costanti dell'edizione.
+  cpSync(join(generato, "edizione.generata.ts"), join(radice, "functions", "src", "lib", "edizione.generata.ts"));
   assemblaFunctions({ radice, moduli, uscita: join(generato, "functions") });
   cpSync(join(generato, "edizione.generata.ts"), join(generato, "functions", "src", "lib", "edizione.generata.ts"));
   scriviRegistroApp({ registro, uscita: join(generato, "registro-app.mjs") });

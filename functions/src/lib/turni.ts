@@ -1,12 +1,17 @@
 // Turni di OC e Staff (R18): forma del documento `turni/{id}` e controlli comuni a import (strumenti/importa-turni.ts)
 // e pannello (callable turniGestione). Logica pura, senza Firebase.
 import { createHash } from "node:crypto";
+import { giorniIntorno } from "./date.js";
 
-/** Giorni in cui OC e Staff hanno turni: dal mercoledì prima al lunedì dopo la PN. */
-export const GIORNI_TURNI = ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"] as const;
+/** Giorni in cui OC e Staff hanno turni: dai due giorni prima al giorno dopo l'evento (le date stanno in edizione/edizione.yaml). */
+export const GIORNI_TURNI: readonly string[] = giorniIntorno(2, 1);
+
+/** La data dei turni con quel numero di giorno (e di mese, se lo si sa); null se non cade nei giorni dei turni. */
+export const giornoDeiTurni = (giorno: number, mese?: number): string | null =>
+  GIORNI_TURNI.find((g) => Number(g.slice(8)) === giorno && (mese === undefined || Number(g.slice(5, 7)) === mese)) ?? null;
 
 export type Turno = {
-  giorno: string;          // "2026-12-12" (data di inizio: un turno 23:00–01:00 resta sul giorno in cui comincia)
+  giorno: string;          // "AAAA-MM-GG" (data di inizio: un turno 23:00–01:00 resta sul giorno in cui comincia)
   inizio: string;          // "HH:MM"
   fine: string;            // "HH:MM"; minore di inizio = finisce dopo mezzanotte
   attivita: string;        // l'etichetta della griglia, es. «COFFEE BREAK»

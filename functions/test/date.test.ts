@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dataInFuso, giorniEvento, oraLocale, oraLocaleIn } from "../src/lib/date.js";
+import { dataInFuso, giorniEvento, giorniIntorno, oraLocale, oraLocaleIn } from "../src/lib/date.js";
 import { EDIZIONE } from "../src/lib/edizione.js";
 
 describe("date dell'edizione", () => {
@@ -21,5 +21,12 @@ describe("date dell'edizione", () => {
   });
   it("calcola la data civile nel fuso dell'edizione", () => {
     expect(dataInFuso(new Date(`${EDIZIONE.inizio}T23:30:00Z`))).toBe(giorniEvento()[1]);
+  });
+  it("giorniIntorno aggiunge i giorni prima e dopo l'evento", () => {
+    const evento = giorniEvento();
+    const intorno = giorniIntorno(2, 1);
+    expect(intorno).toHaveLength(evento.length + 3);
+    expect(intorno.slice(2, 2 + evento.length)).toEqual(evento);
+    expect(giorniIntorno(0, 0)).toEqual(evento);
   });
 });
