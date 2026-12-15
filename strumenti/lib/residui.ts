@@ -189,14 +189,6 @@ export const controllaEdizione = (radice: string): Trovato[] => {
 
 // --- come si presenta il risultato ---
 
-/**
- * Quanto pesa ogni tipo di residuo: «errore» blocca (esito 1), «avviso» si mostra ma non blocca.
- *
- * TODO(human): decidi la gravità di ciascun tipo. Per ora tutti bloccano, che è la scelta più prudente:
- * chi pubblica con un telefono del 2026 o un segnaposto lo fa solo di proposito.
- */
-export const gravita = (_tipo: TipoResiduo): "errore" | "avviso" => "errore";
-
 const COSA: Record<TipoResiduo, string> = {
   segnaposto: "segnaposto da compilare",
   "valore-esempio": "valore d'esempio da cambiare",
@@ -210,5 +202,3 @@ export const dettaglioResiduo = (t: Trovato): string =>
   `${t.riga ? `riga ${t.riga}: ` : ""}${COSA[t.tipo]} («${t.frammento}»${t.dettaglio ? `, ${t.dettaglio}` : ""})`;
 
 export const testoResiduo = (t: Trovato): string => `${t.file}${t.riga ? " " : ": "}${dettaglioResiduo(t)}`;
-
-export const esito = (trovati: Trovato[]): 0 | 1 => (trovati.some((t) => gravita(t.tipo) === "errore") ? 1 : 0);

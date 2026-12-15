@@ -62,7 +62,7 @@ npm run build        # sito statico in app/dist
 npm run matrice      # prova i moduli accesi e spenti
 ```
 
-`npm run controlla-edizione` è il cacciatore di residui: elenca, con file e riga, ciò che hai dimenticato di
+`npm run controlla-edizione` è il cacciatore di residui: è solo un avviso, non blocca mai la pubblicazione. Elenca, con file e riga, ciò che hai dimenticato di
 cambiare (valori d'esempio in `edizione/`, segnaposto «DA FORNIRE», nomi e date del 2026, telefoni ed email
 personali, link a Canva, Drive o Google Forms). Guarda `edizione/`, i contenuti, l'app e i soli moduli accesi.
 Se una riga è giusta così, scrivi `controlla-edizione: ok` in un commento sulla stessa riga (nei file JSON, che

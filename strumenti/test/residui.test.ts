@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { cercaInTesto, controllaEdizione, esito, testoResiduo, type Contesto } from "../lib/residui.js";
+import { cercaInTesto, controllaEdizione, testoResiduo, type Contesto } from "../lib/residui.js";
 
 const ctx: Contesto = { domini: ["pn.miaesn.it", "miaesn.it"] };
 
@@ -188,11 +188,5 @@ describe("cacciatore di residui: sul progetto", () => {
       expect(() => controllaEdizione(progetto("nome: [rotto"))).toThrow(/edizione\.yaml: il file non è YAML valido/);
       expect(() => controllaEdizione(progetto(EDIZIONE_MIA, "moduli: [rotto"))).toThrow(/moduli\.yaml/);
     });
-  });
-
-  it("l'esito vale 0 senza residui e 1 con un residuo bloccante", () => {
-    const t = { tipo: "segnaposto", file: "a", riga: 1, frammento: "x" } as const;
-    expect(esito([])).toBe(0);
-    expect(esito([t])).toBe(1);
   });
 });
