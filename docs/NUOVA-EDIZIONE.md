@@ -55,11 +55,17 @@ quali sono accesi, spenti o in attesa di dipendenze.
 
 ```bash
 npm run valida       # testi, email, link e chiavi dei contenuti
+npm run controlla-edizione  # residui: valori d'esempio, segnaposto, nomi e link del 2026
 npm run tipi         # controllo dei tipi
 npm test             # test completi con gli emulatori Firebase (serve Java 21)
 npm run build        # sito statico in app/dist
 npm run matrice      # prova i moduli accesi e spenti
 ```
+
+`npm run controlla-edizione` è il cacciatore di residui: elenca, con file e riga, ciò che hai dimenticato di
+cambiare (valori d'esempio in `edizione/`, segnaposto «DA FORNIRE», nomi e date del 2026, telefoni ed email
+personali, link a Canva, Drive o Google Forms). Guarda `edizione/`, i contenuti, l'app e i soli moduli accesi.
+Se una riga è giusta così, scrivi `controlla-edizione: ok` in un commento sulla stessa riga.
 
 Per lo sviluppo locale con gli emulatori e il sito in continua ricarica c'è `npm run dev`.
 

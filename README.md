@@ -27,6 +27,7 @@ npm --prefix firebase/test install
 
 ```bash
 npm run valida      # validatore dei contenuti
+npm run controlla-edizione # cerca i residui di un'altra edizione (valori d'esempio, nomi e link del 2026)
 npm run tipi        # controllo dei tipi
 npm run test:veloci # test senza emulatori
 npm test            # test completi (emulatori Firebase, Java 21)
