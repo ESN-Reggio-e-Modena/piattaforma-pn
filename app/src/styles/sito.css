@@ -2,7 +2,7 @@
 /* Layout: tutto centrato, fasce a tutta larghezza sul marmo (crema / blu / marmo / rosso).
    Testi in doppia lingua (.it / .en). Torre, canarini e cuori si muovono con lo scorrimento. */
 :root {
-  --display: "TAN Harmoni", "Bodoni Moda", "Didot", Georgia, serif;
+  --display: "Bodoni Moda", "Didot", Georgia, serif;
   --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --wrap: 1160px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -10,7 +10,6 @@
 }
 html[data-lang="en"] .it, html:not([data-lang="en"]) .en { display: none !important; }
 
-@font-face { font-family: "TAN Harmoni"; src: url("/font/harmoni.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }

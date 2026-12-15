@@ -906,12 +906,12 @@ html.flappy-aperto { overflow: hidden; }
 .conto-area.cd-fine { flex-direction: column-reverse; }
 .conto-area.cd-fine .label { margin-bottom: 2px; }
 
-/* Biglietto del buffet (Social Programme di sabato): la grafica originale nera e rossa, uguale in tutte le aree, senza il nome; il nome si scrive sopra in TAN Harmoni. */
+/* Biglietto del buffet (Social Programme di sabato): la grafica originale nera e rossa, uguale in tutte le aree, senza il nome; il nome si scrive sopra nel font di titolo dell'edizione. */
 .biglietto { position: relative; container-type: inline-size; width: 100%; max-width: 560px; margin: 16px auto 0; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 16px rgba(70, 45, 20, 0.18); }
 .biglietto[hidden] { display: none; }
 .biglietto img { display: block; width: 100%; height: auto; }
 .biglietto[role="button"] { cursor: zoom-in; }
-.biglietto-nome { position: absolute; left: 2.1%; top: 66.5%; translate: 0 -50%; font-family: "TAN Harmoni", var(--display); font-size: 4cqw; line-height: 1.1; color: #fff; text-transform: uppercase; white-space: nowrap; }
+.biglietto-nome { position: absolute; left: 2.1%; top: 66.5%; translate: 0 -50%; font-family: var(--display); font-size: 4cqw; line-height: 1.1; color: #fff; text-transform: uppercase; white-space: nowrap; }
 .biglietto-nota { font-size: 0.9rem; line-height: 1.4; max-width: 34em; }
 .biglietto-nota[hidden] { display: none; }
 
@@ -1169,8 +1169,8 @@ button.cal-turno.in-corso { color: #fff; }
 /* «Cene» più grande degli altri titoli della sezione */
 #sez-alloggi-oc .turni-giorno.titolo-cene { font-size: 2.2rem; }
 
-/* Pack Fee Feste sotto il nome: titolo in TAN Harmoni, nel giallo del nome, e «Comprende» più grande */
-#riservata #contenuto .ar-profilo.c-giallo .ar-pacchetti b { font-family: "TAN Harmoni", var(--display); font-weight: 400; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; color: var(--txt); text-shadow: 0 1px 0 rgba(150, 105, 0, 0.35); letter-spacing: 0.01em; }
+/* Pack Fee Feste sotto il nome: titolo nel font di titolo, nel giallo del nome, e «Comprende» più grande */
+#riservata #contenuto .ar-profilo.c-giallo .ar-pacchetti b { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; color: var(--txt); text-shadow: 0 1px 0 rgba(150, 105, 0, 0.35); letter-spacing: 0.01em; }
 .ar-profilo.c-giallo .ar-pacchetti small { display: block; margin-top: 0.3em; font-size: 1.15rem; line-height: 1.4; }
 .ar-profilo.c-giallo .ar-pacchetti ul { list-style: disc; text-align: left; display: inline-block; margin: 0.3em 0 0; padding-left: 1.3em; font-size: 1.15rem; line-height: 1.45; }
 .ar-profilo.c-giallo .ar-pacchetti li { margin: 0.2em 0; }

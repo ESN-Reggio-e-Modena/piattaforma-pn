@@ -123,7 +123,7 @@ Ogni modulo è un tema (una scena, l'audio, le regole, la piantina…) e ha una 
 ### Quale file aprire
 
 - Una **scena** (un luogo del tour, le persone, i veicoli): il modulo del luogo nella mappa; l'elenco e l'ordine dei luoghi sono in `20-musei-e-via-battisti.js` (`ROUTE`, `ZONES`).
-- **Suoni**: `23-audio-base.js` e `24-audio-campioni-e-scene.js` (i file audio veri stanno in `app/public/gioco/audio/`).
+- **Suoni**: `23-audio-base.js` e `24-audio-campioni-e-scene.js` (i file audio veri vanno in `app/public/gioco/audio/`, ma il modello non li include: vedi `LICENZE-CONTENUTI.md`; se mancano il gioco funziona lo stesso, con i soli suoni sintetizzati).
 - **Regole di gioco** (volo, urti, punteggio, stati): `25-stato-e-regole.js`; i numeri in `moduli/flappy/functions/lib/flappyConfig.ts`.
 - **Menu, impostazioni, come si gioca, HUD**: `26-elementi-grafici.js` e `27-schermate.js`.
 - **Classifica e collegamento al server**: `28-rete-e-notifiche.js` (passa sempre da `FC.api`).

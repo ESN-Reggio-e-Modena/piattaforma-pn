@@ -1,5 +1,5 @@
 // Biglietto del buffet (sezione Social Programme di sabato).
-// Nome: in TAN Harmoni, rimpicciolito se è troppo lungo per lo spazio a sinistra (misure in cqw, così restano giuste anche a schermo intero).
+// Nome: nel font di titolo, rimpicciolito se è troppo lungo per lo spazio a sinistra (misure in cqw, così restano giuste anche a schermo intero).
 export const scriviNomeBiglietto = (nome: string) => {
   // i biglietti sono due (Partecipanti/OC e Fee Feste con il Pack del sabato): il nome va su tutti
   document.querySelectorAll<HTMLElement>(".biglietto-nome").forEach((el) => scriviNome(el, nome));
