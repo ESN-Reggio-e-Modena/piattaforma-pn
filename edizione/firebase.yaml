@@ -1,4 +1,6 @@
 # Progetto Firebase di prova: nessun segreto, solo identificativi.
+# Per un'edizione vera: crea il tuo progetto Firebase e scrivi qui il suo nome e il suo bucket.
 progetto: demo-pn
+# Lascia europe-west1: le Functions la hanno scritta nel codice (vedi edizione/LEGGIMI.md).
 regione: europe-west1
 bucket: demo-pn.appspot.com

@@ -35,6 +35,7 @@ Claude) dai ogni valore come `--nome="PN Bologna" --sigla=PN …` più `--confer
 
 A mano, i file da guardare sono:
 
+- Tutti questi file sono spiegati in `edizione/LEGGIMI.md`.
 - `edizione/edizione.yaml`: nome, sigla, anno, città, date di inizio e fine, fuso orario, dominio,
   lingue ed email degli organizzatori.
 - `edizione/firebase.yaml`: progetto, regione e bucket Firebase. Per le prove locali va bene
@@ -49,7 +50,8 @@ A mano, i file da guardare sono:
 
 - I testi sono in `comunicazione/contenuti/`: `home.yaml`, `programma.yaml`, `area.yaml` e
   `accesso.yaml`. Ogni testo ha una versione italiana (`it`) e una inglese (`en`).
-- I colori sono in `comunicazione/tema/colori.yaml`; i font in `comunicazione/tema/font/`.
+- I colori sono in `comunicazione/tema/colori.yaml` (i cinque colori `esn-*` sono quelli ufficiali ESN: non cambiarli); i font in `comunicazione/tema/font/` (Lato è il font ESN di testo).
+- Il logo ESN (`comunicazione/immagini/esn-logo.svg`) compare nel piè di pagina: lascialo. Sostituisci invece il logo della tua PN (`logo-pn.svg`, `marchio.svg`).
 - Le immagini sono in `comunicazione/immagini/`: sostituiscile mantenendo i nomi dei file usati
   dalle sezioni che vuoi mostrare.
 - **Informativa privacy:** `app/public/informativa-privacy.pdf` è un modello da sostituire con
