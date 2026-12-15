@@ -11,6 +11,7 @@ Il profilo predefinito è **neutro** (`edizione/edizione.yaml`): cambia i suoi v
 
 - [docs/NUOVA-EDIZIONE.md](docs/NUOVA-EDIZIONE.md) — creare e personalizzare una nuova edizione.
 - [docs/GUIDA-LAVORO.md](docs/GUIDA-LAVORO.md) — lavorare con i comandi guidati.
+- [docs/progettazione/](docs/progettazione/LEGGIMI.md) — progetto, piano e rapporto della v1.0 (per chi mantiene il modello).
 - [CONTRIBUTING.md](CONTRIBUTING.md) e [SECURITY.md](SECURITY.md) — come contribuire e come segnalare
   un problema di sicurezza.
 
