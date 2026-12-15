@@ -9,7 +9,7 @@
 //   Il foglio dà solo l'ora di partenza: il turno va da MARGINE_PRIMA minuti prima a MARGINE_DOPO minuti dopo.
 // «Ritiri»: per ogni ritiro il luogo («Dove») e le note («Cosa», «Note»), aggiunti ai turni RITIRO… della griglia.
 import { chiaveNome } from "./nomi.js";
-import { compatto } from "./turni.js";
+import { compatto, giornoDeiTurni } from "./turni.js";
 import { descrizioneDi, giornoNelTesto, hhmm, minutiDa, parole, piuGiorni, type Blocco, type Spiegazione } from "./turniBibbia.js";
 
 export const MARGINE_PRIMA = 15, MARGINE_DOPO = 30;
@@ -129,11 +129,12 @@ export const arricchisciRitiri = (blocchi: readonly Blocco[], righe: readonly st
   const testa = righe[iTesta]!.map((v) => compatto(v).toLowerCase());
   const k = (nome: string) => testa.findIndex((t) => t.startsWith(nome));
   const ritiri = righe.slice(iTesta + 1).flatMap((r) => {
-    const g = /(\d{1,2})\s*\/\s*12/.exec(compatto(r[k("giorno")]))?.[1];
+    const gm = /(\d{1,2})\s*\/\s*(\d{1,2})/.exec(compatto(r[k("giorno")]));
+    const giorno = gm ? giornoDeiTurni(Number(gm[1]), Number(gm[2])) : null;
     const fornitore = compatto(r[k("fornitore")]);
-    if (!g || !fornitore) return [];
+    if (!giorno || !fornitore) return [];
     const note = [compatto(r[k("cosa")]), compatto(r[k("note")])].filter(Boolean).join(". ");
-    return [{ giorno: `2026-12-${g.padStart(2, "0")}`, fornitore, dove: compatto(r[k("dove")]), note, chi: String(r[k("chi")] ?? "") }];
+    return [{ giorno, fornitore, dove: compatto(r[k("dove")]), note, chi: String(r[k("chi")] ?? "") }];
   });
   return blocchi.map((b) => {
     if (!/ritiro/i.test(b.etichetta)) return b;

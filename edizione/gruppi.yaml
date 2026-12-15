@@ -1,4 +1,4 @@
-# I gruppi di persone: partecipante e oc sono fissi, fee è un gruppo libero del 2026.
+# I gruppi di persone: partecipante e oc sono fissi, fee è un gruppo libero (serve al modulo pack-fee).
 gruppi:
   - id: partecipante
     nome: { it: Partecipanti, en: Participants }

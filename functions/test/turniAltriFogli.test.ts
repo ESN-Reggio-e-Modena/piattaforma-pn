@@ -1,6 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { arricchisciRitiri, bloccoDaSpiegazioni, leggiNavette, sostituisciNavette } from "../src/lib/turniAltriFogli.js";
 import { sovrapposizioni, type Blocco, type Spiegazione } from "../src/lib/turniBibbia.js";
+
+// I fogli di prova sono quelli del 2026 (11–13 dicembre): i giorni dei turni vengono dall'edizione, quindi la si fissa qui.
+vi.mock("../src/lib/edizione.js", () => ({ EDIZIONE: { inizio: "2026-12-11", fine: "2026-12-13", fuso: "Europe/Rome" } }));
 
 // Nomi inventati: nessun dato vero nella repo.
 const SP: Spiegazione[] = [

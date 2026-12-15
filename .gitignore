@@ -3,6 +3,7 @@ node_modules/
 /generato/
 firebase/test/generati/
 functions/src/lib/import.generato.ts
+functions/src/lib/edizione.generata.ts
 app/dist/
 app/.astro/
 functions/lib/

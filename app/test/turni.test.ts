@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { calendarioTurni, colleghi, raggruppaTurni, serataDi, statoTurno } from "../src/scripts/turni";
+
+// I turni di prova sono quelli del 2026 (11–13 dicembre): il calendario usa i giorni dell'edizione, quindi la si fissa qui.
+vi.mock("../src/lib/edizione", () => ({ EDIZIONE: { inizio: "2026-12-11", fine: "2026-12-13", fuso: "Europe/Rome" } }));
 
 const t = (giorno: string, inizio: string, fine: string, attivita = "X") => ({ giorno, inizio, fine, attivita, persone: [] as string[] });
 

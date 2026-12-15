@@ -1,5 +1,5 @@
 // Lettura dei testi: se c'è la cartella generata usa quella (testi uniti e sovrascritti dall'edizione),
-// altrimenti legge la cartella del WG 2026. I file sono validati con gli stessi schemi del validatore.
+// altrimenti legge la cartella comunicazione/. I file sono validati con gli stessi schemi del validatore.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "yaml";
