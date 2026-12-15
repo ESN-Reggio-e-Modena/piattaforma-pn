@@ -13,7 +13,8 @@
 // Navette: di norma restano quelle della griglia del sabato; con --navette foglio vince «Turni navette» (il 6/12 era la versione
 // vecchia: con quella 10 persone risultavano in due posti alla stessa ora). L'anteprima mostra le sovrapposizioni in ogni caso.
 // Dal 7/12 la Bibbia si aggiorna anche da sola da Drive ogni ora (functions/src/sincronizzaFile.ts, R20): questo script resta il piano B.
-// Credenziali: `gcloud auth application-default login` con un account che ha accesso a il progetto indicato in edizione/firebase.yaml.
+// Credenziali: `gcloud auth application-default login` con un account che ha accesso al progetto indicato in edizione/firebase.yaml.
+import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { basename } from "node:path";

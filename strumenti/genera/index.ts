@@ -1,5 +1,6 @@
 // Comando «genera»: legge edizione/moduli.yaml e i manifesti, poi ricompone generato/.
 // Tutto viene validato PRIMA di cancellare, così un errore non lascia un generato/ a metà.
+import "../lib/aiuto.mjs";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";

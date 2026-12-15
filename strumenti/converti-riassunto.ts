@@ -4,6 +4,7 @@
 //
 // Tutti i file stanno FUORI dalla repo (dati personali). L'uscita ha le colonne che legge importa-iscritti.ts:
 // Email, Nome, Cognome, Sezione, Categoria, Intolleranze, Pre, Post, Pack (solo Fee Feste).
+import "./lib/aiuto.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import readXlsxFile from "read-excel-file/node";

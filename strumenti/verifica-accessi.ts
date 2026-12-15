@@ -5,6 +5,7 @@
 // email.txt: una email per riga, fuori dalla repo (niente dati personali nella repo). Credenziali: `gcloud auth application-default login`.
 // Per ogni email dice se è nella lista dei partecipanti (attiva), se esiste l'account di accesso, se ha i claim `iscritto`
 // (senza non entra: le regole lo richiedono) e `consenso`, se ha mai fatto l'accesso e che ruoli ha.
+import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
 import { argomento, preparaProgetto } from "./lib/progetto.js";
 

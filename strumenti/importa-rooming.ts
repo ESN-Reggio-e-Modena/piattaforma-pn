@@ -11,7 +11,8 @@
 //   --alias "Luke Rossi=Luca Rossi"       il nome del foglio è quello scritto così nell'iscrizione
 //   --alias "Mario Rossi=mario@esn.it"    sceglie la persona giusta tra due omonimi (l'anteprima stampa le email)
 // Si può rilanciare quante volte serve.
-// Credenziali: `gcloud auth application-default login` con un account che ha accesso a il progetto indicato in edizione/firebase.yaml.
+// Credenziali: `gcloud auth application-default login` con un account che ha accesso al progetto indicato in edizione/firebase.yaml.
+import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { basename } from "node:path";
