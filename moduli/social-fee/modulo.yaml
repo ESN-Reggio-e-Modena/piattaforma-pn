@@ -11,3 +11,7 @@ sezioneArea:
   attributi:
     data-orario: ""
   classi: [pann-giallo, fuori-orario]
+linkLive:
+  - campo: socialFeeOffUrl
+    etichetta: Modulo di pre-tesseramento OFF (Social Programme Fee)
+    predefinito: https://example.org/modulo-off

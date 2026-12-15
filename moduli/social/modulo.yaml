@@ -13,3 +13,7 @@ sezioneArea:
   classi: [fuori-orario]
 app:
   modulo: app/modulo.ts
+linkLive:
+  - campo: socialOffUrl
+    etichetta: Modulo di pre-tesseramento OFF (Social Programme)
+    predefinito: https://example.org/modulo-off
