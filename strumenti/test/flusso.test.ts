@@ -22,7 +22,7 @@ describe("file che non vanno mai salvati", () => {
     }
   });
   it("l'unico .env ammesso e i file normali passano", () => {
-    for (const p of ["docs/GUIDA-LAVORO.md", "app/src/pages/area.astro", "comunicazione/materiali/survival-guide.pdf", "app/public/gioco/audio/folla.mp3", "comunicazione/contenuti/home.yaml"]) {
+    for (const p of ["docs/GUIDA-LAVORO.md", "app/src/pages/area.astro", "comunicazione/materiali/survival-guide.pdf", "app/public/gioco/icon-192.png", "comunicazione/contenuti/home.yaml"]) {
       expect(motivoFileVietato(p), p).toBeNull();
     }
   });
