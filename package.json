@@ -21,6 +21,7 @@
     "test:veloci": "npm run genera && npm --prefix generato/functions run -s test:veloci && npm --workspace strumenti run -s test:veloci && npm --workspace app run -s test:veloci",
     "matrice": "tsx strumenti/genera/matrice.ts",
     "moduli": "tsx strumenti/moduli.ts",
+    "nuova-edizione": "tsx strumenti/nuova-edizione.ts",
     "controlla-edizione": "tsx strumenti/controlla-edizione.ts",
     "stato": "node strumenti/flusso/pn.mjs stato",
     "nuovo": "node strumenti/flusso/pn.mjs nuovo",

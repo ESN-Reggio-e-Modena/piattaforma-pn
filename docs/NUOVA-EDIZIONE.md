@@ -20,6 +20,21 @@ npm --prefix firebase/test install
 
 ## 2. Scegli i valori dell'edizione
 
+Il modo più semplice è la procedura guidata:
+
+```bash
+npm run nuova-edizione
+```
+
+Ti fa le domande una alla volta (nome, sigla, città, date, dominio, email, progetto Firebase…), propone un
+valore dove può (premi Invio per accettarlo), ti dice in italiano cosa non va in una risposta e prima di
+scrivere mostra il riepilogo e chiede conferma. Scrive `edizione/edizione.yaml`, `edizione/firebase.yaml` e
+`.firebaserc`, poi ti elenca i passi successivi (creare il progetto Firebase, `npm run genera`, ecc.). Non
+tocca moduli, testi o grafica. Puoi rilanciarla quante volte vuoi. Per usarla senza terminale (per esempio da
+Claude) dai ogni valore come `--nome="PN Bologna" --sigla=PN …` più `--conferma`.
+
+A mano, i file da guardare sono:
+
 - `edizione/edizione.yaml`: nome, sigla, anno, città, date di inizio e fine, fuso orario, dominio,
   lingue ed email degli organizzatori.
 - `edizione/firebase.yaml`: progetto, regione e bucket Firebase. Per le prove locali va bene
