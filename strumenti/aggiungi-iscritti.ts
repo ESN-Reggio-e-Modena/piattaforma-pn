@@ -5,6 +5,7 @@
 //   npx tsx strumenti/aggiungi-iscritti.ts --progetto prod --file oc-staff.xlsx --conferma   → scrive account e claim
 //
 // Le righe senza email valida vengono saltate e stampate: si aggiungono dopo. Il file non va mai nella repo (regola 2).
+import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { basename } from "node:path";

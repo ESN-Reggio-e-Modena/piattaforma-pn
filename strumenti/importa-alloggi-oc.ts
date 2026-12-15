@@ -9,7 +9,8 @@
 // Le persone si abbinano per nome e cognome come nel rooming; per nomi scritti diversi o omonimi:
 //   --alias "Nome nel foglio=Nome nell'iscrizione"   oppure   --alias "Nome nel foglio=email"
 // Il file resta in `private/` o fuori dalla repo (regola 2 di CLAUDE.md).
-// Credenziali: `gcloud auth application-default login` con un account che ha accesso a il progetto indicato in edizione/firebase.yaml.
+// Credenziali: `gcloud auth application-default login` con un account che ha accesso al progetto indicato in edizione/firebase.yaml.
+import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { basename } from "node:path";

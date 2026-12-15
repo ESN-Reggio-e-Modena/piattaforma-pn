@@ -3,6 +3,7 @@
 // personali) in edizione/, nei contenuti, nel codice dell'app e nei moduli accesi. Non scrive nulla e non blocca
 // mai: è un avviso. Esce con 2 solo se non riesce a leggere i file di configurazione.
 // Per una riga che è giusta così, scrivi in un commento: controlla-edizione: ok
+import "./lib/aiuto.mjs";
 import { resolve } from "node:path";
 import { controllaEdizione, dettaglioResiduo, MARCATORE, type Trovato } from "./lib/residui.js";
 

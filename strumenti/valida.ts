@@ -1,4 +1,5 @@
 // Uso: npm run valida  (VALIDA_SENZA_RETE=1 per saltare il controllo dei link)
+import "./lib/aiuto.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";

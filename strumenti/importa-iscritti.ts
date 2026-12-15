@@ -5,7 +5,8 @@
 //
 // Se il file toglie più del 10% degli iscritti serve anche --conferma-rimozioni (R8).
 // Il file resta sul computer di chi importa: non va mai nella repo (regola 2 di CLAUDE.md).
-// Credenziali: `gcloud auth application-default login` con un account che ha accesso a il progetto indicato in edizione/firebase.yaml.
+// Credenziali: `gcloud auth application-default login` con un account che ha accesso al progetto indicato in edizione/firebase.yaml.
+import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { basename } from "node:path";

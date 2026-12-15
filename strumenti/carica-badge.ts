@@ -13,7 +13,8 @@
 //   --alias "Mario Rossi=mario@esn.it"    sceglie la persona giusta tra due omonimi (l'anteprima stampa le email)
 // Si può rilanciare quante volte serve: il badge si sostituisce.
 // Il badge si vede nell'area appena caricato (l'interruttore «Badge visibile» è stato tolto il 5/12).
-// Credenziali: `gcloud auth application-default login` con un account che ha accesso a il progetto indicato in edizione/firebase.yaml.
+// Credenziali: `gcloud auth application-default login` con un account che ha accesso al progetto indicato in edizione/firebase.yaml.
+import "./lib/aiuto.mjs";
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { userInfo } from "node:os";

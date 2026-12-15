@@ -1,5 +1,6 @@
 // Uso: npx tsx strumenti/primo-dev.ts --progetto prod --email nome@example.org
 // Dà il ruolo dev al primo informatico (dopo, i ruoli si assegnano dal pannello).
+import "./lib/aiuto.mjs";
 import { argomento, preparaProgetto } from "./lib/progetto.js";
 
 const progetto = preparaProgetto();

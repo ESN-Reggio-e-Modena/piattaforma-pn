@@ -1,5 +1,6 @@
 ---
-// Riga finale sotto il sito e sotto l'area: nome e città dell'edizione.
+// Riga finale sotto il sito e sotto l'area: logo ESN, nome e città dell'edizione.
 import { EDIZIONE } from "../../lib/edizione";
 ---
+<img class="esn-marchio" src="/assets/esn-logo.svg" alt="ESN · Erasmus Student Network" width="108" height="56" loading="lazy">
 <p class="fine">{EDIZIONE.nome} · {EDIZIONE.citta.join(", ")}</p>

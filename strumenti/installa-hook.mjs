@@ -1,4 +1,5 @@
 // Attiva i controlli automatici di Git (cartella .githooks). Parte da solo con `npm install`; si può rilanciare con `npm run configura`.
+import "./lib/aiuto.mjs";
 import { spawnSync } from "node:child_process";
 import { chmodSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";

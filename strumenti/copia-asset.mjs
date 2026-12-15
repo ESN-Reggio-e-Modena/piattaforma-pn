@@ -1,5 +1,6 @@
 // Copia immagini e font di comunicazione/ dentro app/public prima di dev e build
 // (le cartelle di destinazione sono ignorate da git).
+import "./lib/aiuto.mjs";
 import { cpSync, rmSync } from "node:fs";
 
 const radice = new URL("../", import.meta.url);

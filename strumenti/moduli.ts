@@ -1,4 +1,5 @@
 // Elenca i moduli del progetto, accesi e spenti, con dipendenze e gruppi richiesti.
+import "./lib/aiuto.mjs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { trovaManifesti } from "./genera/manifesto.js";

@@ -1,5 +1,6 @@
 // Matrice acceso/spento: per ogni combinazione genera, controlla i tipi, esegue i test veloci
 // e costruisce il sito, poi verifica che le sezioni nell'area corrispondano ai moduli accesi.
+import "../lib/aiuto.mjs";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";

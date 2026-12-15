@@ -1,5 +1,6 @@
 // Uso (con gli emulatori accesi): npx tsx strumenti/semina-emulatore.ts
 // Crea dati finti per provare sito, area e pannello in locale. Password di tutti: "password-prova".
+import "./lib/aiuto.mjs";
 process.env.GCLOUD_PROJECT = "demo-pn";
 process.env.FIREBASE_AUTH_EMULATOR_HOST ??= "127.0.0.1:9099";
 process.env.FIRESTORE_EMULATOR_HOST ??= "127.0.0.1:8080";

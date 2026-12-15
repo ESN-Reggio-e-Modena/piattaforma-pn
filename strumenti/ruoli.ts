@@ -5,6 +5,7 @@
 //   npx tsx strumenti/ruoli.ts --progetto prod --email nome@example.org --togli comunicazione [--revoca]
 //
 // --revoca chiude anche le sessioni aperte (la persona deve rientrare). Senza, i ruoli valgono al prossimo accesso.
+import "./lib/aiuto.mjs";
 import { argomento, preparaProgetto } from "./lib/progetto.js";
 
 const progetto = preparaProgetto();
