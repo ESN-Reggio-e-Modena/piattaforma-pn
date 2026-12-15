@@ -33,6 +33,7 @@ npm test            # test completi (emulatori Firebase, Java 21)
 npm run build       # sito statico in app/dist
 npm run genera      # ricompone generato/ dai moduli accesi
 npm run matrice     # prova acceso/spento dei moduli
+npm run controlla-edizione  # residui di un'altra edizione (valori d'esempio, nomi e link del 2026)
 ```
 
 ## Flusso di lavoro
