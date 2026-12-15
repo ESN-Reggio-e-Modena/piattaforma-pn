@@ -570,10 +570,5 @@ footer .fine { font-size: 0.85rem; color: var(--inchiostro); }
 @media (max-width: 600px) { .top .logo { flex: none; } .top .logo img { height: 34px; width: auto; } }
 
 /* ---------- Allineamento al design system ESN (~/ESN/design-system/DESIGN.md) ----------
-   Logo ESN nel piè di pagina e aree toccabili di almeno 44 × 44 px nella testata (§7). I colori ESN sono in tema/colori.yaml. */
+   Logo ESN nel piè di pagina. Le aree toccabili di almeno 44 × 44 px (§7) usano lo strato invisibile "Area di tocco" più sopra. I colori ESN sono in tema/colori.yaml. */
 .esn-marchio { height: 56px; width: auto; }
-.top .logo { display: inline-flex; align-items: center; min-height: 44px; }
-.btn-area { min-height: 44px; padding-block: 0; }
-.lingua button { min-width: 44px; min-height: 44px; }
-.link-secondario, .pw-occhio { min-height: 44px; }
-.pw-occhio { width: 44px !important; height: 44px; }

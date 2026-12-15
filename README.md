@@ -96,6 +96,17 @@ npm run nuova-edizione      # procedura guidata: scrive edizione/ e .firebaserc
 npm run controlla-edizione  # residui di un'altra edizione (valori d'esempio, nomi e link del 2026)
 ```
 
+## Flusso di lavoro
+
+```bash
+npm run stato               # dove sei e cosa fare adesso
+npm run nuovo -- "task"     # ramo di lavoro nuovo
+npm run controlla           # controlli completi
+npm run salva -- "msg"      # controlla e salva
+npm run pubblica            # manda su GitHub
+npm run aggiorna            # aggiorna il ramo da main
+```
+
 ## Script
 
 Ogni comando di `strumenti/` risponde a `--help` e dice a cosa serve e come si usa.
@@ -111,7 +122,7 @@ Ogni comando di `strumenti/` risponde a `--help` e dice a cosa serve e come si u
 | `npx tsx strumenti/carica-badge.ts …` | carica i badge (cartella fuori dalla repo) |
 | `npx tsx strumenti/ruoli.ts …`, `primo-dev.ts`, `verifica-accessi.ts` | ruoli del pannello e controllo degli accessi |
 | `npx tsx strumenti/semina-emulatore.ts` | dati finti per provare tutto in locale |
-| `npm run stato`, `nuovo`, `controlla`, `salva`, `pubblica`, `aggiorna` | flusso guidato di lavoro (vedi [docs/GUIDA-LAVORO.md](docs/GUIDA-LAVORO.md)) |
+| `npm run stato`, `nuovo`, `controlla`, `salva`, `pubblica`, `aggiorna` | flusso guidato di lavoro (sopra; vedi [docs/GUIDA-LAVORO.md](docs/GUIDA-LAVORO.md)) |
 
 Gli script che scrivono nel database vogliono sempre `--progetto prod` (per ricordare che si toccano dati
 veri) e, senza `--conferma`, mostrano solo un'anteprima. I file con dati personali restano **fuori** dalla repo.

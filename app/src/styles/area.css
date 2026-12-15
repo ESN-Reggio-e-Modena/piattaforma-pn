@@ -1217,14 +1217,9 @@ button.cal-turno.in-corso { color: #fff; }
 .odg-voce.annullata .odg-arg, .odg-voce.annullata .odg-ora { text-decoration: line-through; opacity: 0.55; }
 .odg-sessione { margin: 12px 0 2px; font-weight: 700; color: var(--tema-titolo, var(--rosso)); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.04em; }
 
-/* ---------- Allineamento al design system ESN: aree toccabili di almeno 44 × 44 px (DESIGN.md §7) ---------- */
-.btn-esci, .btn-torna { min-height: 44px; padding-block: 0; }
-.ar-menu-btn { min-height: 44px; min-width: 44px; justify-content: center; }
-.app-guida .chiudi-g { min-width: 44px; min-height: 44px; top: 4px; right: 6px; }
-.cal-chiudi { width: 44px; height: 44px; top: 2px; right: 2px; }
-.test-annulla { min-height: 44px; }
-@media (max-width: 600px) {
-  .ar-menu-btn { width: 44px; height: 44px; }
-  .top .wrap { gap: 6px; }
+/* ---------- Allineamento al design system ESN: aree toccabili di almeno 44 × 44 px (DESIGN.md §7) ----------
+   Stesso strato invisibile di sito.css ("Area di tocco"), senza cambiare la grafica. */
+.ar-menu-btn, .test-annulla { position: relative; }
+.ar-menu-btn::before, .test-annulla::before, .app-guida .chiudi-g::before, .cal-chiudi::before, .pw-occhio::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%;
 }
-

@@ -48,9 +48,9 @@ describe("design ESN", () => {
     expect(fine).toContain("/assets/esn-logo.svg");
   });
 
-  it("le aree toccabili della testata sono di almeno 44 px", () => {
+  it("le aree toccabili della testata sono di almeno 44 px (strato invisibile)", () => {
     const css = readFileSync(new URL("app/src/styles/sito.css", radice), "utf8") + readFileSync(new URL("app/src/styles/area.css", radice), "utf8");
-    for (const regola of [".btn-area { min-height: 44px", ".lingua button { min-width: 44px; min-height: 44px", ".btn-esci, .btn-torna { min-height: 44px", ".ar-menu-btn { min-height: 44px"])
+    for (const regola of [".lingua button::before", ".btn-area::before", ".btn-esci::before", ".ar-menu-btn::before", "max(100%, 44px)"])
       expect(css, regola).toContain(regola);
   });
 });
