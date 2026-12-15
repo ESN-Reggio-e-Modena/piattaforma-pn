@@ -1,0 +1,69 @@
+---
+// Testi in comunicazione/contenuti/area.yaml
+import { t, ta } from "../../lib/contenuti";
+import { moduloAcceso } from "../../../../generato/moduli.generati";
+
+import T from "../comuni/Testo.astro";
+import AppHome from "./AppHome.astro";
+import SezioniModuli from "./SezioniModuli.astro";
+---
+<!-- Conto alla rovescia in cima all'area: c'è solo se il modulo conto è acceso. -->
+{moduloAcceso("conto") && (
+<div class="countdown conto-area" id="conto-area" aria-live="polite">
+  <div class="label"><span class="it" set:html={t("home.yaml", "mancano-alla-pn").it} /><span class="en" lang="en" set:html={t("home.yaml", "mancano-alla-pn").en} /></div>
+  <div class="cells">
+    <div class="cell"><div class="n" id="cda-d">0</div><div class="u"><span class="it" set:html={t("home.yaml", "giorni").it} /><span class="en" lang="en" set:html={t("home.yaml", "giorni").en} /></div></div>
+    <div class="cell"><div class="n" id="cda-h">00</div><div class="u"><span class="it" set:html={t("home.yaml", "ore").it} /><span class="en" lang="en" set:html={t("home.yaml", "ore").en} /></div></div>
+    <div class="cell"><div class="n" id="cda-m">00</div><div class="u"><span class="it" set:html={t("home.yaml", "minuti").it} /><span class="en" lang="en" set:html={t("home.yaml", "minuti").en} /></div></div>
+    <div class="cell"><div class="n" id="cda-s">00</div><div class="u"><span class="it" set:html={t("home.yaml", "secondi").it} /><span class="en" lang="en" set:html={t("home.yaml", "secondi").en} /></div></div>
+  </div>
+  <div class="msg" hidden></div>
+  <span class="conto-uccello" aria-hidden="true"><span class="conto-volo" aria-hidden="true"><span class="uc uc-v1 flip"><img class="l-far" src="/assets/canarini/anim/v1-far.webp" alt=""><img class="l-body" src="/assets/canarini/anim/v1-body.webp" alt=""><img class="l-near" src="/assets/canarini/anim/v1-near.webp" alt=""></span></span><img class="conto-posato" src="/assets/area/conto-posato.webp" width="240" height="259" alt=""></span>
+</div>
+)}
+<div class="ar-profilo ar-sez pann">
+  <span class="angelo a1" aria-hidden="true"><span class="parte w1" style="transform-origin:51.2% 37.6%"><i style="-webkit-mask-image:url(assets/area/a1-w1-l.webp);mask-image:url(assets/area/a1-w1-l.webp)"></i></span><span class="parte corpo"><i style="-webkit-mask-image:url(assets/area/a1-corpo-l.webp);mask-image:url(assets/area/a1-corpo-l.webp)"></i></span></span>
+  <div class="ar-utente">
+    <p id="link-pannello" class="link-pannello" hidden><a class="ar-btn" href="/admin"><T v={ta("pannello")} /></a></p>
+    <h1 class="ar-nome" data-campo="nome"></h1>
+    <p class="ar-cat" data-campo="categoria" hidden></p>
+    <p class="ar-sez-esn" data-campo="sezione"></p>
+    <p class="ar-mail" data-campo="email"></p>
+    <p class="ar-pacchetti" data-campo="pacchetti" hidden></p>
+    <button type="button" class="ar-btn btn-cambia-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="it" set:html={t("area.yaml", "cambia-password").it} /><span class="en" lang="en" set:html={t("area.yaml", "cambia-password").en} /></button>
+  </div>
+  <span class="angelo a2" aria-hidden="true"><span class="parte w1" style="transform-origin:45.0% 40.0%"><i style="-webkit-mask-image:url(assets/area/a2-w1-l.webp);mask-image:url(assets/area/a2-w1-l.webp)"></i></span><span class="parte w2" style="transform-origin:70.6% 38.1%"><i style="-webkit-mask-image:url(assets/area/a2-w2-l.webp);mask-image:url(assets/area/a2-w2-l.webp)"></i></span><span class="parte corpo"><i style="-webkit-mask-image:url(assets/area/a2-corpo-l.webp);mask-image:url(assets/area/a2-corpo-l.webp)"></i></span></span>
+</div>
+
+<!-- adesso/dopo e bacheca degli avvisi (liveArea.ts), subito sotto il nome -->
+<section class="ar-sez pann" id="sez-live" data-sezione="bacheca" hidden>
+  <div id="adesso-dopo" class="adesso-dopo" hidden>
+    <p><b><T v={t("area.yaml", "adesso")} />:</b> <span id="ad-adesso"></span></p>
+    <p><b><T v={t("area.yaml", "dopo")} />:</b> <span id="ad-dopo"></span></p>
+  </div>
+  <div id="avvisi-box" hidden>
+    <h2><T v={t("area.yaml", "bacheca")} /></h2>
+    <ul id="avvisi" class="avvisi"></ul>
+  </div>
+</section>
+
+<!-- Badge digitale: la sezione esiste solo se il modulo badge è acceso. -->
+{moduloAcceso("badge") && (
+<section data-visibile-a="oc partecipante" class="ar-sez pann" id="sez-badge">
+  <h2><span class="it" set:html={t("area.yaml", "badge-digitale").it} /><span class="en" lang="en" set:html={t("area.yaml", "badge-digitale").en} /></h2>
+  <p class="evidenzia badge-avviso" role="note"><span class="it" set:html={t("area.yaml", "badge-avviso-checkin").it} /><span class="en" lang="en" set:html={t("area.yaml", "badge-avviso-checkin").en} /></p>
+  <p class="badge-vuoto" hidden><span class="it" set:html={t("area.yaml", "il-tuo-badge-sara-disponibile").it} /><span class="en" lang="en" set:html={t("area.yaml", "il-tuo-badge-sara-disponibile").en} /></p>
+  <div class="badge-box" hidden>
+    <p class="badge-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg><span class="it" set:html={t("area.yaml", "tocca-il-badge-per-girarlo").it} /><span class="en" lang="en" set:html={t("area.yaml", "tocca-il-badge-per-girarlo").en} /></p>
+    <button class="badge" type="button" aria-pressed="false" aria-label="Gira il badge">
+      <span class="badge-in"><img class="badge-f" alt="Badge — fronte"><img class="badge-r" alt="Badge — retro"></span>
+    </button>
+  </div>
+</section>
+)}
+
+<AppHome />
+
+
+
+<SezioniModuli />

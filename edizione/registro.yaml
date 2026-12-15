@@ -1,0 +1,32 @@
+# Registro unico delle sezioni, degli interruttori, dei link e dei ruoli dell'area.
+# I moduli accesi aggiungono le loro sezioni e i loro link con modulo.yaml.
+aree:
+  - { id: partecipante, nome: Area Partecipanti (blu) }
+  - { id: oc, nome: Area OC e Staff (rossa) }
+  - { id: fee, nome: Area Fee Feste (gialla) }
+
+sezioni:
+  - { id: bacheca, etichetta: Bacheca, gruppi: [ partecipante, oc, fee ] }
+
+interruttori:
+  - {
+      campo: roomingPubblicato,
+      etichetta: "Rooming pubblicato (hotel, camera, compagni)",
+      link: null,
+      chi: "ai partecipanti"
+    }
+
+# Link predefiniti dei documenti: sono segnaposto. Si sostituiscono dal pannello o cambiando questo file.
+linkDocumenti:
+  - { campo: survivalUrl, etichetta: "Survival Guide in italiano", predefinito: "https://example.org/survival-guide" }
+  - { campo: survivalEnUrl, etichetta: "Survival Guide in inglese", predefinito: "https://example.org/survival-guide-en" }
+  - { campo: survivalFeeUrl, etichetta: "Survival Guide (versione aggiuntiva)", predefinito: "https://example.org/survival-guide-extra" }
+  - { campo: vademecumUrl, etichetta: "Guida ai trasporti", predefinito: "https://example.org/trasporti" }
+  - { campo: scontiUrl, etichetta: "Sconti hotel", predefinito: "https://example.org/sconti" }
+  - { campo: roomingUrl, etichetta: "File del rooming", predefinito: "https://example.org/rooming" }
+  - { campo: turniUrl, etichetta: "File dei turni", predefinito: "https://example.org/turni" }
+  - { campo: navetteUrl, etichetta: "File delle navette", predefinito: "https://example.org/navette" }
+
+ruoliPannello: [ comunicazione, organizzatore, iscrizioni, dev ]
+
+sezioniAvviso: [ bacheca ]

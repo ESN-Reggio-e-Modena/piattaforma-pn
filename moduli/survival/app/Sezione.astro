@@ -1,0 +1,20 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2 class="sr-only">Survival Guide</h2>
+  <div class="ar-griglia">
+    <article class="ar-card">
+      <h3 class="sv-titolo">Survival Guide</h3>
+      <p><span class="it" set:html={t("area.yaml", "luoghi-orari-consigli-e-tutto").it} /><span class="en" lang="en" set:html={t("area.yaml", "luoghi-orari-consigli-e-tutto").en} /></p>
+      <!-- Survival Guide su Canva, una per lingua; si vedono le icone del colore della propria area (Partecipanti blu, OC e Staff rosso,
+           Fee Feste giallo e solo in italiano). I link si cambiano dal pannello (live/area: survivalUrl, survivalEnUrl, survivalFeeUrl) senza deploy -->
+      <div class="sv-icone">
+        <a class="sv-icona sv-blu" data-link-live="survivalUrl" href={LINK_PREDEFINITI.survivalUrl} target="_blank" rel="noopener"><img loading="lazy" src="/assets/area/survival-blu-it.webp" width="480" height="480" alt="Survival Guide in italiano"><span>Italiano</span></a>
+        <a class="sv-icona sv-blu" data-link-live="survivalEnUrl" href={LINK_PREDEFINITI.survivalEnUrl} target="_blank" rel="noopener"><img loading="lazy" src="/assets/area/survival-blu-en.webp" width="480" height="480" alt="Survival Guide in English"><span>English</span></a>
+        <a class="sv-icona sv-rosso" data-link-live="survivalUrl" href={LINK_PREDEFINITI.survivalUrl} target="_blank" rel="noopener"><img loading="lazy" src="/assets/area/survival-rosso-it.webp" width="480" height="480" alt="Survival Guide in italiano"><span>Italiano</span></a>
+        <a class="sv-icona sv-rosso" data-link-live="survivalEnUrl" href={LINK_PREDEFINITI.survivalEnUrl} target="_blank" rel="noopener"><img loading="lazy" src="/assets/area/survival-rosso-en.webp" width="480" height="480" alt="Survival Guide in English"><span>English</span></a>
+        <a class="sv-icona sv-giallo" data-link-live="survivalFeeUrl" href={LINK_PREDEFINITI.survivalFeeUrl} target="_blank" rel="noopener"><img loading="lazy" src="/assets/area/survival-giallo-it.webp" width="480" height="480" alt="Survival Guide Fee Feste in italiano"><span>Italiano</span></a>
+      </div>
+    </article>
+  </div>

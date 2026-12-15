@@ -1,0 +1,15 @@
+# Intestazioni delle colonne dell'Excel iscritti. La prima che corrisponde vince.
+colonne:
+  email: [email, e-mail, mail]
+  nome: [nome, name, first name]
+  cognome: [cognome, surname, last name]
+  sezione: [sezione, section]
+  categoria: [categoria, category, tipologia, tipo partecipante]
+  intolleranze: [intolleranze, allergie, dieta, diet, alimentar]
+  hotel: [hotel, albergo]
+  camera: [camera, stanza, room]
+  compagni: [compagni, coinquilini, roommate]
+  pre: [pre, pacchetto pre]
+  post: [post, pacchetto post]
+  pack: [pack, pack feste, social pack]
+  off: [off, biglietti off, ticket off]

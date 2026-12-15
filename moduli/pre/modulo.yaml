@@ -1,0 +1,15 @@
+id: pre
+nome: Pre-Party
+descrizione: La festa di giovedì prima della PN.
+categoria: esempio-2026
+sezioneArea:
+  id: pre
+  componente: app/Sezione.astro
+  ordine: 10
+  gruppi: [oc, partecipante]
+  etichetta: Pre-Party
+  attributi:
+    data-orario: ""
+    data-dal: "2026-12-10T09:00"
+    data-al: "2026-12-11T04:00"
+  classi: [fuori-orario]

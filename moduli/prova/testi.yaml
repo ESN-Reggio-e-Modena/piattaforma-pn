@@ -1,0 +1,4 @@
+# Testi di default del modulo: l'edizione può sovrascriverli in edizione/contenuti/area.yaml.
+prova-titolo:
+  it: Modulo di prova
+  en: Test module

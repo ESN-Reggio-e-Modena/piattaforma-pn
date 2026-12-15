@@ -1,0 +1,41 @@
+---
+// Hero del sito pubblico: nome, città e date vengono dall'edizione.
+import { t } from "../../lib/contenuti";
+import { EDIZIONE } from "../../lib/edizione";
+import { formattaPeriodo } from "../../lib/date";
+
+const dataCal = (iso: string, aggiungiGiorni = 0) => {
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + aggiungiGiorni);
+  return d.toISOString().slice(0, 10).replace(/-/g, "");
+};
+const calendario = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+  + "&text=" + encodeURIComponent(EDIZIONE.nome)
+  + "&dates=" + dataCal(EDIZIONE.inizio) + "/" + dataCal(EDIZIONE.fine, 1)
+  + "&location=" + encodeURIComponent(EDIZIONE.citta.join(", "))
+  + "&details=" + encodeURIComponent(EDIZIONE.nome);
+const periodo = formattaPeriodo(EDIZIONE.inizio, EDIZIONE.fine);
+---
+<section class="hero" id="hero" aria-labelledby="titolo">
+  <div class="wrap">
+    <div class="colonna">
+      <p class="eyebrow">{EDIZIONE.sigla} · {EDIZIONE.anno}</p>
+      <h1 id="titolo">{EDIZIONE.nome}</h1>
+      <p class="lead">{EDIZIONE.citta.join(" · ")} · <span class="it">{periodo.it}</span><span class="en" lang="en">{periodo.en}</span></p>
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="label"><span class="it" set:html={t("home.yaml", "mancano-alla-pn").it} /><span class="en" lang="en" set:html={t("home.yaml", "mancano-alla-pn").en} /></div>
+        <div class="cells">
+          <div class="cell"><div class="n" id="cd-d">0</div><div class="u"><span class="it" set:html={t("home.yaml", "giorni").it} /><span class="en" lang="en" set:html={t("home.yaml", "giorni").en} /></div></div>
+          <div class="cell"><div class="n" id="cd-h">00</div><div class="u"><span class="it" set:html={t("home.yaml", "ore").it} /><span class="en" lang="en" set:html={t("home.yaml", "ore").en} /></div></div>
+          <div class="cell"><div class="n" id="cd-m">00</div><div class="u"><span class="it" set:html={t("home.yaml", "minuti").it} /><span class="en" lang="en" set:html={t("home.yaml", "minuti").en} /></div></div>
+          <div class="cell"><div class="n" id="cd-s">00</div><div class="u"><span class="it" set:html={t("home.yaml", "secondi").it} /><span class="en" lang="en" set:html={t("home.yaml", "secondi").en} /></div></div>
+        </div>
+        <div class="msg" hidden></div>
+      </div>
+      <p class="hero-azioni">
+        <a class="btn btn-ghost" href={calendario} target="_blank" rel="noopener"><span class="it" set:html={t("home.yaml", "aggiungi-al-calendario").it} /><span class="en" lang="en" set:html={t("home.yaml", "aggiungi-al-calendario").en} /></a>
+        <a class="btn btn-primary" href="/area"><span class="it">Area riservata</span><span class="en" lang="en">Reserved area</span></a>
+      </p>
+    </div>
+  </div>
+</section>

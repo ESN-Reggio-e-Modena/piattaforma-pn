@@ -1,0 +1,8 @@
+---
+// Coppia IT/EN come nella vecchia versione: il CSS nasconde la lingua non scelta.
+import type { Testo } from "../../schemi";
+interface Props { v: Testo; tag?: string }
+const { v, tag = "span" } = Astro.props;
+const Tag = tag as "span";
+---
+<Tag class="it" set:html={v.it} /><Tag class="en" lang="en" set:html={v.en} />

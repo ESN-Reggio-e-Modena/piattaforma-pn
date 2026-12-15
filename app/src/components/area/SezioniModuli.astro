@@ -1,0 +1,9 @@
+---
+// Sezioni dei moduli accesi: l'elenco lo scrive npm run genera in generato/registro-app.mjs.
+import { sezioni } from "../../../../generato/registro-componenti.mjs";
+---
+{sezioni.map(({ id, gruppi, attributi, classi, Componente }) => (
+  <section class={`ar-sez pann ${classi.join(" ")}`.trim()} id={`sez-${id}`} data-sezione={id} data-visibile-a={gruppi.join(" ")} {...attributi}>
+    <Componente />
+  </section>
+))}

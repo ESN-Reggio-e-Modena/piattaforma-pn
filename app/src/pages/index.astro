@@ -1,0 +1,15 @@
+---
+// Sito pubblico: i blocchi e il loro ordine vengono da edizione/sito.yaml.
+import Base from "../layouts/Base.astro";
+import Testata from "../components/sito/Testata.astro";
+import Blocchi from "../components/sito/Blocchi.astro";
+import PiePagina from "../components/sito/PiePagina.astro";
+---
+<Base>
+  <Testata />
+  <main id="top">
+    <Blocchi />
+  </main>
+  <PiePagina />
+  <script is:inline src="/sito.js"></script>
+</Base>

@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gioco-emulatori",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "firebase emulators:start --project demo-pn --only auth,firestore,storage,functions,hosting"
+      ],
+      "port": 5002
+    },
+    {
+      "name": "gioco-app",
+      "runtimeExecutable": "/bin/zsh",
+      "runtimeArgs": [
+        "-c",
+        "npm --workspace app run dev -- --host 127.0.0.1 --port 4321"
+      ],
+      "port": 4321
+    }
+  ]
+}

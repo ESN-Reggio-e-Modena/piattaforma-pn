@@ -1,0 +1,11 @@
+id: sconti
+nome: Sconti hotel
+descrizione: Gli sconti hotel per le Fee Feste.
+categoria: generico
+sezioneArea:
+  id: sconti
+  componente: app/Sezione.astro
+  ordine: 400
+  gruppi: [fee]
+  etichetta: Sconti hotel
+  classi: [pann-giallo]

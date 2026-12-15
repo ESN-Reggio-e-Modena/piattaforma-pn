@@ -1,0 +1,4 @@
+match /prova/{id} {
+  allow read: if iscritto();
+  allow write: if false;
+}

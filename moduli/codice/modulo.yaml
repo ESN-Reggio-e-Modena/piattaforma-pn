@@ -1,0 +1,18 @@
+id: codice
+nome: Codice di condotta
+descrizione: Il codice di condotta della PN.
+categoria: generico
+sezioneArea:
+  id: codice
+  componente: app/Sezione.astro
+  ordine: 300
+  gruppi: [partecipante, oc, fee]
+  etichetta: Codice di condotta
+  classi: [pann-rosso, ar-larga]
+linkLive:
+  - campo: codiceUrl
+    etichetta: Codice di condotta ESN Italia
+    predefinito: https://example.org/codice-di-condotta
+  - campo: segnalazioniUrl
+    etichetta: Modulo di segnalazione del codice di condotta
+    predefinito: https://example.org/segnalazioni

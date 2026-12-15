@@ -1,0 +1,44 @@
+<canvas id="gioco" width="720" height="1280" tabindex="0"
+  aria-label="Flappy Canary: tocca, clicca o premi spazio per volare alla scoperta della città."></canvas>
+<noscript>Per giocare serve JavaScript attivo.</noscript>
+<div class="fc-velo" id="fc-velo" hidden>
+  <form class="fc-card" id="fc-form" novalidate>
+    <h2>Un aMoRe di PN · Flappy Canary</h2>
+    <p class="fc-copy-evento fc-intro" id="fc-intro-1">Durante i tre giorni di Un aMoRe di PN il gioco sarà attivo e registrerà i punteggi in classifica. Al termine dei tre giorni, i primi tre classificati riceveranno un premio.</p>
+    <p class="fc-intro" id="fc-intro-2" style="margin-top:10px">Scegli il nome che apparirà in classifica.</p>
+    <div id="fc-email-blocco" hidden>
+    <label for="fc-email">Email registrata</label>
+    <input id="fc-email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254">
+    </div>
+    <div id="fc-nome-blocco">
+    <label for="fc-nome" id="fc-nome-l">Nome in classifica</label>
+    <input id="fc-nome" type="text" autocomplete="nickname" autocapitalize="characters" spellcheck="false" maxlength="12">
+    <small id="fc-nome-h">Da 3 a 12 caratteri. Niente parolacce o parole offensive.</small>
+    </div>
+    <div id="fc-nuovo-blocco" hidden>
+    <label for="fc-nuovo" id="fc-nuovo-l">Nuovo nome</label>
+    <input id="fc-nuovo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12">
+    <small id="fc-nuovo-h">Il nuovo nome sostituisce quello attuale in classifica, con il tuo record.</small>
+    </div>
+    <button type="button" class="fc-info-link" id="fc-cambia" hidden>Vuoi cambiare il nome in classifica?</button>
+    <p class="fc-msg" id="fc-msg" role="alert"></p>
+    <div class="fc-azioni"><button type="button" id="fc-no">Annulla</button><button type="submit" class="fc-si" id="fc-si">Entra</button></div>
+  </form>
+</div>
+<div class="fc-velo" id="fc-termini" hidden>
+  <div class="fc-card" role="dialog" aria-modal="true" aria-labelledby="fc-t-titolo">
+    <h2 id="fc-t-titolo">Termini e condizioni</h2>
+    <div class="fc-copy" id="fc-t-testo"></div>
+    <label class="fc-check"><input type="checkbox" id="fc-t-ok"><span id="fc-t-ok-l"></span></label>
+    <p class="fc-msg" id="fc-t-msg" role="alert"></p>
+    <div class="fc-azioni"><button type="button" id="fc-t-no">Non accetto</button><button type="button" class="fc-si" id="fc-t-si" disabled>Accetto e continuo</button></div>
+  </div>
+</div>
+<div class="fc-velo" id="fc-installa" hidden>
+  <div class="fc-card" role="dialog" aria-modal="true" aria-labelledby="fc-i-titolo">
+    <h2 id="fc-i-titolo"></h2>
+    <div class="fc-copy" id="fc-i-testo"></div>
+    <div class="fc-azioni"><button type="button" class="fc-si" id="fc-i-ok">OK</button></div>
+  </div>
+</div>
+

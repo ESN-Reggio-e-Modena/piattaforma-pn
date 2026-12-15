@@ -1,0 +1,15 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2><span class="it" set:html={t("area.yaml", "sconti-hotel").it} /><span class="en" lang="en" set:html={t("area.yaml", "sconti-hotel").en} /></h2>
+  <div class="ar-griglia">
+    
+
+
+<article data-visibile-a="fee" class="ar-card">
+      <img loading="lazy" class="ar-img" src="/assets/area/hotel.webp" width="720" height="720" alt="">
+      <p><span class="it" set:html={t("area.yaml", "dove-dormire-in-citta").it} /><span class="en" lang="en" set:html={t("area.yaml", "dove-dormire-in-citta").en} /></p>
+      <a class="ar-btn" data-link-live="scontiUrl" href={LINK_PREDEFINITI.scontiUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "apri-gli-sconti-hotel").it} /><span class="en" lang="en" set:html={t("area.yaml", "apri-gli-sconti-hotel").en} /></a>
+    </article>
+  </div>

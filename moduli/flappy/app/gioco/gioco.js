@@ -1,0 +1,74 @@
+// Flappy Canary - alla scoperta di Modena: punto d'ingresso del gioco.
+// Il motore è diviso in moduli (cartella motore/, uno per tema). Importarli non esegue nulla: il gioco parte solo con avviaGioco(),
+// che chiama l'avvio di ogni modulo nell'ordine in cui il gioco li ha sempre eseguiti. scripts/gioco.ts prepara prima FC (rete, valori e fisica).
+import { iniziaFondamenta } from "./motore/00-fondamenta.js";
+import { iniziaVeicoliEMeteo } from "./motore/01-veicoli-e-meteo.js";
+import { iniziaSfondoCieloECitta } from "./motore/02-sfondo-cielo-e-citta.js";
+import { iniziaSfondoTeatroETerreno } from "./motore/03-sfondo-teatro-e-terreno.js";
+import { iniziaRasterizzazioneEDuomo } from "./motore/04-rasterizzazione-e-duomo.js";
+import { iniziaScenePalazzinaEMuseo } from "./motore/05-scene-palazzina-e-museo.js";
+import { iniziaSceneGhirlandinaEGallucci } from "./motore/06-scene-ghirlandina-e-gallucci.js";
+import { iniziaSceneSavageEPlenaria } from "./motore/07-scene-savage-e-plenaria.js";
+import { iniziaSceneGallucciTaglioEFerrari } from "./motore/08-scene-gallucci-taglio-e-ferrari.js";
+import { iniziaMuseoFerrariAuto3d } from "./motore/09-museo-ferrari-auto-3d.js";
+import { iniziaStazioneECircuito } from "./motore/10-stazione-e-circuito.js";
+import { iniziaStadioETetti } from "./motore/11-stadio-e-tetti.js";
+import { iniziaTettiMercatoEPiazzaXx } from "./motore/12-tetti-mercato-e-piazza-xx.js";
+import { iniziaAlbinelliPomposaEViali } from "./motore/13-albinelli-pomposa-e-viali.js";
+import { iniziaTeatriELargoGaribaldi } from "./motore/14-teatri-e-largo-garibaldi.js";
+import { iniziaAcetaia } from "./motore/15-acetaia.js";
+import { iniziaAulaPlenariaEClub } from "./motore/16-aula-plenaria-e-club.js";
+import { iniziaOsteriaSocialVenerdi } from "./motore/16-osteria-social-venerdi.js";
+import { iniziaPersoneEsnEPalazzoDucale } from "./motore/17-persone-esn-e-palazzo-ducale.js";
+import { iniziaCaniGiostraEBus } from "./motore/18-cani-giostra-e-bus.js";
+import { iniziaAmbulanzaETourInCitta } from "./motore/19-ambulanza-e-tour-in-citta.js";
+import { iniziaMuseiEViaBattisti } from "./motore/20-musei-e-via-battisti.js";
+import { iniziaLuciEGiornoNotte } from "./motore/21-luci-e-giorno-notte.js";
+import { iniziaDisegnoZone } from "./motore/22-disegno-zone.js";
+import { iniziaAudioBase } from "./motore/23-audio-base.js";
+import { iniziaAudioCampioniEScene } from "./motore/24-audio-campioni-e-scene.js";
+import { iniziaStatoERegole } from "./motore/25-stato-e-regole.js";
+import { iniziaSchermate } from "./motore/27-schermate.js";
+import { iniziaReteENotifiche } from "./motore/28-rete-e-notifiche.js";
+import { iniziaPiantina } from "./motore/29-piantina.js";
+import { iniziaMappaDelTourEForm } from "./motore/30-mappa-del-tour-e-form.js";
+import { iniziaComandiEDimensioni } from "./motore/31-comandi-e-dimensioni.js";
+import { iniziaAvvio } from "./motore/32-avvio.js";
+import { iniziaLibroEventi } from "./motore/33-libro-eventi.js";
+
+export function avviaGioco() {
+  iniziaFondamenta();
+  iniziaVeicoliEMeteo();
+  iniziaSfondoCieloECitta();
+  iniziaSfondoTeatroETerreno();
+  iniziaRasterizzazioneEDuomo();
+  iniziaScenePalazzinaEMuseo();
+  iniziaSceneGhirlandinaEGallucci();
+  iniziaSceneSavageEPlenaria();
+  iniziaSceneGallucciTaglioEFerrari();
+  iniziaMuseoFerrariAuto3d();
+  iniziaStazioneECircuito();
+  iniziaStadioETetti();
+  iniziaTettiMercatoEPiazzaXx();
+  iniziaAlbinelliPomposaEViali();
+  iniziaTeatriELargoGaribaldi();
+  iniziaAcetaia();
+  iniziaAulaPlenariaEClub();
+  iniziaOsteriaSocialVenerdi();
+  iniziaPersoneEsnEPalazzoDucale();
+  iniziaCaniGiostraEBus();
+  iniziaAmbulanzaETourInCitta();
+  iniziaMuseiEViaBattisti();
+  iniziaLuciEGiornoNotte();
+  iniziaDisegnoZone();
+  iniziaAudioBase();
+  iniziaAudioCampioniEScene();
+  iniziaStatoERegole();
+  iniziaSchermate();
+  iniziaReteENotifiche();
+  iniziaPiantina();
+  iniziaMappaDelTourEForm();
+  iniziaComandiEDimensioni();
+  iniziaAvvio();
+  iniziaLibroEventi();
+}

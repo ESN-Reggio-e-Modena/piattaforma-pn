@@ -1,0 +1,13 @@
+id: alloggi-oc
+nome: Alloggi OC
+descrizione: Gli alloggi dello staff.
+categoria: esempio-2026
+sezioneArea:
+  id: alloggi-oc
+  componente: app/Sezione.astro
+  ordine: 40
+  gruppi: [oc]
+  etichetta: Alloggi OC
+  classi: [pann-rooming]
+app:
+  modulo: app/modulo.ts

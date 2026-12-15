@@ -1,0 +1,6 @@
+id: pack-fee
+nome: Pack Fee Feste
+descrizione: Le serate comprese nel pack delle Fee Feste.
+categoria: esempio-2026
+app:
+  modulo: app/modulo.ts

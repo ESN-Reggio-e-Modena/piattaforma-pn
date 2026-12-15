@@ -1,0 +1,91 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2><span class="it" set:html={t("area.yaml", "social-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "social-titolo").en} /></h2>
+  <!-- Un solo box alla volta (social.ts, ora di Roma): quello di venerdì dalle 9 di venerdì, quello di sabato dalle 9 di sabato.
+       Ordine in ogni box: giorno, Luogo e orario, Info utili, Tema della festa; nel box di sabato, sotto «Luogo e orario», la tua navetta -->
+  <div class="tema-festa" data-finestra data-dal="2026-12-11T09:00" data-al="2026-12-12T05:00" hidden>
+    <p class="tema-giorno"><span class="it" set:html={t("area.yaml", "tema-ven-giorno").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-giorno").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-info-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-titolo").en} /></h3>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "tema-ven-dove").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-dove").en} /></p>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "tema-ven-quando").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-quando").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-utili-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-utili-titolo").en} /></h3>
+    <ul class="tema-elenco">
+      <li><span class="it" set:html={t("area.yaml", "tema-ven-esclusiva").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-esclusiva").en} /></li>
+      <li><span class="it" set:html={t("area.yaml", "tema-ven-primo").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-primo").en} /></li>
+      <li><span class="it" set:html={t("area.yaml", "tema-ven-secondo").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-secondo").en} /></li>
+      <li><span class="it" set:html={t("area.yaml", "tema-ven-acqua").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-acqua").en} /></li>
+    </ul>
+    <div class="evidenzia" role="note">
+      <p><span class="it" set:html={t("area.yaml", "tema-ven-consumazioni").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-consumazioni").en} /></p>
+      <p><span class="it" set:html={t("area.yaml", "tema-ven-prezzi").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-prezzi").en} /></p>
+      <ul class="tema-elenco" style="display:inline-block;text-align:left;margin:0">
+        <li><span class="it" set:html={t("area.yaml", "tema-ven-prezzo-birra").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-prezzo-birra").en} /></li>
+        <li><span class="it" set:html={t("area.yaml", "tema-ven-prezzo-vino").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-prezzo-vino").en} /></li>
+        <li><span class="it" set:html={t("area.yaml", "tema-ven-prezzo-spritz").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-prezzo-spritz").en} /></li>
+      </ul>
+    </div>
+    <p class="evidenzia" role="note"><span class="it" set:html={t("area.yaml", "tema-ven-avviso").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-avviso").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-tema-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-tema-titolo").en} /></h3>
+    <h3 class="tema-nome"><span class="it" set:html={t("area.yaml", "tema-ven-nome").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-nome").en} /></h3>
+    <div class="tema-scena" id="tema-scena">
+      <img class="fig-rezdora" loading="lazy" src="/assets/area/tema-rezdora.webp" width="661" height="391" alt="Una rezdora con il foulard chiude i tortellini sul piano di lavoro">
+      <img class="fig-umarell" loading="lazy" src="/assets/area/tema-umarell.webp" width="565" height="557" alt="Un umarell con la coppola, appoggiato, guarda la rezdora al lavoro">
+    </div>
+    <p><span class="it" set:html={t("area.yaml", "tema-ven-testo").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-testo").en} /></p>
+<div class="tema-carte">
+      <button type="button" class="tema-carta" data-fig="rezdora" aria-expanded="false">
+        <span class="tema-carta-nome"><span class="it" set:html={t("area.yaml", "tema-ven-rezdora-nome").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-rezdora-nome").en} /></span>
+        <span class="tema-carta-tocca"><span class="it" set:html={t("area.yaml", "tema-ven-tocca").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-tocca").en} /></span>
+        <span class="tema-carta-desc" hidden><span class="it" set:html={t("area.yaml", "tema-ven-rezdora").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-rezdora").en} /></span>
+      </button>
+      <button type="button" class="tema-carta" data-fig="umarell" aria-expanded="false">
+        <span class="tema-carta-nome"><span class="it" set:html={t("area.yaml", "tema-ven-umarell-nome").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-umarell-nome").en} /></span>
+        <span class="tema-carta-tocca"><span class="it" set:html={t("area.yaml", "tema-ven-tocca").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-tocca").en} /></span>
+        <span class="tema-carta-desc" hidden><span class="it" set:html={t("area.yaml", "tema-ven-umarell").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-umarell").en} /></span>
+      </button>
+    </div>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "opz-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-titolo").en} /></h3>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "opz-dove").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-dove").en} /></p>
+    <ul class="tema-elenco">
+      <li><span class="it" set:html={t("area.yaml", "opz-info1").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-info1").en} /></li>
+      <li><span class="it" set:html={t("area.yaml", "opz-info2").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-info2").en} /></li>
+    </ul>
+    <p class="tema-menu"><a class="ar-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfs1lYDjSRT3Sj1cat_diaIOBOCWi95sUQkIpX6jdXqoUWgjQ/viewform" target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "opz-pulsante").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-pulsante").en} /></a></p>
+    <p class="evidenzia" role="note"><span class="it" set:html={t("area.yaml", "opz-avviso").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-avviso").en} /></p>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "opz-contatto").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-contatto").en} /></p>
+    <div class="contatti contatti-off">
+    </div>
+  </div>
+  <div class="tema-festa tema-rosso" data-finestra data-dal="2026-12-12T09:00" data-al="2026-12-13T05:00" hidden>
+    <p class="tema-giorno"><span class="it" set:html={t("area.yaml", "tema-sab-giorno").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-giorno").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-info-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-titolo").en} /></h3>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "festa-info-dove").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-dove").en} /></p>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "festa-info-quando").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-quando").en} /></p>
+    <!-- La tua navetta (scripts/area/navetta.ts, dal profilo: campo navettaSab dai turni navette su Drive) -->
+    <div class="navetta-mia" data-navetta hidden></div>
+    <p class="tema-menu"><a class="ar-btn" data-link-live="navetteUrl" href={LINK_PREDEFINITI.navetteUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "navetta-file").it} /><span class="en" lang="en" set:html={t("area.yaml", "navetta-file").en} /></a></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-utili-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-utili-titolo").en} /></h3>
+    <ul class="tema-elenco">
+      <li><span class="it" set:html={t("area.yaml", "festa-info-1").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-1").en} /></li>
+      <li><span class="it" set:html={t("area.yaml", "festa-info-2").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-2").en} /></li>
+      <li><span class="it" set:html={t("area.yaml", "festa-info-3").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-3").en} /></li>
+      <li><span class="it" set:html={t("area.yaml", "festa-info-4").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-4").en} /></li>
+    </ul>
+    <p class="tema-menu"><a class="ar-btn" href="https://212soup.it/menu/menu-dalle-17/cocktail-bar/" target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "festa-menu-212").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-menu-212").en} /></a></p>
+    <ul class="tema-elenco">
+      <li><span class="it" set:html={t("area.yaml", "festa-info-5").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-5").en} /></li>
+    </ul>
+    <p class="evidenzia" role="alert"><span class="it" set:html={t("area.yaml", "festa-info-avviso").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-avviso").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-tema-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-tema-titolo").en} /></h3>
+    <h3 class="tema-nome"><span class="it" set:html={t("area.yaml", "tema-sab-nome").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-nome").en} /></h3>
+    <p><span class="it" set:html={t("area.yaml", "tema-sab-testo").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-testo").en} /></p>
+    <p class="tema-dress"><span class="it" set:html={t("area.yaml", "tema-sab-dress").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-dress").en} /></p>
+    <!-- Biglietto del buffet con il nome di chi guarda (scritto in TAN Harmoni da scripts/area/avvio.ts); Partecipanti e OC (la nota «ti darà il ticket» è solo per i Partecipanti); la grafica è sempre nera e rossa -->
+    <div class="biglietto" data-visibile-a="partecipante oc" hidden>
+      <img loading="lazy" src="/assets/area/biglietto-buffet.webp" width="1600" height="517" alt="Biglietto del buffet · More than Red">
+      <span class="biglietto-nome" aria-hidden="true"></span>
+    </div>
+    <p class="biglietto-nota evidenzia" data-visibile-a="partecipante oc" hidden><span class="it" set:html={t("area.yaml", "tema-sab-ticket").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-ticket").en} /></p>
+  </div>

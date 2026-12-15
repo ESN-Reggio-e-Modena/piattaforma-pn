@@ -1,0 +1,35 @@
+{
+  "name": "piattaforma-pn",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "app",
+    "strumenti"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "genera": "tsx strumenti/genera/index.ts",
+    "dev": "node strumenti/prepara-ambiente-demo.mjs && npm run genera && npm --prefix generato/functions run build && firebase emulators:exec --project demo-pn --ui \"npm --workspace app run dev\"",
+    "valida": "npm run genera && tsx strumenti/valida.ts",
+    "build": "npm run genera && npm --workspace app run build",
+    "test": "npm run genera && firebase emulators:exec --project demo-pn --only auth,firestore,storage \"npm --prefix generato/functions test && npm --prefix firebase/test test && npm --workspace strumenti test && npm --workspace app test\"",
+    "prepare": "node strumenti/installa-hook.mjs",
+    "configura": "node strumenti/installa-hook.mjs",
+    "tipi": "npm run genera && tsc -p generato/functions --noEmit && tsc -p app --noEmit && tsc -p strumenti --noEmit",
+    "test:veloci": "npm run genera && npm --prefix generato/functions run -s test:veloci && npm --workspace strumenti run -s test:veloci && npm --workspace app run -s test:veloci",
+    "matrice": "tsx strumenti/genera/matrice.ts",
+    "moduli": "tsx strumenti/moduli.ts",
+    "stato": "node strumenti/flusso/pn.mjs stato",
+    "nuovo": "node strumenti/flusso/pn.mjs nuovo",
+    "controlla": "node strumenti/flusso/pn.mjs controlla",
+    "salva": "node strumenti/flusso/pn.mjs salva",
+    "pubblica": "node strumenti/flusso/pn.mjs pubblica",
+    "aggiorna": "node strumenti/flusso/pn.mjs aggiorna",
+    "aiuto": "node strumenti/flusso/pn.mjs aiuto"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

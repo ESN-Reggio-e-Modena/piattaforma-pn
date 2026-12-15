@@ -1,0 +1,10 @@
+id: survival
+nome: Survival Guide
+descrizione: Le guide in italiano e in inglese.
+categoria: generico
+sezioneArea:
+  id: survival
+  componente: app/Sezione.astro
+  ordine: 200
+  gruppi: [partecipante, oc, fee]
+  etichetta: Survival Guide

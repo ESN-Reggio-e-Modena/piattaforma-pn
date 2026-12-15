@@ -1,0 +1,21 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2><span class="it" set:html={t("area.yaml", "codice-di-condotta").it} /><span class="en" lang="en" set:html={t("area.yaml", "codice-di-condotta").en} /></h2>
+  <div class="ar-griglia">
+    <article class="ar-card">
+      <img loading="lazy" class="ar-img ic ic-blu" src="/assets/area/codice-blu.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-rosso" src="/assets/area/codice-rosso.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-giallo" src="/assets/area/codice-giallo.webp" width="720" height="720" alt="">
+      <p><span class="it" set:html={t("area.yaml", "le-regole-di-esn-italia").it} /><span class="en" lang="en" set:html={t("area.yaml", "le-regole-di-esn-italia").en} /></p>
+      <a class="ar-btn" data-link-live="codiceUrl" href={LINK_PREDEFINITI.codiceUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "leggi-il-codice").it} /><span class="en" lang="en" set:html={t("area.yaml", "leggi-il-codice").en} /></a>
+    </article>
+    <article class="ar-card">
+      <img loading="lazy" class="ar-img ic ic-blu" src="/assets/area/segnalazioni-blu.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-rosso" src="/assets/area/segnalazioni-rosso.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-giallo" src="/assets/area/segnalazioni-giallo.webp" width="720" height="720" alt="">
+      <p><span class="it" set:html={t("area.yaml", "hai-assistito-a-una-violazione").it} /><span class="en" lang="en" set:html={t("area.yaml", "hai-assistito-a-una-violazione").en} /></p>
+      <a class="ar-btn" data-link-live="segnalazioniUrl" href={LINK_PREDEFINITI.segnalazioniUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "apri-il-modulo").it} /><span class="en" lang="en" set:html={t("area.yaml", "apri-il-modulo").en} /></a>
+    </article>
+  </div>

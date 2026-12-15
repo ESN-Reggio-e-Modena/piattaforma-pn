@@ -1,0 +1,70 @@
+rules_version = '2';
+// Regole Firestore della PN (ARCHITETTURA, revisione R3, R15).
+// La registrazione dal client è aperta: non ci si fida mai di request.auth != null da solo,
+// servono i claim messi dalle Functions (iscritto, consenso, gruppo, ruoli).
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function loggato() { return request.auth != null; }
+    function ruolo(r) { return loggato() && request.auth.token.get(r, false) == true; }
+    function iscritto() {
+      return loggato()
+        && request.auth.token.get('iscritto', false) == true
+        && request.auth.token.get('consenso', false) == true;
+    }
+    function oc() { return iscritto() && request.auth.token.get('gruppo', '') == 'oc'; }
+
+    match /partecipanti/{uid} {
+      allow read: if (iscritto() && request.auth.uid == uid) || oc();   // R15: intolleranze solo a sé e all'OC
+      allow write: if false;                                              // solo Functions
+    }
+
+    match /consensi/{uid} {
+      allow read: if (iscritto() && request.auth.uid == uid) || ruolo('organizzatore');
+      allow write: if false;                                              // solo registraConsensi
+    }
+
+    match /live/{doc} {
+      allow read: if iscritto() || ruolo('comunicazione') || ruolo('dev');
+      allow write: if ruolo('comunicazione') || ruolo('dev');
+    }
+
+    match /avvisi/{id} {
+      allow read: if iscritto()
+                  && resource.data.pubblicato == true
+                  && request.auth.token.get('gruppo', '') in resource.data.visibileA;
+      allow read, write: if ruolo('comunicazione') || ruolo('dev');
+    }
+
+    // Turni OC/Staff: inseriti a mano dalla console Firebase (le regole non valgono per chi la usa); i client possono solo leggerli.
+    match /turni/{id} {
+      allow read: if oc() || ruolo('organizzatore') || ruolo('dev');
+    }
+
+    match /report/{id} {
+      allow read: if ruolo('iscrizioni') || ruolo('comunicazione') || ruolo('dev');
+      allow write: if false;                                              // solo Functions
+    }
+
+    // Flappy Canary: lo stato e la classifica li leggono i giocatori (chi ha accesso all'area), li scrivono solo le Functions.
+    // La classifica si legge solo se l'admin l'ha resa visibile. Nomi, partite in corso, iscritti push e chiavi: chiusi del tutto.
+    function admingioco() { return ruolo('comunicazione') || ruolo('organizzatore') || ruolo('dev'); }
+    match /flappy/impostazioni {
+      allow read: if iscritto() || admingioco();
+      allow write: if false;
+    }
+    match /flappy/classifica {
+      allow read: if admingioco()
+                  || (iscritto()
+                      && (!exists(/databases/$(db)/documents/flappy/impostazioni)
+                          || get(/databases/$(db)/documents/flappy/impostazioni).data.get('classificaVisibile', true) == true));
+      allow write: if false;
+    }
+    match /flappyGiocatori/{uid} {
+      allow read: if iscritto() && request.auth.uid == uid;               // il proprio nome e record
+      allow write: if false;
+    }
+
+    // @@MODULI@@
+    match /{document=**} { allow read, write: if false; }                 // tutto il resto: chiuso
+  }
+}

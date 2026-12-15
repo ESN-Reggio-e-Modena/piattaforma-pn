@@ -1,0 +1,53 @@
+---
+// Schermate di accesso dell'area: login con email e password, recupero/primo accesso, consensi, non iscritto.
+// Stessa grafica della vecchia card-login; la logica è in scripts/area/avvio.ts.
+import { ta } from "../../lib/contenuti";
+import T from "../comuni/Testo.astro";
+import Occhio from "../comuni/Occhio.astro";
+---
+<div class="card-login" id="login" hidden>
+  <img class="cuore" src="/assets/marchio.svg" alt="">
+  <h1><T v={ta("titolo-login")} /></h1>
+
+  <form id="f-login" novalidate>
+    <p class="intro"><T v={ta("intro-login")} /></p>
+    <label class="sr-only" for="email"><T v={ta("etichetta-email")} /></label>
+    <input id="email" name="username" type="email" autocomplete="username" required placeholder="nome@esempio.it">
+    <label class="sr-only" for="password"><T v={ta("etichetta-password")} /></label>
+    <span class="pw-campo"><input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Password"><Occhio /></span>
+    <button type="submit"><T v={ta("accedi")} /></button>
+    <button type="button" class="link-secondario" id="vai-recupero"><T v={ta("primo-accesso")} /></button>
+  </form>
+
+  <form id="f-recupero" novalidate hidden>
+    <p class="intro"><T v={ta("recupero-intro")} /></p>
+    <label class="sr-only" for="email-recupero"><T v={ta("etichetta-email")} /></label>
+    <input id="email-recupero" type="email" autocomplete="email" required placeholder="nome@esempio.it">
+    <button type="submit"><T v={ta("invia-link")} /></button>
+    <button type="button" class="link-secondario torna-login"><T v={ta("torna-login")} /></button>
+  </form>
+
+  <form id="f-consenso" novalidate hidden>
+    <p class="intro"><T v={ta("consenso-intro")} /></p>
+    <a class="ar-btn" id="c-informativa-link" href="/informativa-privacy.pdf" target="_blank" rel="noopener"><T v={ta("informativa-apri")} /></a>
+    <p class="suggerimento-scorri" id="c-suggerimento" aria-live="polite"><T v={ta("scorri-suggerimento")} /></p>
+    <label class="consenso">
+      <input type="checkbox" id="c-privacy" disabled>
+      <span><b><T v={ta("privacy-titolo")} /></b><br><T v={ta("privacy-testo")} /></span>
+    </label>
+    <label class="consenso">
+      <input type="checkbox" id="c-immagini" disabled>
+      <span><b><T v={ta("immagini-titolo")} /></b><br><T v={ta("immagini-testo")} /></span>
+    </label>
+    <button type="submit" id="c-invia" class="spento" aria-disabled="true"><T v={ta("consenso-accetta")} /></button>
+    <button type="button" class="link-secondario esci"><T v={ta("esci")} /></button>
+  </form>
+
+  <div id="f-estraneo" hidden>
+    <p class="intro"><T v={ta("non-iscritto")} /></p>
+    <button type="button" class="link-secondario esci"><T v={ta("esci")} /></button>
+  </div>
+
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <p class="nota"><T v={ta("nota-spam")} /></p>
+</div>

@@ -1,0 +1,25 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2><span class="it" set:html={t("area.yaml", "flappy-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "flappy-titolo").en} /></h2>
+  <p class="flappy-testo"><span class="it" set:html={t("area.yaml", "flappy-testo").it} /><span class="en" lang="en" set:html={t("area.yaml", "flappy-testo").en} /></p>
+  <div class="flappy-riga ar-flappy">
+      <button type="button" class="flappy-anteprima" data-flappy-gioca aria-label="Flappy Canary">
+        <img loading="lazy" src="/assets/area/gioco-telefono.webp" width="520" height="977" alt="Anteprima di Flappy Canary in un cellulare: il menu del gioco">
+        <span class="flappy-play" aria-hidden="true">▶</span>
+      </button>
+    <div class="flappy-tasti">
+        <button type="button" class="ar-btn" data-flappy-gioca><span class="it" set:html={t("area.yaml", "flappy-apri").it} /><span class="en" lang="en" set:html={t("area.yaml", "flappy-apri").en} /></button>
+        <a class="ar-btn" id="flappy-home" href="/gioco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M8.5 11.5h7"/></svg><span class="it" set:html={t("area.yaml", "flappy-home").it} /><span class="en" lang="en" set:html={t("area.yaml", "flappy-home").en} /></a>
+        <p class="flappy-home-msg" id="flappy-home-msg" role="status" hidden><span class="it" set:html={t("area.yaml", "flappy-home-copiato").it} /><span class="en" lang="en" set:html={t("area.yaml", "flappy-home-copiato").en} /></p>
+        <div class="flappy-top" id="flappy-top" hidden>
+          <h3><span class="it" set:html={t("area.yaml", "flappy-top10").it} /><span class="en" lang="en" set:html={t("area.yaml", "flappy-top10").en} /></h3>
+          <table>
+            <thead><tr><th scope="col">#</th><th scope="col"><span class="it" set:html={t("area.yaml", "flappy-nome").it} /><span class="en" lang="en" set:html={t("area.yaml", "flappy-nome").en} /></th><th scope="col"><span class="it" set:html={t("area.yaml", "flappy-punti").it} /><span class="en" lang="en" set:html={t("area.yaml", "flappy-punti").en} /></th></tr></thead>
+            <tbody id="flappy-top-righe"></tbody>
+          </table>
+          <p class="flappy-top-vuota" id="flappy-top-vuota" hidden><span class="it" set:html={t("area.yaml", "flappy-top-vuota").it} /><span class="en" lang="en" set:html={t("area.yaml", "flappy-top-vuota").en} /></p>
+        </div>
+    </div>
+  </div>

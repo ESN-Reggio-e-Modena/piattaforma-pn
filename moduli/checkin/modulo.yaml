@@ -1,0 +1,14 @@
+id: checkin
+nome: Check-in
+descrizione: Dove e quando fare il check-in.
+categoria: generico
+sezioneArea:
+  id: checkin
+  componente: app/Sezione.astro
+  ordine: 20
+  gruppi: [partecipante, fee]
+  etichetta: Check-in
+linkLive:
+  - campo: checkinUrl
+    etichetta: Guida al check-in e al welcome kit
+    predefinito: https://example.org/check-in

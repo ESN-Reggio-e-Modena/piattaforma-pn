@@ -1,0 +1,53 @@
+id: prova
+nome: Modulo di prova
+descrizione: Un modulo finto che serve solo a provare il generatore.
+categoria: esempio-2026
+richiedeGruppi: [partecipante, oc, fee]
+sezioneArea:
+  id: prova
+  componente: app/Sezione.astro
+  ordine: 900
+  gruppi: [partecipante, oc, fee]
+  etichetta: Modulo di prova
+schedaPannello:
+  nome: Prova
+  ruoli: [dev]
+functions:
+  indice: index
+regole:
+  firestore: regole/firestore.rules
+collezioni: [prova]
+campiProfilo:
+  - campo: nome
+    regola: sempre
+ruoli: []
+interruttori:
+  - campo: prova
+    etichetta: Modulo di prova
+    chi: a tutti
+linkLive:
+  - campo: provaUrl
+    etichetta: Link di prova
+    predefinito: https://example.com/prova
+fontiDrive:
+  - id: prova
+    parser: leggiProva
+    scrittura: scriviProva
+testi:
+  - chiave: prova-titolo
+    it: Modulo di prova
+    en: Test module
+opzioni:
+  colore: blu
+indici:
+  - collectionGroup: prova
+    queryScope: COLLECTION
+    fields:
+      - fieldPath: creato
+        order: DESCENDING
+headerHosting:
+  - source: /prova
+    headers:
+      - key: Cache-Control
+        value: no-cache
+dipendenzeNpm: []

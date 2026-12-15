@@ -1,0 +1,10 @@
+id: turni
+nome: Turni OC
+descrizione: I turni dello staff.
+categoria: esempio-2026
+sezioneArea:
+  id: turni
+  componente: app/Sezione.astro
+  ordine: 30
+  gruppi: [oc]
+  etichetta: Turni OC

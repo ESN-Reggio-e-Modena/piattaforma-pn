@@ -1,0 +1,20 @@
+# Moduli generici accesi nel profilo neutro. I moduli esempio-2026 restano spenti.
+moduli:
+  sigle:
+    acceso: true
+  checkin:
+    acceso: true
+  conto:
+    acceso: true
+  intolleranze:
+    acceso: true
+  rooming:
+    acceso: true
+  trasporti:
+    acceso: true
+  contatti:
+    acceso: true
+  codice:
+    acceso: true
+  survival:
+    acceso: true

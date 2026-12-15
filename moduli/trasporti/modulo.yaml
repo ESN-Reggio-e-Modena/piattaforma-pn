@@ -1,0 +1,11 @@
+id: trasporti
+nome: Trasporti
+descrizione: Come arrivare e muoversi.
+categoria: generico
+sezioneArea:
+  id: trasporti
+  componente: app/Sezione.astro
+  ordine: 100
+  gruppi: [partecipante, oc, fee]
+  etichetta: Trasporti
+  classi: [ar-larga]

@@ -1,0 +1,10 @@
+id: contatti
+nome: Contatti
+descrizione: L'email dell'edizione per scrivere agli organizzatori.
+categoria: generico
+sezioneArea:
+  id: contatti
+  componente: app/Sezione.astro
+  ordine: 500
+  gruppi: [partecipante, oc, fee]
+  etichetta: Contatti

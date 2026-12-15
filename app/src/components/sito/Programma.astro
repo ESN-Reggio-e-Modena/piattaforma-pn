@@ -1,0 +1,15 @@
+---
+// I testi stanno in comunicazione/contenuti/home.yaml
+import { t } from "../../lib/contenuti";
+import Giorni from "./Giorni.astro";
+---
+  <!-- ============ PROGRAMMA ============ -->
+  <section class="band band-blu programma" id="programma" aria-labelledby="programma-h">
+    <div class="wrap">
+      <div class="orn-row"><span class="uc uc-v5 orn" style="--d:-.3s" aria-hidden="true"><img loading="lazy" decoding="async" class="l-far" src="/assets/canarini/anim/v5-far.webp" alt=""><img loading="lazy" decoding="async" class="l-body" src="/assets/canarini/anim/v5-body.webp" alt=""><img loading="lazy" decoding="async" class="l-near" src="/assets/canarini/anim/v5-near.webp" alt=""></span></div>
+      <div class="section-head">
+        <h2 id="programma-h"><span class="it" set:html={t("home.yaml", "programma").it} /><span class="en" lang="en" set:html={t("home.yaml", "programma").en} /></h2>
+      </div>
+            <Giorni />
+    </div>
+  </section>

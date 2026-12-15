@@ -1,0 +1,6 @@
+id: badge
+nome: Badge
+descrizione: Il badge personale con fronte, retro e intolleranze.
+categoria: generico
+app:
+  modulo: app/modulo.ts

@@ -1,0 +1,7 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { EDIZIONE } from "../../../app/src/lib/edizione";
+---
+<h2><span class="it" set:html={t("area.yaml", "contatti-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "contatti-titolo").en} /></h2>
+<p><span class="it" set:html={t("area.yaml", "contatti-intro").it} /><span class="en" lang="en" set:html={t("area.yaml", "contatti-intro").en} /></p>
+<a class="ar-btn" href={"mailto:" + EDIZIONE.email}>{EDIZIONE.email}</a>

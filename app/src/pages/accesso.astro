@@ -1,0 +1,42 @@
+---
+// Gestore d'azione di Firebase Auth (URL d'azione: https://<dominio dell'edizione>/accesso):
+// qui il partecipante sceglie la password dal link dell'email di invito o di recupero.
+import Base from "../layouts/Base.astro";
+import Testata from "../components/area/Testata.astro";
+import T from "../components/comuni/Testo.astro";
+import { carica, ta } from "../lib/contenuti";
+import "../styles/area.css";
+const { testi } = carica<{ testi: Record<string, { it: string; en: string }> }>("accesso.yaml");
+import Occhio from "../components/comuni/Occhio.astro";
+import { EDIZIONE } from "../lib/edizione";
+---
+<Base titolo={`Scegli la tua password · ${EDIZIONE.nome}`} noindex>
+  <Testata />
+  <main class="area">
+    <div class="wrap">
+      <div class="card-login" id="scegli">
+        <img class="cuore" src="/assets/marchio.svg" alt="">
+        <h1><T v={ta("scegli-titolo")} /></h1>
+        <form id="f-scegli" novalidate hidden>
+          <p class="intro"><T v={ta("scegli-intro")} /> <b id="account-email"></b></p>
+          <input type="email" class="sr-only" autocomplete="username" tabindex="-1" aria-hidden="true" id="email-nascosta">
+          <label for="pw1"><T v={ta("nuova-password")} /></label>
+          <span class="pw-campo"><input id="pw1" type="password" autocomplete="new-password" minlength="8" required><Occhio /></span>
+          <label for="pw2"><T v={ta("ripeti-password")} /></label>
+          <span class="pw-campo"><input id="pw2" type="password" autocomplete="new-password" minlength="8" required><Occhio /></span>
+          <button type="submit"><T v={ta("salva-entra")} /></button>
+        </form>
+        <div id="scaduto" hidden>
+          <p class="intro"><T v={ta("link-scaduto")} /></p>
+          <a class="ar-btn" href="/area"><T v={ta("chiedi-nuovo")} /></a>
+        </div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <p id="caricamento" style="font-weight:600"><T v={ta("caricamento")} /></p>
+      </div>
+    </div>
+  </main>
+  <script type="application/json" id="testi-accesso" set:html={JSON.stringify(testi)} />
+  <script>
+    import "../scripts/accesso";
+  </script>
+</Base>

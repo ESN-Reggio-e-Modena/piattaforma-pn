@@ -1,0 +1,32 @@
+name: Proponi un modulo o una modifica
+description: Proponi una nuova funzione, un modulo o un miglioramento del modello.
+title: "[Proposta] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie per la proposta. Descrivi il bisogno prima della soluzione.
+  - type: textarea
+    id: bisogno
+    attributes:
+      label: Quale bisogno risolve
+      description: Chi ne ha bisogno e in quale momento della PN.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Come potrebbe funzionare
+      description: Una descrizione semplice della proposta.
+    validations:
+      required: true
+  - type: textarea
+    id: alternativa
+    attributes:
+      label: Alternative
+      description: Ci sono già altri modi per risolvere lo stesso bisogno?
+  - type: textarea
+    id: dati
+    attributes:
+      label: Dati e permessi
+      description: Indica quali dati servono, chi deve vederli e se ci sono aspetti di privacy o sicurezza.

@@ -1,0 +1,30 @@
+# Dipendenze e build
+node_modules/
+/generato/
+firebase/test/generati/
+functions/src/lib/import.generato.ts
+app/dist/
+app/.astro/
+functions/lib/
+.firebase/
+*-debug.log
+.vitest/
+firebase-debug.*.log
+.DS_Store
+.superpowers/
+
+# Segreti
+.env
+.env.*
+*-chiave*.json
+
+# Dati personali dei partecipanti (mai nella repo)
+**/*.xlsx
+**/*.csv
+# resti della vecchia versione del sito: badge, elenchi e cartelle generate con i dati dei partecipanti
+/badge/
+/private/
+/public/
+firebase/test/node_modules/
+app/public/assets/
+app/public/font/

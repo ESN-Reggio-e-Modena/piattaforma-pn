@@ -1,0 +1,12 @@
+id: intolleranze
+nome: Intolleranze
+descrizione: Le intolleranze e le diete.
+categoria: generico
+sezioneArea:
+  id: intolleranze
+  componente: app/Sezione.astro
+  ordine: 50
+  gruppi: [oc, partecipante]
+  etichetta: Intolleranze
+app:
+  modulo: app/modulo.ts

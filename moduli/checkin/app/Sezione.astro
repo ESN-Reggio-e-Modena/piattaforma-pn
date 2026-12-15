@@ -1,0 +1,11 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2 data-visibile-a="partecipante"><span class="it" set:html={t("area.yaml", "checkin-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "checkin-titolo").en} /></h2>
+  <h2 data-visibile-a="fee"><span class="it" set:html={t("area.yaml", "checkin-titolo-fee").it} /><span class="en" lang="en" set:html={t("area.yaml", "checkin-titolo-fee").en} /></h2>
+  <p data-visibile-a="fee"><span class="it" set:html={t("area.yaml", "checkin-info-fee").it} /><span class="en" lang="en" set:html={t("area.yaml", "checkin-info-fee").en} /></p>
+  <p data-visibile-a="partecipante"><span class="it" set:html={t("area.yaml", "checkin-info-in").it} /><span class="en" lang="en" set:html={t("area.yaml", "checkin-info-in").en} /></p>
+  <p data-visibile-a="partecipante"><span class="it" set:html={t("area.yaml", "checkin-info-hotel").it} /><span class="en" lang="en" set:html={t("area.yaml", "checkin-info-hotel").en} /></p>
+  <p><span class="it" set:html={t("area.yaml", "checkin-welcome-kit").it} /><span class="en" lang="en" set:html={t("area.yaml", "checkin-welcome-kit").en} /></p>
+  <a class="ar-btn" data-link-live="checkinUrl" href={LINK_PREDEFINITI.checkinUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "checkin-welcome-kit-apri").it} /><span class="en" lang="en" set:html={t("area.yaml", "checkin-welcome-kit-apri").en} /></a>

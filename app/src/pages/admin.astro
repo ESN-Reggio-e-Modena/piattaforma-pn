@@ -1,0 +1,355 @@
+---
+// Pannello /admin per OC, WG Comunicazione e WG Iscrizioni. Solo in italiano: è uno strumento interno.
+// Le schede compaiono solo con il ruolo giusto e solo se il modulo che le usa è acceso; regole e Functions controllano comunque i permessi.
+import Base from "../layouts/Base.astro";
+import "../styles/area.css";
+import { EDIZIONE } from "../lib/edizione";
+import { LINK_DOCUMENTI } from "../scripts/area/live";
+import { moduloAcceso } from "../../../generato/moduli.generati";
+---
+<Base titolo={`Pannello · ${EDIZIONE.nome}`} noindex>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="/" aria-label="Torna al sito"><img src="/assets/logo-pn.svg" alt={EDIZIONE.nome} width="130" height="46"></a>
+    <button class="btn-esci" id="esci" type="button" hidden>Esci</button>
+    <a class="btn-torna" href="/area">← Area</a>
+  </div></header>
+  <main class="area admin">
+    <div class="wrap">
+      <div class="card-login" id="login" hidden>
+        <h1>Pannello</h1>
+        <form id="f-login" novalidate>
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" type="email" autocomplete="username" placeholder="Email" required>
+          <label class="sr-only" for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+          <button type="submit">Accedi</button>
+        </form>
+        <p class="msg" id="msg-login" role="status"></p>
+      </div>
+      <p id="nessun-ruolo" hidden>Questo account non ha ruoli nel pannello. Chiedi a un informatico.</p>
+
+      <nav class="schede" id="schede" hidden></nav>
+
+      <section class="ar-sez pann rapide scheda" id="scheda-bacheca" data-ruolo="comunicazione" data-nome="Bacheca" hidden>
+        <h2>Bacheca</h2>
+        <ul id="rap-avvisi" class="avvisi lista-rapida"></ul>
+        <button class="ar-btn" type="button" id="bach-nuovo">Nuovo messaggio</button>
+        <form id="bach-form" class="rap-avviso" hidden>
+          <p><b id="bach-nome">Nuovo messaggio</b></p>
+          <label>Titolo (IT) <input id="bach-titolo" maxlength="120" required></label>
+          <label>Testo (IT) <textarea id="bach-testo" rows="3" maxlength="800"></textarea></label>
+          <details>
+            <summary>Inglese (se vuoto, si traduce in automatico)</summary>
+            <label>Titolo EN <input id="bach-titolo-en" maxlength="120"></label>
+            <label>Testo EN <textarea id="bach-testo-en" rows="3" maxlength="800"></textarea></label>
+          </details>
+          <label class="riga"><input type="checkbox" id="bach-alta"> Importante (evidenziato in bacheca)</label>
+          <fieldset class="pre-gruppi"><legend>Chi lo riceve</legend>
+            <label><input type="checkbox" name="bach-gruppo" value="partecipante" checked> Partecipanti</label>
+            <label><input type="checkbox" name="bach-gruppo" value="fee" checked> FEE Feste</label>
+            <label><input type="checkbox" name="bach-gruppo" value="oc" checked> OC e Staff</label>
+          </fieldset>
+          <button class="ar-btn grande" type="submit">Salva</button>
+          <button class="ar-btn" type="button" id="bach-annulla">Annulla</button>
+          <p class="msg" id="bach-msg" role="status"></p>
+        </form>
+      </section>
+
+      <section class="ar-sez pann rapide scheda" id="scheda-sezioni" data-ruolo="comunicazione" data-nome="Sezioni dell'area" hidden>
+        <h2>Sezioni dell'area</h2>
+        <div id="rap-interruttori" class="interruttori"></div>
+        <p class="msg" id="rap-live-msg" role="status"></p>
+      </section>
+
+
+
+
+      <section class="ar-sez pann scheda" data-ruolo="comunicazione" data-nome="Contenuti live" hidden>
+        <h2>Contenuti live dell'area</h2>
+        <form id="live-form">
+          {LINK_DOCUMENTI.map((l) => (
+            <label>{l.etichetta} <input id={`live-${l.campo}`} data-link-campo={l.campo} type="url" placeholder="https://…"></label>
+          ))}
+          <button class="ar-btn" type="submit">Salva</button>
+        </form>
+        <p class="msg" id="live-msg" role="status"></p>
+      </section>
+
+
+      <section class="ar-sez pann scheda" data-ruolo="comunicazione organizzatore" data-nome="Accessi" id="scheda-accessi" hidden>
+        <h2>Chi ha fatto l'accesso</h2>
+        <div id="acc-corpo"></div>
+      </section>
+
+      {moduloAcceso("turni") && (
+      <section class="ar-sez pann scheda" data-ruolo="organizzatore" data-nome="Turni" id="scheda-turni" hidden>
+        <h2>Turni di OC e Staff</h2>
+        <div id="tg-corpo"></div>
+      </section>
+      )}
+
+      <section class="ar-sez pann scheda" data-ruolo="organizzatore" data-nome="Ruoli" id="scheda-ruoli" hidden>
+        <h2>Ruoli del pannello</h2>
+        <p class="fa-nota">Cerca tra OC e Staff per nome o email, poi «Assegna ruoli» o «Modifica ruoli» sulla sua riga: ogni ruolo apre le schede indicate. I ruoli si danno solo a OC e Staff; il ruolo <b>dev</b> lo cambia solo un dev.</p>
+        <div id="ru-corpo"></div>
+      </section>
+
+      {moduloAcceso("drive-sync") && (
+      <section class="ar-sez pann scheda" data-ruolo="organizzatore iscrizioni" data-nome="File da Drive" id="scheda-file-drive" hidden>
+        <h2>File che si aggiornano da Drive</h2>
+        <div id="fd-corpo"></div>
+      </section>
+      )}
+
+      {moduloAcceso("flappy") && (
+      <section class="ar-sez pann scheda" data-ruolo="comunicazione organizzatore" data-nome="Flappy Canary" id="scheda-flappy" hidden>
+        <h2>Gestione Flappy Canary</h2>
+        <div id="fa-corpo"></div>
+      </section>
+      )}
+
+
+    </div>
+  </main>
+  <script>
+    import "../scripts/admin";
+  </script>
+</Base>
+
+<style is:global>
+  /* Il pannello si usa anche dal telefono durante il weekend: niente scroll orizzontale a 360px, pulsanti da 48px. */
+  .admin .wrap { min-width: 0; }
+  .admin .ar-sez { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; grid-template-columns: minmax(0, 1fr); }
+  .admin .ar-sez > * { min-width: 0; max-width: 100%; }
+  .admin .scheda, .admin .rapide { text-align: left; }
+  .admin .ar-btn, .admin .scheda button, .admin .rapide button { min-height: 48px; }
+  .admin .ar-btn { margin: 0.3em 0; }
+  .admin input[type=file] { max-width: 100%; font: inherit; }
+  .admin code { overflow-wrap: anywhere; }
+  .admin label.riga, .admin fieldset label { display: flex; gap: 10px; align-items: center; min-height: 44px; margin: 0.2em 0; }
+  .admin input[type=checkbox] { width: 22px; height: 22px; flex: none; accent-color: var(--blu); }
+  /* testo su più righe: la casella resta in pari con la prima riga */
+  .admin details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--blu); }
+  .nota-piccola { font-size: 0.85rem; opacity: 0.8; margin: 0.2em 0; }
+  .ar-sez.pann.rapide { border-top-color: var(--rosso); }
+  /* scheda Notifiche: titoli dei blocchi (Chi le riceve, Documenti aggiornati, Invia un avviso, Ultimi invii, Notifiche programmate) più grandi */
+  /* tendine della scheda Notifiche (chiuse di default) */
+  .nt-tendina { margin-top: 10px; border: 1px solid #ddd; border-radius: 12px; background: #fff; padding: 0 14px; }
+  .nt-tendina > summary { cursor: pointer; padding: 12px 0; font-weight: 700; font-size: 1.3rem; color: var(--blu); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  .nt-tendina > summary::-webkit-details-marker { display: none; }
+  .nt-tendina > summary em { font-style: normal; font-size: 0.85rem; min-width: 1.8em; text-align: center; padding: 2px 8px; border-radius: 999px; background: #eee; margin-left: auto; color: #333; }
+  .nt-tendina > summary::after { content: "▾"; transition: transform .2s; }
+  .nt-tendina[open] > summary::after { transform: rotate(180deg); }
+  .nt-tendina[open] { padding-bottom: 12px; }
+  .nt-tendina .nt-tendina { border: 0; padding: 0; }
+  #nt-corpo, #prog-blocco { width: 100%; justify-self: stretch; box-sizing: border-box; }
+  #nt-corpo details.fa-blocco { display: block; box-shadow: none; border: 1px solid #ddd; border-radius: 12px; padding: 0 14px; margin-top: 10px; }
+  #nt-corpo details.fa-blocco[open] { padding-bottom: 14px; }
+  .nt-tendina > summary { line-height: 1.2; font-size: 1.25rem; gap: 10px; }
+  .nt-tendina[open] > summary { padding-bottom: 8px; }
+  .nt-tendina > :not(summary) { margin-top: 8px; }
+  /* calendario delle notifiche programmate: una colonna per giorno, una riga per ora */
+  /* turni: calendario completo (scorre di lato) e scheda del turno scelto */
+  .tg-cal { overflow-x: auto; padding-bottom: 6px; }
+  .tg-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+  .tg-nav b { flex: 1; text-align: center; font-size: 1.15rem; color: var(--blu); }
+  .tg-nav button { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--blu); background: #fff; color: var(--blu); font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 0 0 4px; }
+  .tg-nav button:disabled { opacity: 0.3; cursor: default; }
+  .tg-cal { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .tg-cal .cal-ore { position: sticky; left: 0; z-index: 4; background: var(--carta, #fff); }
+  .tg-cal .cal-ore i { font-size: 0.8rem; opacity: 0.85; }
+  .tg-cal button.cal-turno { font-size: 0.88rem; line-height: 1.2; padding: 4px 6px; color: #25266b; }
+  .tg-cal .cal-turno span { font-weight: 700; }
+  .tg-cal .cal-turno { background: #eef0fb; border-left-color: var(--blu); color: #25266b; }
+  .tg-cal .cal-turno.scelto { box-shadow: 0 0 0 2px var(--blu); }
+  .tg-cal .cal-giorno { color: var(--blu); }
+  .tg-sheet { position: fixed; left: 8px; right: 8px; bottom: 8px; max-height: 62vh; overflow: auto; z-index: 60; background: #fff; border-radius: 16px; padding: 16px 16px 14px; box-shadow: 0 12px 34px rgba(30, 20, 60, 0.4), 0 0 0 2px var(--blu); text-align: left; }
+  .tg-sheet h3 { margin: 0 2em 0.3em 0; font-size: 1.4rem; color: var(--blu); }
+  .tg-sheet p { margin: 0.35em 0; }
+  .tg-sheet .tg-chiudi { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #eee; font-size: 1.3rem; cursor: pointer; min-height: 0; }
+  .tg-sheet .azioni { display: flex; gap: 8px; margin-top: 10px; }
+  .cal-nt-griglia { display: grid; grid-template-columns: 3.2em repeat(3, minmax(0, 1fr)); gap: 4px; align-items: start; font-size: 0.85rem; }
+  .cal-nt-giorno { text-align: center; padding: 6px 2px; border-radius: 8px; background: var(--blu); color: #fff; }
+  .cal-nt-ora { color: #6b6558; font-size: 0.8rem; padding-top: 6px; text-align: right; }
+  .cal-nt-cella { display: grid; gap: 3px; min-height: 28px; border-top: 1px solid #eee; padding-top: 3px; }
+  .cal-nt { font: inherit; font-size: 0.78rem; line-height: 1.2; text-align: left; padding: 5px 6px; border-radius: 8px; border: 1px solid #b9c0e6; background: #eef0fb; color: #25266b; cursor: pointer; overflow-wrap: anywhere; }
+  .cal-nt b { display: block; font-size: 0.78rem; }
+  .cal-nt.partita { background: #e3f5e8; border-color: #8cc9a1; color: #17703a; }
+  .cal-nt-altre { display: grid; gap: 4px; }
+  #scheda-flappy .fa-blocco > h3 { font-size: 1.7rem; line-height: 1.15; text-transform: uppercase; margin: 1.2em 0 0.4em; color: var(--blu); }
+  #scheda-notifiche h3 { font-size: 1.7rem; line-height: 1.15; margin: 1.2em 0 0.4em; color: var(--blu); }
+  .rapide h3 { margin: 1em 0 0.4em; color: var(--blu); }
+  .rapide .ar-btn.grande { width: 100%; max-width: 560px; }
+  .admin .avvisi { list-style: none; padding: 0; margin: 0.5em 0 0; }
+  .admin .avvisi li { background: var(--carta); border-left: 4px solid var(--blu); border-radius: 8px; padding: 0.6em 0.9em; margin-bottom: 0.6em; }
+  .admin .avvisi li.alta { border-left-color: var(--giallo); }
+  .lista-rapida small { display: block; opacity: 0.75; }
+  .lista-rapida li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .lista-rapida li > span { flex: 1 1 180px; min-width: 0; }
+  .avvisi button { font: inherit; font-weight: 700; border: 2px solid var(--blu); background: #fff; color: var(--blu); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+  .rap-avviso { margin: 0.8em 0; max-width: 620px; }
+  .rap-avviso label { display: block; margin: 0.5em 0; font-weight: 600; }
+  .rap-avviso input[type=text], .rap-avviso input:not([type]), .rap-avviso input[type=datetime-local], .rap-avviso textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 2px solid var(--blu); border-radius: 10px; }
+  .rap-avviso label.riga, .pre-gruppi label { font-weight: 400; }
+  .pre-gruppi { border: 0; padding: 0; margin: 0.6em 0; }
+  .interruttori h4 { margin: 1.2em 0 0.4em; padding-left: 10px; border-left: 6px solid var(--blu); }
+  .interruttori h4.area-partecipante { border-left-color: var(--blu); }
+  .interruttori h4.area-oc { border-left-color: var(--rosso); }
+  .interruttori h4.area-fee { border-left-color: var(--giallo); }
+  .acc-banner { margin: 1.4em 0 0.4em; padding: 10px 16px; border-radius: 12px; color: #fff; background: var(--blu); font-family: var(--body); font-size: 1.05rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; }
+  .pres-menu { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .pres-menu button { font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--blu); background: #fff; color: var(--blu); cursor: pointer; min-height: 44px; }
+  .pres-menu button.attivo { background: var(--blu); color: #fff; }
+  #pres-corpo li button[data-seg] { font: inherit; font-size: 0.9rem; padding: 6px 12px; border-radius: 999px; border: 1px solid #c9c2b4; background: #fff; cursor: pointer; min-height: 40px; }
+  #pres-corpo li button[data-seg].fatto { background: #e3f5e8; border-color: #17703a; color: #17703a; }
+  /* Presenze da telefono: menu a scorrimento, filtri chiusi, conteggi su una riga, tasti grandi sotto al nome */
+  .pres-menu { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; margin: 0 -4px 8px; -webkit-overflow-scrolling: touch; }
+  .pres-menu button { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; min-height: 48px; }
+  .pres-csv { font: inherit; font-weight: 700; border: 2px solid var(--rosso); background: var(--rosso); color: #fff; border-radius: 999px; padding: 8px 20px; min-height: 48px; cursor: pointer; }
+  #pres-corpo p:has(> .pres-csv) { text-align: center; }
+  .pres-stat { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0.4em 0; font-size: 0.95rem; }
+  .pres-stat b { font-size: 1.15rem; color: var(--blu); }
+  .pres-stat .ok b { color: #17703a; }
+  .pres-filtri { margin: 0.4em 0; border: 1px solid #ddd; border-radius: 12px; background: #fff; }
+  .pres-filtri > summary { padding: 10px 14px; font-weight: 700; cursor: pointer; list-style: none; min-height: 44px; display: flex; align-items: center; }
+  .pres-filtri > summary::-webkit-details-marker { display: none; }
+  .pres-filtri > summary::after { content: "▾"; margin-left: auto; }
+  .pres-filtri[open] > summary::after { transform: rotate(180deg); }
+  .pres-filtri .acc-filtri { margin: 0; padding: 0 12px 12px; }
+  .pres-filtri .acc-menu { flex: 1 1 140px; }
+  .pres-filtri .acc-menu select { width: 100%; }
+  #pres-corpo .acc-cerca input { width: 100%; box-sizing: border-box; min-height: 48px; }
+  #pres-corpo .lista-rapida li { flex-direction: column; align-items: stretch; gap: 6px; }
+  #pres-corpo .lista-rapida li > span { flex: none; }
+  #pres-corpo .lista-rapida li > span:last-child { display: flex; gap: 8px; }
+  #pres-corpo li button[data-seg] { flex: 1 1 auto; min-height: 48px; font-size: 1rem; }
+  #pres-corpo li button.modifica { flex: 0 0 auto; min-height: 48px; }
+  #pres-corpo .acc-tendina > summary { min-height: 48px; }
+  /* colori per tipo di persona: Partecipanti blu, OC/Staff rosso, Fee Feste giallo (tendine, righe e scheda Note) */
+  #pres-corpo { --pc: var(--blu); --pc-testo: #fff; --pc-chiaro: #e8e9f7; }
+  #pres-corpo .pres-oc { --pc: var(--rosso); --pc-testo: #fff; --pc-chiaro: #fbe7e3; }
+  #pres-corpo .pres-prova { --pc: #6b6b6b; --pc-testo: #fff; --pc-chiaro: #eeeeee; }
+  #pres-corpo .pres-fee { --pc: var(--giallo); --pc-testo: var(--blu); --pc-chiaro: #fff6d1; }
+  #pres-corpo .acc-grp { border: 2px solid var(--pc); }
+  #pres-corpo .acc-grp > summary { background: var(--pc); color: var(--pc-testo); border-radius: 10px; }
+  #pres-corpo .acc-grp > summary em { background: rgba(255, 255, 255, 0.85); color: var(--blu); }
+  #pres-corpo .acc-cat { border: 1px solid var(--pc); background: var(--pc-chiaro); }
+  #pres-corpo .acc-cat > summary { color: var(--pc); }
+  #pres-corpo .acc-cat > summary em { background: var(--pc); color: var(--pc-testo); }
+  #pres-corpo li.pres-oc, #pres-corpo li.pres-fee, #pres-corpo li.pres-partecipante { border-left: 4px solid var(--pc); }
+  #pres-corpo li b { color: var(--pc); }
+  #pres-corpo .tg-sheet h3 { color: var(--pc); }
+  #pres-corpo li.pres-fee b, #pres-corpo .acc-cat.pres-fee > summary, #pres-corpo .tg-sheet.pres-fee h3 { color: var(--blu); }
+  #pres-corpo li button[data-seg]:disabled { opacity: 0.5; }
+  #pres-corpo li button[data-off-aggiungi], #pres-corpo li button.modifica, #pres-corpo .tg-sheet button.rimuovi { font: inherit; font-size: 0.9rem; padding: 6px 12px; border-radius: 999px; border: 1px solid #c9c2b4; background: #fff; cursor: pointer; min-height: 40px; }
+  #pres-corpo li button.rimuovi { font: inherit; font-size: 0.9rem; padding: 6px 12px; border-radius: 999px; border: 1px solid #c9c2b4; background: #fff; cursor: pointer; min-height: 40px; }
+  #pres-corpo .pres-nota { font-style: italic; color: #5a5446; }
+  #pres-corpo .pres-rimuovi { margin: 0.8em 0 0; text-align: center; }
+  #pres-corpo li button.modifica.fatto { background: #fff6d1; border-color: #c9a400; color: #6b5800; }
+  #pres-corpo .rimuovi { color: #b3261e !important; border-color: #b3261e !important; }
+  /* foglio «Note»: in basso sul telefono, al centro su schermi larghi; velo scuro dietro */
+  .admin .wrap:has(.pres-velo) { z-index: 30; }   /* col foglio aperto, il contenitore (z-index 1) passa sopra la barra in alto, così il velo copre tutto */
+  #pres-corpo .pres-velo { position: fixed; inset: 0; z-index: 59; margin: 0; padding: 0; min-height: 0; border: 0; border-radius: 0; background: rgba(20, 16, 40, 0.5); cursor: default; }
+  #pres-corpo .tg-sheet.pres-foglio { left: 50%; right: auto; bottom: 12px; width: min(460px, calc(100% - 16px)); box-sizing: border-box; transform: translateX(-50%); padding: 16px 18px 18px; border-radius: 18px; border-top: 6px solid var(--pc); box-shadow: 0 18px 44px rgba(30, 20, 60, 0.35); }
+  @media (min-width: 700px) { #pres-corpo .tg-sheet.pres-foglio { top: 50%; bottom: auto; transform: translate(-50%, -50%); } }
+  #pres-corpo .pres-foglio-testa { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  #pres-corpo .pres-foglio-sopra { margin: 0 0 2px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6355; }
+  #pres-corpo .pres-foglio h3 { margin: 0; line-height: 1.1; }
+  #pres-corpo .pres-foglio .tg-chiudi { position: static; flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; min-width: 0; min-height: 0; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 0; background: #f2ede3; color: #3a3428; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+  #pres-corpo .pres-foglio .tg-chiudi:hover { background: #e6dfd0; }
+  #pres-corpo .pres-foglio textarea { display: block; width: 100%; max-width: none; min-height: 112px; box-sizing: border-box; margin: 0; padding: 12px 14px; border: 1.5px solid #d9d1c2; border-radius: 12px; background: #fffdf9; font: inherit; font-size: 1rem; line-height: 1.45; resize: vertical; }
+  #pres-corpo .pres-foglio textarea:focus { outline: none; border-color: var(--pc); box-shadow: 0 0 0 3px var(--pc-chiaro); }
+  #pres-corpo .pres-foglio-aiuto { margin: 6px 2px 0; font-size: 0.82rem; color: #6b6355; }
+  #pres-corpo .pres-foglio .azioni { display: flex; gap: 10px; margin-top: 16px; }
+  #pres-corpo .pres-foglio .azioni button { flex: 1 1 0; min-height: 48px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  #pres-corpo .pres-foglio .azioni .sec { background: #fff; border: 1.5px solid #d9d1c2; color: #3a3428; }
+  #pres-corpo .pres-foglio .azioni .pri { background: var(--pc); border: 1.5px solid var(--pc); color: var(--pc-testo); }
+  #pres-corpo .pres-foglio .azioni button:disabled { opacity: 0.6; cursor: wait; }
+  #pres-corpo .pres-foglio button:focus-visible { outline: 3px solid var(--giallo); outline-offset: 2px; }
+  .acc-tendina { margin-top: 8px; border: 1px solid #ddd; border-radius: 12px; background: #fff; }
+  .acc-tendina > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; cursor: pointer; font-weight: 700; list-style: none; }
+  .acc-tendina > summary::-webkit-details-marker { display: none; }
+  .acc-tendina > summary::after { content: "▾"; margin-left: 6px; transition: transform .2s; }
+  .acc-tendina[open] > summary::after { transform: rotate(180deg); }
+  .acc-tendina > summary em { font-style: normal; font-size: 0.85rem; min-width: 1.8em; text-align: center; padding: 2px 8px; border-radius: 999px; background: #eee; margin-left: auto; }
+  .acc-tendina .acc-cat { margin: 8px; background: #fafafa; }
+  .acc-tendina > .lista-rapida { padding: 0 8px 8px; margin: 0; }
+  .acc-banner small { display: block; font-weight: 400; font-size: 0.85rem; letter-spacing: 0.01em; text-transform: none; opacity: 0.95; }
+  .acc-oc .acc-banner { background: var(--rosso); }
+  .acc-prova .acc-banner { background: #6b6b6b; }
+  .acc-fee .acc-banner { background: var(--giallo); color: var(--blu); }
+  .acc-oc .avvisi li { border-left-color: var(--rosso); }
+  .acc-gruppo li.non-ancora { opacity: 0.7; }
+  /* scheda Ruoli: una casella per ruolo, con la descrizione di cosa apre */
+  .ru-elenco li.ru-persona { display: block; }
+  .ru-testa { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; }
+  .ru-testa > span:first-child { display: grid; flex: 1 1 14rem; }
+  .ru-chip { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ru-editor { display: grid; gap: 0.8rem; margin-top: 0.8rem; }
+  .ru-azioni { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .ru-ruoli { display: grid; gap: 0.5rem; }
+  .ru-casella { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .ru-casella input { margin-top: 0.3rem; }
+  .ru-casella span { display: grid; }
+  .acc-oc .avvisi li b { color: var(--rosso); }
+  .acc-fee .avvisi li { border-left-color: var(--giallo); }
+  .acc-filtri { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.8em 0; }
+  .acc-filtri button { font: inherit; font-weight: 700; border: 2px solid var(--blu); background: #fff; color: var(--blu); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+  .acc-filtri button[aria-pressed=true] { background: var(--blu); color: #fff; }
+  .acc-filtri { align-items: end; }
+  .acc-menu { display: flex; flex-direction: column; gap: 2px; font-size: 0.8em; font-weight: 700; color: var(--blu); }
+  .acc-menu select { font: inherit; font-size: 1.25em; font-weight: 700; border: 2px solid var(--blu); background: #fff; color: var(--blu); border-radius: 12px; padding: 8px 10px; min-height: 44px; max-width: 100%; }
+  .acc-cerca { display: block; font-weight: 600; margin: 0.5em 0; }
+  .tg-modulo label { display: block; margin: 0.5em 0; font-weight: 600; }
+  .tg-persone { border: 2px solid var(--blu); border-radius: 12px; margin: 0.8em 0; padding: 8px 12px; }
+  .tg-elenco { max-height: 320px; overflow-y: auto; }
+  .tg-modulo .tg-cerca { display: block; }
+  .tg-elenco label { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; font-weight: 400; margin: 6px 0; }
+  .tg-elenco label small { flex-basis: 100%; padding-left: 32px; opacity: 0.7; }
+  .tg-modulo input[type=time] { font: inherit; padding: 8px 10px; border: 2px solid var(--blu); border-radius: 10px; min-height: 44px; }
+  .acc-cerca input { width: 100%; max-width: 420px; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 2px solid var(--blu); border-radius: 10px; }
+  .avvisi button.elimina { border-color: var(--rosso); color: var(--rosso); }
+  .avvisi li .azioni { display: flex; gap: 6px; flex-wrap: wrap; }
+  .avvisi button.nascondi { border-color: var(--rosso); color: var(--rosso); }
+  .interruttori { display: grid; gap: 8px; max-width: 560px; }
+  .admin .interruttore { display: flex; margin: 0; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border: 1.5px solid rgba(46, 49, 146, 0.2); border-radius: 14px; padding: 10px 14px; min-height: 56px; cursor: pointer; }
+  .admin .interruttore small { display: block; opacity: 0.75; }
+  .interruttore input { appearance: none; -webkit-appearance: none; flex: none; width: 56px !important; height: 32px !important; border-radius: 999px; background: #bbb; position: relative; cursor: pointer; transition: background 0.2s; margin: 0; }
+  .interruttore input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: translate 0.2s; }
+  .interruttore input:checked { background: #1E6B35; }
+  .interruttore input:checked::after { translate: 24px 0; }
+  .interruttore input:focus-visible { outline: 3px solid var(--giallo); outline-offset: 2px; }
+  .interruttore input:disabled { opacity: 0.5; cursor: wait; }
+  .interruttori { max-width: 760px; }
+  .sez-area { border-left: 6px solid var(--blu); border-radius: 6px; background: rgba(255, 255, 255, 0.5); }
+  .sez-area.area-oc { border-left-color: var(--rosso); }
+  .sez-area.area-fee { border-left-color: var(--giallo); }
+  .sez-area summary { cursor: pointer; font-weight: 700; padding: 8px 12px; min-height: 40px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .sez-area summary small { font-weight: 400; opacity: 0.75; }
+  .sez-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; padding: 4px 8px 10px; }
+  .admin .interruttore.compatto { min-height: 44px; padding: 4px 10px; border-radius: 10px; font-size: 0.92em; }
+  .admin .interruttore.compatto.spento { opacity: 0.65; }
+  .interruttore.compatto input { width: 44px !important; height: 26px !important; }
+  .interruttore.compatto input::after { top: 3px; left: 3px; width: 20px; height: 20px; }
+  .interruttore.compatto input:checked::after { translate: 18px 0; }
+  @media (max-width: 600px) {
+    .admin.area { padding-top: 84px; }
+    .admin .ar-sez { padding: 16px 14px; }
+    .admin .ar-btn { width: 100%; }
+    .schede { justify-content: flex-start; }
+    .schede button { min-height: 44px; }
+    .admin .card-login { padding: 22px 16px; }
+  }
+  .admin label { display: block; margin: 0.5em 0; }
+  /* il campo email dell'accesso resta con lo stile di .card-login (area.css), uguale alla password */
+  .admin input[type=url], .admin input[type=email]:not(#email), .admin input:not([type]), .admin textarea { width: 100%; max-width: 560px; display: block; padding: 8px; border-radius: 8px; border: 1px solid #ccc; font: inherit; }
+  .admin fieldset { border: 1px solid #ddd; border-radius: 8px; margin: 0.6em 0; }
+  .schede { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 1em 0; }
+  .schede button { border: 2px solid var(--blu); background: var(--carta); color: var(--blu); border-radius: 999px; padding: 6px 14px; font-weight: 600; cursor: pointer; }
+  .schede button[aria-pressed=true] { background: var(--blu); color: #fff; }
+  .admin table { border-collapse: collapse; margin: 0.6em 0; max-width: 100%; display: block; overflow-x: auto; }
+  .admin td, .admin th { border: 1px solid #ddd; padding: 4px 8px; text-align: left; }
+  .admin .msg.err { color: var(--rosso); }
+  .admin progress { width: 100%; max-width: 560px; }
+  .admin select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #ccc; min-height: 44px; display: block; }
+</style>

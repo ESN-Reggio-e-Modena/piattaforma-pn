@@ -1,0 +1,15 @@
+id: pranzo
+nome: Pranzo
+descrizione: Il pranzo di sabato.
+categoria: esempio-2026
+sezioneArea:
+  id: pranzo
+  componente: app/Sezione.astro
+  ordine: 80
+  gruppi: [oc, partecipante]
+  etichetta: Pranzo
+  attributi:
+    data-orario: ""
+    data-dal: "2026-12-12T09:00"
+    data-al: "2026-12-12T17:00"
+  classi: [fuori-orario]

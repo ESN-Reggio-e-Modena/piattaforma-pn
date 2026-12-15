@@ -1,0 +1,15 @@
+id: social
+nome: Social Programme
+descrizione: Le serate del Social Programme.
+categoria: esempio-2026
+sezioneArea:
+  id: social
+  componente: app/Sezione.astro
+  ordine: 60
+  gruppi: [oc, partecipante]
+  etichetta: Social Programme
+  attributi:
+    data-orario: ""
+  classi: [fuori-orario]
+app:
+  modulo: app/modulo.ts

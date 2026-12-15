@@ -1,0 +1,4 @@
+#!/bin/sh
+# Controllo automatico di Git (vedi strumenti/flusso/hook.mjs). Se Node non c'è, non blocca nulla.
+command -v node >/dev/null 2>&1 || exit 0
+exec node "$(git rev-parse --show-toplevel)/strumenti/flusso/hook.mjs" pre-commit "$@"

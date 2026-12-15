@@ -1,0 +1,14 @@
+# I gruppi di persone: partecipante e oc sono fissi, fee è un gruppo libero del 2026.
+gruppi:
+  - id: partecipante
+    nome: { it: Partecipanti, en: Participants }
+    colore: blu
+    categorie: [DELEGATO DI SEZIONE, CONSIGLIO DIRETTIVO, BOARD SUPPORTER, CHAIRING TEAM, ALUMNO, SEGRETARIATO, INTERNATIONAL GUEST, PARTECIPANTE A TITOLO INDIVIDUALE, FEE RELAX, Delegato]
+  - id: oc
+    nome: { it: OC e Staff, en: OC and Staff }
+    colore: rosso
+    categorie: [ORGANISING COMMITTEE, OC, STAFF, FOTOGRAFI, FOTOGRAFA, FOTOGRAFE, INTERPRETE, INTERPRETI]
+  - id: fee
+    nome: { it: Fee Feste, en: Fee Feste }
+    colore: giallo
+    categorie: [FEE FESTE, FEE Feste]

@@ -1,0 +1,31 @@
+# Testi IT/EN del sito pubblico. Cambia solo il testo dopo "it:" ed "en:".
+programma:
+  it: Programma
+  en: Programme
+mancano-alla-pn:
+  it: Mancano alla PN
+  en: Countdown to the PN
+giorni:
+  it: giorni
+  en: days
+ore:
+  it: ore
+  en: hours
+minuti:
+  it: minuti
+  en: minutes
+secondi:
+  it: secondi
+  en: seconds
+oggi-alla-pn:
+  it: Oggi alla PN
+  en: Today at the PN
+vedi-il-programma-di-oggi:
+  it: Vedi il programma di oggi
+  en: See today's programme
+vedi-il-programma:
+  it: Vedi il programma
+  en: See the programme
+aggiungi-al-calendario:
+  it: Aggiungi al calendario
+  en: Add to calendar

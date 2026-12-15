@@ -1,0 +1,10 @@
+id: volontariato
+nome: Volontariato
+descrizione: Modena Capitale Italiana del Volontariato.
+categoria: esempio-2026
+sezioneArea:
+  id: volontariato
+  componente: app/Sezione.astro
+  ordine: 800
+  gruppi: [partecipante, fee]
+  etichetta: Volontariato

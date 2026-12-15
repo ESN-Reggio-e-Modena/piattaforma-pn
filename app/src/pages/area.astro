@@ -1,0 +1,70 @@
+---
+// Area riservata: login, consensi, contenuto per gruppo, avvisi e "adesso / dopo".
+import Base from "../layouts/Base.astro";
+import Testata from "../components/area/Testata.astro";
+import Login from "../components/area/Login.astro";
+import Contenuto from "../components/area/Contenuto.astro";
+import T from "../components/comuni/Testo.astro";
+import { carica, t, ta, versioneInformativa } from "../lib/contenuti";
+import type { Programma } from "../schemi";
+import { formattaPeriodo } from "../lib/date";
+import "../styles/area.css";
+
+const { testi } = carica<{ testi: Record<string, { it: string; en: string }> }>("accesso.yaml");
+const area = carica<Record<string, { it: string; en: string }>>("area.yaml");
+const datiPagina = { testi: { ...testi, ...area }, versioneInformativa: versioneInformativa(), programma: carica<Programma>("programma.yaml").giorni };
+const periodo = formattaPeriodo(EDIZIONE.inizio, EDIZIONE.fine);
+
+import SocialFine from "../components/comuni/SocialFine.astro";
+import { EDIZIONE } from "../lib/edizione";
+---
+<Base titolo={`Accesso · ${EDIZIONE.nome}`} noindex>
+  <link slot="testa" rel="preload" href="/font/harmoni.woff2" as="font" type="font/woff2" crossorigin>
+  <Testata />
+  <main class="area">
+    <div class="wrap">
+      <Login />
+      <div class="banner-login" id="banner-login" hidden aria-hidden="true">
+        <p class="bl-sigla">{EDIZIONE.sigla} · {EDIZIONE.anno}</p>
+        <p class="bl-nome">{EDIZIONE.nome}</p>
+        <p class="bl-dove">{EDIZIONE.citta.join(" · ")}</p>
+        <p class="bl-data"><span class="it">{periodo.it}</span><span class="en" lang="en">{periodo.en}</span></p>
+      </div>
+      <div id="riservata" hidden>
+        <div id="contenuto"><Contenuto /></div>
+        <div class="ar-fine"><SocialFine /></div>
+      </div>
+      <p id="caricamento" style="font-weight:600"><T v={ta("caricamento")} /></p>
+      <script is:inline>
+        // Prima di Firebase (centinaia di KB): chi non ha una sessione su questo telefono vede subito il login.
+        // "pn-claims" lo scrive scripts/area/stato.ts a ogni accesso e lo toglie "Esci": se c'è, si aspetta Firebase.
+        (function () {
+          var c = null; try { c = localStorage.getItem("pn-claims"); } catch (e) {}
+          if (c) return;
+          document.getElementById("login").hidden = false;
+          document.getElementById("banner-login").hidden = false;
+          document.getElementById("caricamento").hidden = true;
+        })();
+      </script>
+    </div>
+  </main>
+  <script type="application/json" id="dati-pagina" set:html={JSON.stringify(datiPagina)} />
+  <script is:inline src="/area-effetti.js"></script>
+  <script>
+    import "../scripts/area/avvio";
+  </script>
+</Base>
+
+<style is:global>
+  .adesso-dopo p { margin: 0.2em 0; }
+  .avvisi { list-style: none; padding: 0; margin: 0.5em 0 0; text-align: left; }
+  .avvisi li { background: var(--carta); border-left: 4px solid var(--rosso); border-radius: 8px; padding: 0.6em 0.9em; margin-bottom: 0.6em; }
+  .avvisi li.alta { border-left-color: var(--giallo); }
+  .avvisi li .av-titolo { display: block; font-size: 1.05em; }
+  .avvisi li .av-testo { margin: 0.3em 0 0; }
+  .avvisi li a { color: inherit; font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
+  .rooming-dati { text-align: left; display: inline-block; }
+  .notifiche-chiedi { text-align: center; }
+  .notifiche-chiedi p { margin: 0; line-height: 1.5; }
+  .notifiche-chiedi .nc-no { margin-top: 8px; width: 100%; border: 0; background: none; color: var(--blu); font: inherit; font-weight: 700; padding: 10px; cursor: pointer; }
+</style>

@@ -1,0 +1,12 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<div class="vol-riga">
+    <img loading="lazy" class="vol-logo" src="/assets/loghi/modena-capitale-volontariato.webp" width="900" height="397" alt="Modena Capitale Italiana del Volontariato 2026">
+    <div class="vol-testo">
+      <h2><span class="it" set:html={t("area.yaml", "volontariato-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "volontariato-titolo").en} /></h2>
+      <p><span class="it" set:html={t("area.yaml", "volontariato-testo").it} /><span class="en" lang="en" set:html={t("area.yaml", "volontariato-testo").en} /></p>
+      <a class="ar-btn" href="https://capitaleitalianavolontariato.it" target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "volontariato-apri").it} /><span class="en" lang="en" set:html={t("area.yaml", "volontariato-apri").en} /></a>
+    </div>
+  </div>

@@ -1,0 +1,16 @@
+---
+// Testata del sito pubblico: il nome viene dall'edizione.
+import { EDIZIONE } from "../../lib/edizione";
+---
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" data-label-it="Torna all'inizio" data-label-en="Back to top" aria-label="Torna all'inizio">
+      <img src="/assets/logo-pn.svg" alt={EDIZIONE.nome} width="130" height="46">
+    </a>
+    <a class="btn-area" href="/area"><span class="it">Area riservata</span><span class="en" lang="en">Reserved area</span></a>
+    <div class="lingua" role="group" aria-label="Lingua / Language">
+      <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>

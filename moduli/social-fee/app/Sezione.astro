@@ -1,0 +1,56 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2><span class="it" set:html={t("area.yaml", "fee-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "fee-titolo").en} /></h2>
+  <div class="tema-festa" data-finestra data-dal="2026-12-11T09:00" data-al="2026-12-12T05:00" hidden>
+    <p class="tema-giorno"><span class="it" set:html={t("area.yaml", "tema-ven-giorno").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-ven-giorno").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "opz-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-titolo").en} /></h3>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "opz-dove").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-dove").en} /></p>
+    <ul class="tema-elenco">
+      <li><span class="it" set:html={t("area.yaml", "opz-info1").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-info1").en} /></li>
+      <li><span class="it" set:html={t("area.yaml", "opz-info2").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-info2").en} /></li>
+    </ul>
+    <p class="tema-menu"><a class="ar-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfs1lYDjSRT3Sj1cat_diaIOBOCWi95sUQkIpX6jdXqoUWgjQ/viewform" target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "opz-pulsante").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-pulsante").en} /></a></p>
+    <p class="evidenzia" role="note"><span class="it" set:html={t("area.yaml", "opz-avviso").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-avviso").en} /></p>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "opz-contatto").it} /><span class="en" lang="en" set:html={t("area.yaml", "opz-contatto").en} /></p>
+    <div class="contatti contatti-off">
+    </div>
+  </div>
+  <div class="tema-festa tema-rosso" data-giorno-fee="sab" data-finestra data-dal="2026-12-12T09:00" data-al="2026-12-13T05:00" hidden>
+    <p class="tema-giorno"><span class="it" set:html={t("area.yaml", "tema-sab-giorno").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-giorno").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-info-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-titolo").en} /></h3>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "festa-info-dove").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-dove").en} /></p>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "festa-info-quando").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-quando").en} /></p>
+    <!-- La tua navetta (scripts/area/navetta.ts, dal profilo: campo navettaSab dai turni navette su Drive) -->
+    <div class="navetta-mia" data-navetta hidden></div>
+    <p class="tema-menu"><a class="ar-btn" data-link-live="navetteUrl" href={LINK_PREDEFINITI.navetteUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "navetta-file").it} /><span class="en" lang="en" set:html={t("area.yaml", "navetta-file").en} /></a></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-utili-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-utili-titolo").en} /></h3>
+    <ul class="tema-elenco">
+        <li><span class="it" set:html={t("area.yaml", "fee-sab-info1").it} /><span class="en" lang="en" set:html={t("area.yaml", "fee-sab-info1").en} /></li>
+        <li><span class="it" set:html={t("area.yaml", "fee-sab-info2").it} /><span class="en" lang="en" set:html={t("area.yaml", "fee-sab-info2").en} /></li>
+        <li><span class="it" set:html={t("area.yaml", "fee-sab-info3").it} /><span class="en" lang="en" set:html={t("area.yaml", "fee-sab-info3").en} /></li>
+    </ul>
+    <p class="tema-menu"><a class="ar-btn" href="https://212soup.it/menu/menu-dalle-17/cocktail-bar/" target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "festa-menu-212").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-menu-212").en} /></a></p>
+    <p class="evidenzia" role="alert"><span class="it" set:html={t("area.yaml", "festa-info-avviso").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-avviso").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-tema-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-tema-titolo").en} /></h3>
+    <h3 class="tema-nome"><span class="it" set:html={t("area.yaml", "tema-sab-nome").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-nome").en} /></h3>
+    <p><span class="it" set:html={t("area.yaml", "tema-sab-testo").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-testo").en} /></p>
+    <p class="tema-dress"><span class="it" set:html={t("area.yaml", "tema-sab-dress").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-dress").en} /></p>
+    <div class="biglietto">
+      <img loading="lazy" src="/assets/area/biglietto-buffet.webp" width="1600" height="517" alt="Biglietto del buffet · More than Red">
+      <span class="biglietto-nome" aria-hidden="true"></span>
+    </div>
+    <p class="biglietto-nota evidenzia"><span class="it" set:html={t("area.yaml", "tema-sab-ticket").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-sab-ticket").en} /></p>
+  </div>
+  <div class="tema-festa" data-giorno-fee="dom" data-finestra data-dal="2026-12-13T09:00" data-al="2026-12-14T02:00" hidden>
+    <p class="tema-giorno"><span class="it" set:html={t("area.yaml", "tema-dom-giorno").it} /><span class="en" lang="en" set:html={t("area.yaml", "tema-dom-giorno").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-info-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-info-titolo").en} /></h3>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "fee-dom-dove").it} /><span class="en" lang="en" set:html={t("area.yaml", "fee-dom-dove").en} /></p>
+    <p class="festa-dove"><span class="it" set:html={t("area.yaml", "fee-quando-da-definire").it} /><span class="en" lang="en" set:html={t("area.yaml", "fee-quando-da-definire").en} /></p>
+    <h3 class="tema-sez"><span class="it" set:html={t("area.yaml", "festa-utili-titolo").it} /><span class="en" lang="en" set:html={t("area.yaml", "festa-utili-titolo").en} /></h3>
+    <ul class="tema-elenco">
+        <li><span class="it" set:html={t("area.yaml", "fee-dom-info1").it} /><span class="en" lang="en" set:html={t("area.yaml", "fee-dom-info1").en} /></li>
+        <li><span class="it" set:html={t("area.yaml", "fee-dom-info2").it} /><span class="en" lang="en" set:html={t("area.yaml", "fee-dom-info2").en} /></li>
+    </ul>
+  </div>

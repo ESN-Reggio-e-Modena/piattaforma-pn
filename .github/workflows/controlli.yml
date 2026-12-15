@@ -1,0 +1,43 @@
+# A ogni push su main e a ogni Pull Request: contenuti, tipi, test con gli emulatori, build e matrice.
+name: Controlli
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: controlli-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Dipendenze
+        run: |
+          npm ci
+          npm ci --prefix functions
+          npm ci --prefix firebase/test
+          npm i -g firebase-tools@15
+      - name: Contenuti (testi e immagini del WG)
+        run: npm run valida
+      - name: Tipi del codice
+        run: npm run tipi
+      - name: Test (con gli emulatori Firebase)
+        run: npm test
+      - name: Costruzione del sito
+        run: npm run build
+      - name: Matrice acceso/spento
+        run: npm run matrice

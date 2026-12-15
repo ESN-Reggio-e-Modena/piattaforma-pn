@@ -1,0 +1,13 @@
+id: social-fee
+nome: Social Programme Fee
+descrizione: Le serate per le Fee Feste.
+categoria: esempio-2026
+sezioneArea:
+  id: social-fee
+  componente: app/Sezione.astro
+  ordine: 70
+  gruppi: [fee]
+  etichetta: Social Programme Fee
+  attributi:
+    data-orario: ""
+  classi: [pann-giallo, fuori-orario]

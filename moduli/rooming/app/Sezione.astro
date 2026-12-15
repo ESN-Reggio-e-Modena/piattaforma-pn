@@ -1,0 +1,12 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<span class="pulcino" aria-hidden="true"><img loading="lazy" src="/assets/canarini/dorme-pulcino.webp" width="500" height="478" alt=""><span class="zzz"><span>z</span><span>z</span><span>Z</span></span></span>
+  <h2>Rooming</h2>
+  <p class="rooming-testo"><span class="it" set:html={t("area.yaml", "qui-troverai-il-file-con").it} /><span class="en" lang="en" set:html={t("area.yaml", "qui-troverai-il-file-con").en} /></p>
+  <p class="rooming-disclaimer" role="note"><span class="it" set:html={t("area.yaml", "rooming-nessun-cambio").it} /><span class="en" lang="en" set:html={t("area.yaml", "rooming-nessun-cambio").en} /></p>
+  <!-- segnaposto: liveArea.ts ci scrive hotel, camera e compagni quando il rooming è pubblicato -->
+  <span id="rooming-off" hidden></span>
+  <a class="ar-btn" id="rooming-file" data-link-live="roomingUrl" href={LINK_PREDEFINITI.roomingUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "rooming-file-apri").it} /><span class="en" lang="en" set:html={t("area.yaml", "rooming-file-apri").en} /></a>
+  <h3 class="hotel-titolo"><span class="it" set:html={t("area.yaml", "gli-hotel").it} /><span class="en" lang="en" set:html={t("area.yaml", "gli-hotel").en} /></h3>

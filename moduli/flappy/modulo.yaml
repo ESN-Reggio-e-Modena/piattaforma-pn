@@ -1,0 +1,14 @@
+id: flappy
+nome: Flappy Canary
+descrizione: Il gioco della PN.
+categoria: esempio-2026
+sezioneArea:
+  id: flappy
+  componente: app/Sezione.astro
+  ordine: 110
+  gruppi: [partecipante, oc, fee]
+  etichetta: Flappy Canary
+functions:
+  indice: index
+app:
+  modulo: app/modulo.ts

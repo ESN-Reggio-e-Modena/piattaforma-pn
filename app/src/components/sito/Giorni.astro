@@ -1,0 +1,25 @@
+---
+// I tre giorni del programma, da comunicazione/contenuti/programma.yaml (stesso markup della vecchia versione).
+import { carica } from "../../lib/contenuti";
+import type { Programma } from "../../schemi";
+const { giorni } = carica<Programma>("programma.yaml");
+const stessa = (t: { it: string; en: string }) => t.it === t.en;
+---
+<div class="giorni">
+  {giorni.map((g, i) => (
+    <article class="giorno" id={`giorno-${i + 1}`} data-giorno={i + 1}>
+      <span class="wd"><span class="it" set:html={g.giorno.it} /><span class="en" lang="en" set:html={g.giorno.en} /></span><span class="num">{Number(g.data.slice(8))}</span><span class="mese"><span class="it" set:html={g.mese.it} /><span class="en" lang="en" set:html={g.mese.en} /></span>
+      <ul class="orari">
+        {g.voci.map((v) => {
+          const titolo = stessa(v.titolo)
+            ? <Fragment set:html={v.titolo.it} />
+            : <Fragment><span class="it" set:html={v.titolo.it} /><span class="en" lang="en" set:html={v.titolo.en} /></Fragment>;
+          return (
+            <li><span class="ora">{v.inizio}</span>{v.link ? <a class="att" href={v.link}>{titolo}</a> : <span class="att">{titolo}</span>}</li>
+          );
+        })}
+      </ul>
+      {g.nota && <span class="pill"><span class="it" set:html={g.nota.it} /><span class="en" lang="en" set:html={g.nota.en} /></span>}
+    </article>
+  ))}
+</div>

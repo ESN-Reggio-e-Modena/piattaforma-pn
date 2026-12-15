@@ -1,0 +1,21 @@
+---
+// Testi in comunicazione/contenuti/area.yaml
+import { t } from "../../lib/contenuti";
+import { EDIZIONE } from "../../lib/edizione";
+---
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" data-label-it="Torna al sito" data-label-en="Back to the site" aria-label="Torna al sito">
+      <img src="/assets/logo-pn.svg" alt={EDIZIONE.nome} width="130" height="46">
+    </a>
+    <button class="btn-esci" id="esci-top" type="button" hidden><span class="it" set:html={t("area.yaml", "esci").it} /><span class="en" lang="en" set:html={t("area.yaml", "esci").en} /></button>
+    <div class="ar-menu" id="ar-menu" hidden>
+      <button class="ar-menu-btn" id="ar-menu-btn" type="button" aria-expanded="false" aria-controls="ar-menu-lista" aria-haspopup="true"><span class="bars" aria-hidden="true"></span><span class="ar-menu-testo"><span class="it" set:html={t("area.yaml", "menu-sezioni").it} /><span class="en" lang="en" set:html={t("area.yaml", "menu-sezioni").en} /></span></button>
+      <ul class="ar-menu-lista" id="ar-menu-lista" role="menu" hidden></ul>
+    </div>
+    <div class="lingua" role="group" aria-label="Lingua / Language">
+      <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>

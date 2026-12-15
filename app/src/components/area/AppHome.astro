@@ -1,0 +1,41 @@
+---
+// Testi in comunicazione/contenuti/area.yaml
+import { t } from "../../lib/contenuti";
+---
+<section class="ar-sez pann app-home" id="app-home" hidden aria-labelledby="app-h">
+  <div class="app-riga">
+  <img class="app-telefono" loading="lazy" decoding="async" src="/assets/area/telefono-home.webp" width="520" height="977" alt="">
+  <div class="app-corpo">
+      <h2 id="app-h"><span class="it" set:html={t("area.yaml", "porta-la-pn-sempre-con").it} /><span class="en" lang="en" set:html={t("area.yaml", "porta-la-pn-sempre-con").en} /></h2>
+      <span class="app-uccello" aria-hidden="true"><span class="uc uc-v1" style="--d:-.2s"><img loading="lazy" class="l-far" src="/assets/canarini/anim/v1-far.webp" alt=""><img loading="lazy" class="l-body" src="/assets/canarini/anim/v1-body.webp" alt=""><img loading="lazy" class="l-near" src="/assets/canarini/anim/v1-near.webp" alt=""></span></span>
+      <p><span class="it" set:html={t("area.yaml", "aggiungi-il-sito-alla-schermata").it} /><span class="en" lang="en" set:html={t("area.yaml", "aggiungi-il-sito-alla-schermata").en} /></p>
+      <button class="ar-btn app-btn" type="button" id="app-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v7M8.5 11.5h7"/></svg><span class="it" set:html={t("area.yaml", "aggiungi-alla-home").it} /><span class="en" lang="en" set:html={t("area.yaml", "aggiungi-alla-home").en} /></button>
+      <p class="app-fuori"><span class="it" set:html={t("area.yaml", "app-gia-installata").it} /><span class="en" lang="en" set:html={t("area.yaml", "app-gia-installata").en} /></p>
+      <p class="app-fatto"><span class="it" set:html={t("area.yaml", "il-sito-e-gia-sulla").it} /><span class="en" lang="en" set:html={t("area.yaml", "il-sito-e-gia-sulla").en} /></p>
+  </div>
+  </div>
+</section>
+<div class="app-guida" id="app-guida" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="app-g-h">
+    <button class="chiudi-g" type="button" id="app-g-x" aria-label="Chiudi">×</button>
+    <h3 id="app-g-h"><span class="it" set:html={t("area.yaml", "aggiungi-alla-home").it} /><span class="en" lang="en" set:html={t("area.yaml", "aggiungi-alla-home").en} /></h3>
+    <ol id="app-ios" hidden>
+      <li><span><span class="it" set:html={t("area.yaml", "tocca-il-pulsante-condividi").it} /><span class="en" lang="en" set:html={t("area.yaml", "tocca-il-pulsante-condividi").en} /> <svg class="ico-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> <span class="it" set:html={t("area.yaml", "in-basso-in-safari-in").it} /><span class="en" lang="en" set:html={t("area.yaml", "in-basso-in-safari-in").en} /></span></li>
+      <li><span><span class="it" set:html={t("area.yaml", "scorri-e-scegli-aggiungi-alla").it} /><span class="en" lang="en" set:html={t("area.yaml", "scorri-e-scegli-aggiungi-alla").en} /> <svg class="ico-in" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>.</span></li>
+      <li><span><span class="it" set:html={t("area.yaml", "tocca-aggiungi-in-alto-a").it} /><span class="en" lang="en" set:html={t("area.yaml", "tocca-aggiungi-in-alto-a").en} /></span></li>
+    </ol>
+    <ol id="app-android" hidden>
+      <li><span><span class="it" set:html={t("area.yaml", "tocca-il-menu-del-browser").it} /><span class="en" lang="en" set:html={t("area.yaml", "tocca-il-menu-del-browser").en} /> <b>⋮</b> <span class="it" set:html={t("area.yaml", "in-alto-a-destra").it} /><span class="en" lang="en" set:html={t("area.yaml", "in-alto-a-destra").en} /></span></li>
+      <li><span><span class="it" set:html={t("area.yaml", "scegli-aggiungi-a-schermata-home").it} /><span class="en" lang="en" set:html={t("area.yaml", "scegli-aggiungi-a-schermata-home").en} /></span></li>
+      <li><span><span class="it" set:html={t("area.yaml", "conferma-con-aggiungi-installa-fatto").it} /><span class="en" lang="en" set:html={t("area.yaml", "conferma-con-aggiungi-installa-fatto").en} /></span></li>
+    </ol>
+    <ol id="app-pc" hidden>
+      <li><span><span class="it" set:html={t("area.yaml", "apri-questa-pagina-dal-cellulare").it} /><span class="en" lang="en" set:html={t("area.yaml", "apri-questa-pagina-dal-cellulare").en} /></span></li>
+      <li><span><span class="it" set:html={t("area.yaml", "tocca-di-nuovo-aggiungi-alla").it} /><span class="en" lang="en" set:html={t("area.yaml", "tocca-di-nuovo-aggiungi-alla").en} /></span></li>
+    </ol>
+    <p class="app-nota" id="app-ios-inapp" hidden><span class="it" set:html={t("area.yaml", "app-ios-inapp").it} /><span class="en" lang="en" set:html={t("area.yaml", "app-ios-inapp").en} /></p>
+    <p class="app-nota" id="app-ios-nota" hidden><span class="it" set:html={t("area.yaml", "app-ios-nota").it} /><span class="en" lang="en" set:html={t("area.yaml", "app-ios-nota").en} /></p>
+    <p class="app-nota" id="app-android-nota" hidden><span class="it" set:html={t("area.yaml", "app-android-nota").it} /><span class="en" lang="en" set:html={t("area.yaml", "app-android-nota").en} /></p>
+    <button class="ok" type="button" id="app-g-ok"><span class="it" set:html={t("area.yaml", "ho-capito").it} /><span class="en" lang="en" set:html={t("area.yaml", "ho-capito").en} /></button>
+  </div>
+</div>

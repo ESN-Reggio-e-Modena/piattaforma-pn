@@ -1,0 +1,10 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2><span class="it" set:html={t("area.yaml", "turni").it} /><span class="en" lang="en" set:html={t("area.yaml", "turni").en} /></h2>
+  <p class="evidenzia turni-avviso" role="note"><span class="it" set:html={t("area.yaml", "turni-controlla").it} /><span class="en" lang="en" set:html={t("area.yaml", "turni-controlla").en} /></p>
+  <p class="turni-file"><a class="ar-btn" data-link-live="turniUrl" href={LINK_PREDEFINITI.turniUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "turni-file").it} /><span class="en" lang="en" set:html={t("area.yaml", "turni-file").en} /></a></p>
+  <p class="turni-file"><a class="ar-btn" data-link-live="navetteUrl" href={LINK_PREDEFINITI.navetteUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "navette-file").it} /><span class="en" lang="en" set:html={t("area.yaml", "navette-file").en} /></a></p>
+  <div class="turni" id="turni-lista"></div>
+  <p id="turni-vuoto"><span class="it" set:html={t("area.yaml", "turni-vuoto").it} /><span class="en" lang="en" set:html={t("area.yaml", "turni-vuoto").en} /></p>

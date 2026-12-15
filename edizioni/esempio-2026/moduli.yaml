@@ -1,0 +1,52 @@
+# Moduli accesi nell'esempio 2026. Si spegne un modulo con acceso: false.
+moduli:
+  prova:
+    acceso: true
+  sigle:
+    acceso: true
+  lettera:
+    acceso: true
+  survival:
+    acceso: true
+  codice:
+    acceso: true
+  volontariato:
+    acceso: true
+  sconti:
+    acceso: true
+  contatti:
+    acceso: true
+  conto:
+    acceso: true
+  pack-fee:
+    acceso: true
+  badge:
+    acceso: true
+  pre:
+    acceso: true
+  checkin:
+    acceso: true
+  turni:
+    acceso: true
+  alloggi-oc:
+    acceso: true
+  intolleranze:
+    acceso: true
+  rooming:
+    acceso: true
+  navette:
+    acceso: true
+  social:
+    acceso: true
+  social-fee:
+    acceso: true
+  pranzo:
+    acceso: true
+  post:
+    acceso: true
+  trasporti:
+    acceso: true
+  flappy:
+    acceso: true
+  drive-sync:
+    acceso: true

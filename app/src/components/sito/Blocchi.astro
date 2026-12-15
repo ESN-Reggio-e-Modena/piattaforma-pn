@@ -1,0 +1,14 @@
+---
+// Sito pubblico a blocchi: l'ordine e la scelta vengono da edizione/sito.yaml.
+import { BLOCCHI } from "../../lib/sito";
+import Hero from "./Hero.astro";
+import Programma from "./Programma.astro";
+
+const COMPONENTI: Record<string, any> = { hero: Hero, programma: Programma };
+const sezioni = BLOCCHI.map((id) => {
+  const Componente = COMPONENTI[id];
+  if (!Componente) throw new Error(`Blocco del sito sconosciuto: ${id}`);
+  return { id, Componente };
+});
+---
+{sezioni.map(({ id, Componente }) => <Componente data-blocco={id} />)}

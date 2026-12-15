@@ -1,0 +1,113 @@
+# Programma dei tre giorni: lo legge anche l'area riservata ("adesso / dopo").
+# Orari dei giorni della PN.
+# qui servono al sito pubblico e come riserva finché l'ODG non c'è.
+giorni:
+  - data: 2026-12-11
+    giorno:
+      it: Venerdì
+      en: Friday
+    mese:
+      it: dicembre
+      en: December
+    voci:
+      - inizio: 9:00
+        titolo:
+          it: Accoglienza
+          en: Welcome
+      - inizio: 10:30
+        titolo:
+          it: Conferenza d'apertura
+          en: Opening conference
+        link: "#conferenza"
+      - inizio: 11:00
+        titolo:
+          it: Check-in evento
+          en: Event check-in
+      - inizio: 13:15
+        titolo:
+          it: Assemblea Generale
+          en: General Assembly
+      - inizio: 16:15
+        titolo:
+          it: Coffee break
+          en: Coffee break
+      - inizio: 16:45
+        titolo:
+          it: Assemblea Generale
+          en: General Assembly
+      - inizio: 21:00
+        titolo:
+          it: Cena
+          en: Dinner
+      - inizio: 22:30
+        titolo:
+          it: Social Programme
+          en: Social Programme
+  - data: 2026-12-12
+    giorno:
+      it: Sabato
+      en: Saturday
+    mese:
+      it: dicembre
+      en: December
+    voci:
+      - inizio: 8:00
+        titolo:
+          it: Assemblea Generale
+          en: General Assembly
+      - inizio: 10:30
+        titolo:
+          it: Coffee break
+          en: Coffee break
+      - inizio: 10:50
+        titolo:
+          it: Assemblea Generale
+          en: General Assembly
+      - inizio: 12:45
+        titolo:
+          it: Foto di gruppo e pranzo
+          en: Group photo and lunch
+      - inizio: 14:00
+        titolo:
+          it: Assemblea Generale
+          en: General Assembly
+      - inizio: 16:45
+        titolo:
+          it: Coffee break
+          en: Coffee break
+      - inizio: 17:05
+        titolo:
+          it: Assemblea Generale
+          en: General Assembly
+      - inizio: 21:00
+        titolo:
+          it: Cena
+          en: Dinner
+      - inizio: 22:30
+        titolo:
+          it: Social Programme
+          en: Social Programme
+  - data: 2026-12-13
+    giorno:
+      it: Domenica
+      en: Sunday
+    mese:
+      it: dicembre
+      en: December
+    voci:
+      - inizio: 8:00
+        titolo:
+          it: Assemblea Generale
+          en: General Assembly
+      - inizio: 11:00
+        titolo:
+          it: Coffee break
+          en: Coffee break
+      - inizio: 11:15
+        titolo:
+          it: Assemblea Generale
+          en: General Assembly
+      - inizio: 16:45
+        titolo:
+          it: Fine dell'Assemblea Generale
+          en: End of the General Assembly

@@ -1,0 +1,13 @@
+id: rooming
+nome: Rooming
+descrizione: Hotel, camera e compagni di stanza.
+categoria: generico
+sezioneArea:
+  id: rooming
+  componente: app/Sezione.astro
+  ordine: 55
+  gruppi: [partecipante]
+  etichetta: Rooming
+  classi: [pann-rooming]
+app:
+  modulo: app/modulo.ts

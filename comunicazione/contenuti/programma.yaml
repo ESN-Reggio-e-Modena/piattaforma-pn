@@ -1,0 +1,40 @@
+# Programma neutro: tre giorni di esempio, con le date dell'edizione neutra.
+giorni:
+  - data: 2027-12-10
+    giorno: { it: Venerdì, en: Friday }
+    mese: { it: dicembre, en: December }
+    voci:
+      - inizio: 09:00
+        titolo: { it: Accoglienza, en: Welcome }
+      - inizio: 10:00
+        titolo: { it: Apertura dei lavori, en: Opening }
+      - inizio: 13:00
+        titolo: { it: Pranzo, en: Lunch }
+      - inizio: 14:30
+        titolo: { it: Sessione del pomeriggio, en: Afternoon session }
+      - inizio: 20:00
+        titolo: { it: Cena, en: Dinner }
+  - data: 2027-12-11
+    giorno: { it: Sabato, en: Saturday }
+    mese: { it: dicembre, en: December }
+    voci:
+      - inizio: 09:00
+        titolo: { it: Apertura dei lavori, en: Opening }
+      - inizio: 11:00
+        titolo: { it: Coffee break, en: Coffee break }
+      - inizio: 13:00
+        titolo: { it: Pranzo, en: Lunch }
+      - inizio: 14:30
+        titolo: { it: Sessione del pomeriggio, en: Afternoon session }
+      - inizio: 21:00
+        titolo: { it: Serata, en: Evening }
+  - data: 2027-12-12
+    giorno: { it: Domenica, en: Sunday }
+    mese: { it: dicembre, en: December }
+    voci:
+      - inizio: 09:00
+        titolo: { it: Apertura dei lavori, en: Opening }
+      - inizio: 11:00
+        titolo: { it: Chiusura, en: Closing }
+      - inizio: 13:00
+        titolo: { it: Pranzo, en: Lunch }

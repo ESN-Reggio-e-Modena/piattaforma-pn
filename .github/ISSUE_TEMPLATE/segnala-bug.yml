@@ -1,0 +1,37 @@
+name: Segnala un bug
+description: Qualcosa non funziona nel sito, nell'area o negli strumenti.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie per la segnalazione. Non inserire dati personali, password o chiavi.
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Cosa non funziona
+      description: Descrivi il problema e il comportamento che ti aspettavi.
+    validations:
+      required: true
+  - type: textarea
+    id: passi
+    attributes:
+      label: Come riprodurlo
+      description: Elenca i passi per vederlo accadere.
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Browser, sistema operativo o ambiente locale se sono rilevanti.
+  - type: input
+    id: versione
+    attributes:
+      label: Versione o commit
+      description: Il nome del ramo o il commit se lo conosci.
+  - type: textarea
+    id: altro
+    attributes:
+      label: Altro
+      description: Screenshot, messaggi di errore o informazioni utili.

@@ -1,0 +1,11 @@
+# Profilo neutro: una nuova PN copia questa cartella in edizione/ e cambia i valori.
+nome: Piattaforma Nazionale
+sigla: PN
+anno: 2027
+citta: [La tua città]
+inizio: 2027-12-10
+fine: 2027-12-12
+fuso: Europe/Rome
+dominio: pn.example.org
+lingue: [it, en]
+email: organizzazione@example.org

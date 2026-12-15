@@ -1,0 +1,26 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2>Lettera di benvenuto</h2>
+  <p class="busta-hint" id="busta-hint"><span class="it" set:html={t("area.yaml", "tocca-la-busta-per-aprirla").it} /><span class="en" lang="en" set:html={t("area.yaml", "tocca-la-busta-per-aprirla").en} /></p>
+  <button class="busta" type="button" aria-labelledby="busta-hint" aria-haspopup="dialog">
+    <span class="busta-scena" aria-hidden="true">
+      <img loading="lazy" decoding="async" class="bs-interno" src="/assets/area/busta-interno.webp" alt="">
+      <img loading="lazy" decoding="async" class="bs-lettera" src="/assets/area/lettera-piegata.webp" alt="">
+      <img loading="lazy" decoding="async" class="bs-corpo" src="/assets/area/busta-corpo.webp" alt="">
+      <span class="busta-lembo"><img loading="lazy" decoding="async" src="/assets/area/busta-lembo.webp" alt=""><img loading="lazy" decoding="async" class="retro" src="/assets/area/busta-lembo-retro.webp" alt=""></span>
+      <img loading="lazy" decoding="async" class="bs-sigillo" src="/assets/area/busta-sigillo.webp" alt="">
+    </span>
+  </button>
+  <div class="finestra" id="fin-lettera" role="dialog" aria-modal="true" aria-label="Lettera d'amore da MoRe" hidden>
+    <button class="fin-chiudi" type="button" data-chiudi aria-label="Chiudi">×</button>
+    <div>
+      <div class="lettera-aperta" role="img" aria-label="Lettera di benvenuto.">
+        <div class="pannello p1"><div class="faccia f"></div><div class="faccia r"></div></div>
+        <div class="pannello p2"><div class="faccia f"></div></div>
+        <div class="pannello p3"><div class="faccia f"></div><div class="faccia r"></div></div>
+      </div>
+      <div class="lettera-azioni"><a class="ar-btn" href="/assets/area/lettera.webp" target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "apri-a-schermo-intero").it} /><span class="en" lang="en" set:html={t("area.yaml", "apri-a-schermo-intero").en} /></a></div>
+    </div>
+  </div>

@@ -1,0 +1,865 @@
+tocca-la-busta-per-aprirla:
+  it: Tocca la busta per aprirla
+  en: Tap the envelope to open it
+apri-a-schermo-intero:
+  it: Apri a schermo intero
+  en: Open full screen
+badge-digitale:
+  it: Badge digitale
+  en: Digital badge
+badge-avviso-checkin:
+  it: Il check-in all'evento resta comunque obbligatorio per ricevere il welcome
+    kit e tutte le info utili all'evento. Il badge digitale non è un'alternativa
+    a quello fisico.
+  en: Check-in at the event is still mandatory to receive the welcome kit and all
+    the useful information about the event. The digital badge is not an
+    alternative to the physical one.
+il-tuo-badge-sara-disponibile:
+  it: Il tuo badge non è ancora disponibile, ma lo troverai qui appena sarà
+    caricato.
+  en: Your badge is not available yet, but you will find it here as soon as it is
+    uploaded.
+tocca-il-badge-per-girarlo:
+  it: Tocca il badge per girarlo
+  en: Tap the badge to flip it
+sconti-hotel:
+  it: Sconti Hotel
+  en: Hotel discounts
+dove-dormire-in-citta:
+  it: "Dove dormire in città: hotel convenzionati, sconti riservati ai
+    partecipanti e contatti utili."
+  en: "Where to stay in the city: partner hotels, discounts for participants
+    and useful contacts."
+sconti-hotel-mappa:
+  it: "Gli hotel con gli sconti sono indicati con l'icona {icona-sconto}."
+  en: "Hotels with discounts are marked with the {icona-sconto} icon."
+apri-gli-sconti-hotel:
+  it: Apri gli Sconti Hotel
+  en: Open the Hotel Discounts
+intolleranze:
+  it: Intolleranze e preferenze alimentari
+  en: Food intolerances and preferences
+preferenze-alimentari:
+  it: "Preferenze alimentari:"
+  en: "Dietary requirements:"
+in-arrivo:
+  it: In arrivo
+  en: Coming soon
+luoghi-orari-consigli-e-tutto:
+  it: "La guida per vivere la PN al meglio: i luoghi degli eventi e come
+    raggiungerli, gli orari, come muoversi in città e tanti consigli utili.
+    Tienila a portata di mano durante i tre giorni: ti toglie quasi ogni
+    dubbio."
+  en: "The guide to making the most of the PN: where the events are and how to get
+    there, times, getting around the city and plenty of useful tips. Keep
+    it at hand during the three days: it answers almost every question."
+apri-la-survival-guide:
+  it: Apri la Survival Guide
+  en: Open the Survival Guide
+qui-troverai-il-file-con:
+  it: "Qui trovi in quale hotel dormi, il numero della tua camera e con chi la
+    condividi; sotto, il file con l'organizzazione di tutte le stanze."
+  en: "Here you'll find which hotel you're staying in, your room number and who
+    you're sharing with; below, the file with all the room arrangements."
+rooming-nessun-cambio:
+  it: "Nella rooming list non sono possibili cambi di camera, in nessun caso."
+  en: "Room changes are not possible under any circumstances."
+gli-hotel:
+  it: Gli hotel
+  en: The hotels
+gli-hotel-sono-i-segnaposto:
+  it: "L'elenco degli hotel con i link sarà disponibile qui a breve."
+  en: "The list of hotels with links will be available here soon."
+trasporti-a-more:
+  it: Trasporti
+  en: Getting around
+treni-bus-aeroporti-e-spostamenti:
+  it: Treni, bus, aeroporti e spostamenti in città.
+  en: Trains, buses, airports and getting around town.
+apri-il-vademecum:
+  it: Apri il vademecum
+  en: Open the guide
+dott-monopattini-e-bici-elettriche:
+  it: "Monopattini e bici elettriche in condivisione nella città dell'evento."
+  en: "Shared e-scooters and e-bikes in the event city."
+radio-taxi-cotamo-attivo-24:
+  it: "Taxi: chiama un servizio locale."
+  en: "Taxi: call a local service."
+codice-di-condotta:
+  it: Codice di condotta
+  en: Code of conduct
+le-regole-di-esn-italia:
+  it: Le regole di ESN Italia che valgono per tutti i partecipanti alla PN.
+  en: ESN Italy's rules that apply to everyone taking part in the PN.
+leggi-il-codice:
+  it: Leggi il codice
+  en: Read the code
+hai-assistito-a-una-violazione:
+  it: Hai assistito a una violazione del codice di condotta? Segnalala in modo
+    riservato.
+  en: Did you witness a breach of the code of conduct? Report it confidentially.
+apri-il-modulo:
+  it: Apri il modulo
+  en: Open the form
+flappy-titolo:
+  it: Flappy Canary & The Modena City Tour
+  en: Flappy Canary & The Modena City Tour
+flappy-testo:
+  it: "Gioca con il canarino della PN e scopri Modena con il telefono, tra una
+    sessione e l'altra.<br><b>Ci saranno dei premi per i primi 3 in classifica
+    alla fine dei 3 giorni di evento!</b>"
+  en: "Play with the PN canary and discover Modena on your phone, between one
+    session and the next.<br><b>There will be prizes for the top 3 on the
+    leaderboard at the end of the 3 days of the event!</b>"
+flappy-notifica-titolo:
+  it: Flappy Canary è di nuovo attivo!
+  en: Flappy Canary is back!
+flappy-notifica-testo:
+  it: "Il canarino si è svegliato: torna a volare su Modena."
+  en: "The canary is awake: come and fly over Modena again."
+flappy-notifica-ora:
+  it: ora
+  en: now
+flappy-assemblea:
+  it: "<b>Durante l'Assemblea Generale il gioco non sarà
+    disponibile.</b><br>Quando torna disponibile arriverà una notifica: attivale
+    dal gioco (Impostazioni) per riceverla."
+  en: "<b>The game will not be available during the General Assembly.</b><br>You
+    will get a notification when it is back: turn notifications on in the game
+    (Settings) to receive it."
+menu-sezioni:
+  it: Sezioni
+  en: Sections
+flappy-top10:
+  it: Classifica · primi 3
+  en: Leaderboard · top 3
+flappy-nome:
+  it: Nome
+  en: Name
+flappy-punti:
+  it: Punteggio
+  en: Score
+flappy-top-vuota:
+  it: "Ancora nessun punteggio: sii il primo!"
+  en: "No scores yet: be the first!"
+flappy-apri:
+  it: Gioca e scopri Modena
+  en: Play and explore Modena
+volontariato-titolo:
+  it: Modena Capitale del Volontariato
+  en: Modena, Capital of Volunteering
+volontariato-testo:
+  it: "Nel 2026 Modena è Capitale Italiana del Volontariato: scopri il programma e
+    le realtà della città."
+  en: "In 2026 Modena is the Italian Capital of Volunteering: discover the
+    programme and the city's organisations."
+volontariato-apri:
+  it: Scopri di più
+  en: Find out more
+sigle-e-acronimi-esn:
+  it: Sigle e acronimi ESN
+  en: ESN acronyms
+tocca-per-aprire:
+  it: Tocca per aprire
+  en: Tap to open
+cerca-una-sigla:
+  it: Cerca una sigla
+  en: Search an acronym
+sigla:
+  it: Sigla
+  en: Acronym
+significato:
+  it: Significato
+  en: Meaning
+nessuna-sigla-trovata:
+  it: Nessuna sigla trovata.
+  en: No acronym found.
+esci:
+  it: Esci
+  en: Log out
+porta-la-pn-sempre-con:
+  it: Porta la PN sempre con te!
+  en: Keep the PN always with you!
+aggiungi-il-sito-alla-schermata:
+  it: "Aggiungi il sito alla <b>schermata Home</b> del tuo cellulare: lo apri con
+    un tocco, a schermo intero, <b>come un'app</b>. Programma, area riservata e
+    informazioni utili sempre a portata di mano."
+  en: "Add the site to your phone's <b>home screen</b>: open it with one tap, full
+    screen, <b>just like an app</b>. Programme, private area and useful
+    information always at hand."
+aggiungi-alla-home:
+  it: Aggiungi alla Home
+  en: Add to Home screen
+il-sito-e-gia-sulla:
+  it: ✓ Il sito è già sulla tua schermata Home.
+  en: ✓ The site is already on your home screen.
+tocca-il-pulsante-condividi:
+  it: Tocca il pulsante <b>Condividi</b>
+  en: Tap the <b>Share</b> button
+in-basso-in-safari-in:
+  it: (in basso in Safari, in alto a destra in Chrome).
+  en: (at the bottom in Safari, top right in Chrome).
+scorri-e-scegli-aggiungi-alla:
+  it: Scorri e scegli <b>Aggiungi alla schermata Home</b>
+  en: Scroll and choose <b>Add to Home Screen</b>
+tocca-aggiungi-in-alto-a:
+  it: Tocca <b>Aggiungi</b> in alto a destra. Fatto!
+  en: Tap <b>Add</b> in the top right. Done!
+tocca-il-menu-del-browser:
+  it: Tocca il menu del browser
+  en: Tap the browser menu
+in-alto-a-destra:
+  it: (in alto a destra).
+  en: (top right).
+scegli-aggiungi-a-schermata-home:
+  it: Scegli <b>Aggiungi a schermata Home</b> oppure <b>Installa app</b>.
+  en: Choose <b>Add to Home screen</b> or <b>Install app</b>.
+conferma-con-aggiungi-installa-fatto:
+  it: Conferma con <b>Aggiungi</b>/<b>Installa</b>. Fatto!
+  en: Confirm with <b>Add</b>/<b>Install</b>. Done!
+apri-questa-pagina-dal-cellulare:
+  it: "Apri questa pagina dal <b>cellulare</b>"
+  en: "Open this page on your <b>phone</b>"
+tocca-di-nuovo-aggiungi-alla:
+  it: Tocca di nuovo <b>Aggiungi alla Home</b> e segui le istruzioni.
+  en: Tap <b>Add to Home screen</b> again and follow the steps.
+app-gia-installata:
+  it: "✓ L'app è già installata su questo telefono: aprila dall'icona nella
+    schermata Home (o tra le tue app)."
+  en: "✓ The app is already installed on this phone: open it from the icon on your
+    home screen (or in your apps)."
+app-android-nota:
+  it: "Se invece del pulsante <b>Installa</b> vedi <b>Apri app</b>, l'app è già
+    installata, anche dopo una reinstallazione: aprila da lì."
+  en: "If you see <b>Open app</b> instead of <b>Install</b>, the app is already
+    installed: open it from there."
+app-ios-nota:
+  it: "Se l'icona della PN è già sulla Home, aprila da lì. Se l'avevi cancellata e
+    la rimetti, <b>rifai l'accesso</b> dall'app (su iPhone l'app ha una memoria
+    separata da Safari)."
+  en: "If the PN icon is already on your Home Screen, open it from there. If you
+    deleted it and add it again, <b>log in again</b> in the app (on iPhone the
+    app has its own storage, separate from Safari)."
+app-ios-inapp:
+  it: "Stai usando il browser interno di un'altra app (Instagram, Facebook...): da
+    qui l'iPhone non permette di aggiungere il sito. <b>Aprilo in Safari</b>
+    (menu ⋯ o icona della bussola) e riprova."
+  en: "You are in another app's built-in browser (Instagram, Facebook...): from
+    here the iPhone cannot add the site. <b>Open it in Safari</b> (⋯ menu or
+    compass icon) and try again."
+ho-capito:
+  it: Ho capito
+  en: Got it
+cambia-password:
+  it: Cambia password
+  en: Change password
+adesso:
+  it: Adesso
+  en: Now
+dopo:
+  it: Dopo
+  en: Next
+bacheca:
+  it: Bacheca
+  en: Notice board
+programma-finito:
+  it: "La PN è finita: grazie a tutte e tutti!"
+  en: "The PN is over: thank you all!"
+rooming-hotel:
+  it: Hotel
+  en: Hotel
+rooming-camera:
+  it: Camera
+  en: Room
+rooming-con:
+  it: "Sei in camera con:"
+  en: "You are sharing your room with:"
+rooming-singola:
+  it: "Sei in <b>camera singola</b>."
+  en: "You have a <b>single room</b>."
+rooming-pre:
+  it: Notti prima della PN
+  en: Nights before the PN
+rooming-principale:
+  it: Durante la PN
+  en: During the PN
+rooming-post:
+  it: Notti dopo la PN
+  en: Nights after the PN
+colazione-sab:
+  it: Colazione di sabato
+  en: Saturday breakfast
+colazione-dom:
+  it: Colazione di domenica
+  en: Sunday breakfast
+badge-attesa:
+  it: Il tuo badge sarà disponibile a breve
+  en: Your badge will be available soon
+# --- Bozze del 24/11 per le novità R17–R20 (testi di Claude, da rivedere dal WG Comunicazione) ---
+turni:
+  it: I miei turni
+  en: My shifts
+turni-controlla:
+  it: "Controllate spesso i turni, potrebbero variare."
+  en: "Check your shifts often, they may change."
+turni-file:
+  it: "Apri il file dei turni"
+  en: "Open the shifts file"
+navette-file:
+  it: "Apri il file dei turni navette"
+  en: "Open the shuttle shifts file"
+turni-calendario:
+  it: "Il tuo calendario"
+  en: "Your calendar"
+turni-vuoto:
+  it: Non hai ancora turni assegnati.
+  en: You have no shifts yet.
+turni-adesso:
+  it: Adesso sei di turno
+  en: You are on shift now
+turni-fino:
+  it: fino alle
+  en: until
+turni-prossimo:
+  it: Il tuo prossimo turno
+  en: Your next shift
+turni-alle:
+  it: alle
+  en: at
+turni-in-corso:
+  it: adesso
+  en: now
+turni-con:
+  it: Con
+  en: With
+turni-finiti:
+  it: Turni finiti
+  en: Past shifts
+turni-notte:
+  it: notte
+  en: overnight
+oc-alloggi-cene:
+  it: Alloggio e cene
+  en: Accommodation and dinners
+oc-alloggi-vuoto:
+  it: Per te non ci sono alloggi né cene segnati.
+  en: There is no accommodation or dinner listed for you.
+oc-dormi:
+  it: Dove dormi
+  en: Where you sleep
+oc-dormi-da:
+  it: dormi da
+  en: you sleep at
+oc-ospiti:
+  it: Ospiti a casa tua
+  en: Guests at your place
+oc-cene:
+  it: Cene
+  en: Dinners
+oc-cena-turno:
+  it: Sei in turno
+  en: You are on shift
+oc-cena-invitato:
+  it: Non sei in turno, vieni comunque. Paga l'OC
+  en: You are not on shift but you are coming. The OC pays
+oc-cena-paga:
+  it: Non sei in turno. Puoi venire pagando per te sul posto
+  en: You are not on shift. You can come and pay for yourself there
+pacchetti:
+  it: Pacchetti
+  en: Packages
+pacchetto-pre-1:
+  it: "Pre 1: visita all'acetaia, cena e alloggio"
+  en: "Pre 1: vinegar factory tour, dinner and accommodation"
+pacchetto-pre-2:
+  it: "Pre 2: cena e alloggio"
+  en: "Pre 2: dinner and accommodation"
+pacchetto-pre-3:
+  it: "Pre 3: visita all'acetaia e cena"
+  en: "Pre 3: vinegar factory tour and dinner"
+pacchetto-pre-4:
+  it: "Pre 4: cena"
+  en: "Pre 4: dinner"
+pacchetto-pre-5:
+  it: "Pre 5: alloggio"
+  en: "Pre 5: accommodation"
+pacchetto-post-6:
+  it: "Post 6: city tour, apericena con DJ set e alloggio"
+  en: "Post 6: city tour, apericena with DJ set and accommodation"
+pacchetto-post-7:
+  it: "Post 7: city tour e apericena con DJ set"
+  en: "Post 7: city tour and apericena with DJ set"
+pacchetto-post-8:
+  it: "Post 8: alloggio"
+  en: "Post 8: accommodation"
+contatti-titolo:
+  it: Contatti
+  en: Contacts
+contatti-intro:
+  it: Hai bisogno di aiuto durante la PN? Scrivi agli organizzatori.
+  en: Need help during the PN? Write to the organisers.
+ruolo-capo-oc:
+  it: Capo OC
+  en: Head of OC
+ruolo-vice-capo-oc:
+  it: Vice capo OC
+  en: Deputy head of OC
+ruolo-safe-team:
+  it: Safe team
+  en: Safe team
+scrivimi-su-whatsapp:
+  it: Scrivimi su WhatsApp
+  en: Message me on WhatsApp
+chiama:
+  it: Chiama
+  en: Call
+flappy-home:
+  it: Aggiungi il gioco alla Home
+  en: Add the game to your Home Screen
+flappy-home-copiato:
+  it: "Link copiato: incollalo in Chrome (o Safari su iPhone), apri la pagina e
+    scegli «Aggiungi a schermata Home»."
+  en: "Link copied: paste it into Chrome (or Safari on iPhone), open the page and
+    choose “Add to Home screen”."
+social-titolo:
+  it: Social Programme
+  en: Social Programme
+social-intro:
+  it: 'Controlla questa sezione <b>venerdì e sabato</b> per avere tutte le info:
+    temi delle feste, info utili e turni delle navette.'
+  en: 'Check this section on <b>Friday and Saturday</b> for all the info: party
+    themes, useful info and shuttle times.'
+tema-ven-giorno:
+  it: Venerdì 11 dicembre
+  en: Friday 11 December
+tema-sab-giorno:
+  it: Sabato 12 dicembre
+  en: Saturday 12 December
+rooming-file-apri:
+  it: Apri il file completo
+  en: Open the full file
+tema-ven-nome:
+  it: Rezdore e Umarell
+  en: Rezdore & Umarell
+tema-ven-testo:
+  it: "Stasera si festeggia l'Emilia più vera. Scegli chi essere tra:"
+  en: 'Tonight we celebrate the real Emilia. Pick who to be:'
+festa-menu-212:
+  it: 'Menu e prezzi dei cocktail · 212 Soup'
+  en: 'Cocktail menu and prices · 212 Soup'
+tema-ven-rezdora-nome:
+  it: Rezdora
+  en: Rezdora
+tema-ven-umarell-nome:
+  it: Umarell
+  en: Umarell
+tema-ven-tocca:
+  it: Tocca per scoprire
+  en: Tap to find out
+tema-ven-rezdora:
+  it: "la nonna regina della cucina, che tira la sfoglia e chiude i tortellini
+    (grembiule, foulard e mattarello)."
+  en: "the grandma who rules the kitchen, rolling out pasta and folding tortellini
+    (apron, headscarf and rolling pin)."
+tema-ven-umarell:
+  it: "il pensionato che passa le giornate a controllare i cantieri, con le mani
+    dietro la schiena (coppola, giacca e maglione)."
+  en: "the retiree who spends his days watching building sites, hands behind his
+    back (flat cap, jacket and jumper)."
+tema-sab-nome:
+  it: More Than Red
+  en: More Than Red
+tema-sab-testo:
+  it: Questo è il tuo invito alla serata più elegante dell'evento, dove il colore
+    più intenso accende la notte.
+  en: This is your invitation to the most elegant night of the event, where the
+    boldest colour lights up the night.
+tema-sab-dress:
+  it: 'Dress code: <b>abito elegante</b> con un <b>tocco di rosso</b><br>(o
+    <b>total red</b> per i più audaci)'
+  en: 'Dress code: <b>formal wear</b> with a <b>touch of red</b><br>(or <b>total
+    red</b> for the boldest)'
+tema-sab-ticket:
+  it: "Questo biglietto <b>non è il vero biglietto dell'evento</b>: all'ingresso
+    ti verranno consegnati il <b>ticket drink</b> e un <b>bracciale dedicato
+    alla serata</b>, necessario per entrare."
+  en: "This ticket is <b>not the real event ticket</b>: at the entrance you will
+    be given your <b>drink ticket</b> and a <b>wristband dedicated to tonight's
+    event</b>, needed to get in."
+pranzo-titolo:
+  it: Pranzo
+  en: Lunch
+pranzo-giorno:
+  it: Sabato 12 dicembre
+  en: Saturday 12 December
+pranzo-dove:
+  it: '<b>Dove:</b> <a href="https://maps.app.goo.gl/EESbKpqea5JX4ust6"
+    target="_blank" rel="noopener">mensa RITA Gargotta Self Service</a>'
+  en: '<b>Where:</b> <a href="https://maps.app.goo.gl/EESbKpqea5JX4ust6"
+    target="_blank" rel="noopener">RITA canteen, Gargotta Self Service</a>'
+pranzo-quando:
+  it: '<b>Quando:</b> dalle 12:45 circa, dopo la foto di gruppo (l''orario esatto
+    è nell''ODG)'
+  en: '<b>When:</b> from about 12:45, after the group photo (exact time in the
+    agenda)'
+pranzo-elenco-1:
+  it: "<b>Intera zona della mensa a nostra disposizione</b>."
+  en: "<b>The whole canteen area is reserved for us</b>."
+pranzo-elenco-2:
+  it: "Ti verrà consegnato in loco <b>il ticket pasto da presentare in cassa</b>."
+  en: "You will be given <b>the meal ticket</b> on site, <b>to show at the
+    till</b>."
+pranzo-elenco-3:
+  it: "Il ticket comprende: <b>un primo, un contorno, una bottiglietta
+    d'acqua</b>."
+  en: "The ticket includes: <b>1 first course, a side dish and a bottle of
+    water</b>."
+pranzo-avviso:
+  it: "Se il ticket mensa viene smarrito non provvederemo a consegnartene uno
+    nuovo: da quando ti verrà consegnato è una tua responsabilità.<br>Eventuali
+    consumazioni aggiuntive rispetto al menù concordato sono a carico tuo."
+  en: "If the canteen ticket is lost we will not give you a new one: from the
+    moment it is handed to you, it is your responsibility.<br>Any extra items
+    beyond the agreed menu are at your own expense."
+pranzo-sito:
+  it: 'Sito della mensa · RITA Gargotta'
+  en: 'Canteen website · RITA Gargotta'
+fee-titolo:
+  it: Social Programme
+  en: Social Programme
+fee-quando-da-definire:
+  it: "<b>Quando:</b> orario in arrivo"
+  en: "<b>When:</b> time coming soon"
+fee-sab-info1:
+  it: "<b>Cena a buffet</b> dedicata, studiata per assecondare tutte le esigenze."
+  en: "A <b>dedicated buffet dinner</b>, designed to cater for all needs."
+fee-sab-info2:
+  it: "<b>1 drink incluso.</b> Le consumazioni successive al drink incluso si
+    acquistano direttamente al bar."
+  en: "<b>1 drink included.</b> Any drinks after the included one can be bought
+    directly at the bar."
+fee-sab-info3:
+  it: "<b>Navetta inclusa.</b>"
+  en: "<b>Shuttle included.</b>"
+fee-dom-dove:
+  it: '<b>Dove:</b> "Taglio" · <a href="https://maps.app.goo.gl/awZie4svfQyzHbjPA"
+    target="_blank" rel="noopener">apri su Google Maps</a>'
+  en: '<b>Where:</b> "Taglio" · <a
+    href="https://maps.app.goo.gl/awZie4svfQyzHbjPA" target="_blank"
+    rel="noopener">open in Google Maps</a>'
+fee-dom-info1:
+  it: "<b>City tour</b> (gratuito)."
+  en: "<b>City tour</b> (free)."
+fee-dom-info2:
+  it: "<b>Apericena con DJ set</b> presso Taglio, dalle 18:00: sono compresi
+    <b>una focaccia e un drink</b>."
+  en: "<b>Aperitif dinner with DJ set</b> at Taglio, from 6 pm: <b>a focaccia and
+    a drink</b> are included."
+tema-dom-giorno:
+  it: Domenica 13 dicembre
+  en: Sunday 13 December
+opz-titolo:
+  it: Opzionale
+  en: Optional
+opz-dove:
+  it: '<b>Discoteca OFF Modena</b> · <a
+    href="https://maps.app.goo.gl/DX8HWLVbeDfBKzbJ7" target="_blank"
+    rel="noopener">apri su Google Maps</a>'
+  en: '<b>OFF Modena nightclub</b> · <a
+    href="https://maps.app.goo.gl/DX8HWLVbeDfBKzbJ7" target="_blank"
+    rel="noopener">open in Google Maps</a>'
+opz-info1:
+  it: "Chi ha compilato il form e ha già pagato avrà <b>la tessera e i
+    biglietti</b>."
+  en: "Whoever filled in the form and has already paid will get <b>the membership
+    card and the tickets</b>."
+opz-info2:
+  it: "Chi decide di aggiungersi sul momento deve compilare il <b>form di
+    pre-tesseramento</b> dal sito dell'OFF e pagherà tessera e biglietto
+    direttamente al locale: <b>€5 biglietto d'ingresso + €5 tessera
+    associativa</b> obbligatoria del locale."
+  en: "Whoever decides to join on the spot must fill in the <b>pre-membership
+    form</b> on the OFF website and will pay the card and the ticket directly at
+    the club: <b>€5 entrance ticket + €5 membership card</b>, compulsory at the
+    club."
+opz-contatto:
+  it: "Per info sull'OFF scrivi o chiama:"
+  en: "For info about OFF, write or call:"
+ruolo-membro-wg-social:
+  it: Membro WG Social Programme
+  en: Social Programme WG member
+opz-whatsapp:
+  it: Scrivi su WhatsApp
+  en: Write on WhatsApp
+opz-pulsante:
+  it: Pre tesseramento OFF
+  en: OFF pre-membership form
+opz-avviso:
+  it: "Il pagamento della tessera è in contanti."
+  en: "The membership card must be paid in cash."
+pre-contatto:
+  it: "Per info sul Pre scrivi o chiama:"
+  en: "For info about the Pre, write or call:"
+pre-titolo:
+  it: Pre
+  en: Pre
+pre-acetaia-nome:
+  it: Visita Acetaia Giusti
+  en: Giusti Vinegar Factory tour
+pre-acetaia-gratis:
+  it: Gratuita
+  en: Free
+pre-acetaia-dove:
+  it: '<b>Dove:</b> <a href="https://maps.app.goo.gl/6D8NzTUzQGSsdKZe7"
+    target="_blank" rel="noopener">Acetaia Giusti Modena</a>'
+  en: '<b>Where:</b> <a href="https://maps.app.goo.gl/6D8NzTUzQGSsdKZe7"
+    target="_blank" rel="noopener">Acetaia Giusti Modena</a>'
+pre-acetaia-ritrovo:
+  it: '<b>Punto di ritrovo:</b> <a
+    href="https://maps.app.goo.gl/rXzHRLsVhqNWDDhA9" target="_blank"
+    rel="noopener">Albergo Moderno</a> · ore 15:45'
+  en: '<b>Meeting point:</b> <a href="https://maps.app.goo.gl/rXzHRLsVhqNWDDhA9"
+    target="_blank" rel="noopener">Albergo Moderno</a> · 3:45 PM'
+pre-acetaia-quando:
+  it: '<b>Orario visita:</b> 16:30 - 17:30 · durata circa 1 ora'
+  en: '<b>Tour time:</b> 16:30 - 17:30 · about 1 hour'
+pre-comprende:
+  it: Cosa comprende
+  en: What is included
+pre-acetaia-testo:
+  it: "Un percorso guidato tra il museo di famiglia e le storiche acetaie per
+    scoprire la storia secolare della produzione, concluso da una degustazione
+    in purezza di Aceto Balsamico di Modena DOP e IGP."
+  en: "A guided tour through the family museum and the historic vinegar cellars to
+    discover the centuries-old history of its production, ending with a tasting
+    of pure Aceto Balsamico di Modena PDO and PGI."
+pre-embassy-nome:
+  it: Apericena
+  en: Aperitif dinner
+pre-embassy-dove:
+  it: '<b>Dove:</b> <a href="https://maps.app.goo.gl/rrxUUB63kLJoHUk1A"
+    target="_blank" rel="noopener">Embassy</a>'
+  en: '<b>Where:</b> <a href="https://maps.app.goo.gl/rrxUUB63kLJoHUk1A"
+    target="_blank" rel="noopener">Embassy</a>'
+pre-giorno:
+  it: Giovedì 10 dicembre
+  en: Thursday 10 December
+pre-embassy-quando:
+  it: '<b>Quando:</b> a partire dalle 19:30'
+  en: '<b>When:</b> from 19:30'
+pre-embassy-testo:
+  it: "Include l'accesso al <b>buffet all-you-can-eat</b> e <b>un drink a
+    scelta</b>."
+  en: "Includes access to the <b>all-you-can-eat buffet</b> and <b>a drink of your
+    choice</b>."
+ruolo-capo-wg-prepost:
+  it: Capo WG Pre-Post e Logistica
+  en: Pre-Post and Logistics WG leader
+post-contatto:
+  it: "Per info sul Post scrivi o chiama:"
+  en: "For info about the Post, write or call:"
+post-titolo:
+  it: Post
+  en: Post
+post-giorno:
+  it: Domenica 13 dicembre
+  en: Sunday 13 December
+post-dovequando:
+  it: Dove e quando
+  en: Where and when
+post-city-nome:
+  it: City tour Modena
+  en: Modena city tour
+post-city-ritrovo:
+  it: '<b>Punto di ritrovo e orario:</b> da definire'
+  en: '<b>Meeting point and time:</b> to be defined'
+post-apericena-nome:
+  it: Apericena con DJ set
+  en: Aperitif dinner with DJ set
+post-apericena-dove:
+  it: '<b>Dove:</b> <a href="https://maps.app.goo.gl/Q3CHyR4uYY9y2Ucg7"
+    target="_blank" rel="noopener">Taglio focacce e bottega</a>'
+  en: '<b>Where:</b> <a href="https://maps.app.goo.gl/Q3CHyR4uYY9y2Ucg7"
+    target="_blank" rel="noopener">Taglio focacce e bottega</a>'
+post-apericena-quando:
+  it: '<b>Orario:</b> dalle 18:00'
+  en: '<b>Time:</b> from 6 pm'
+post-apericena-testo:
+  it: "<b>Drink a scelta</b> accompagnato da <b>focaccia</b>."
+  en: "<b>A drink of your choice</b> served with <b>focaccia</b>."
+festa-utili-titolo:
+  it: Info utili
+  en: Useful info
+festa-tema-titolo:
+  it: Tema della festa
+  en: Party theme
+tema-ven-dove:
+  it: '<b>Dove:</b> Osteria Modenese, Bocciofila di Modena · <a
+    href="https://www.google.com/maps/search/?api=1&query=Bocciofila+Modena"
+    target="_blank" rel="noopener">apri su Google Maps</a>'
+  en: '<b>Where:</b> Osteria Modenese, Bocciofila di Modena · <a
+    href="https://www.google.com/maps/search/?api=1&query=Bocciofila+Modena"
+    target="_blank" rel="noopener">open in Google Maps</a>'
+tema-ven-quando:
+  it: '<b>Quando:</b> venerdì 11 dicembre · orario in arrivo'
+  en: '<b>When:</b> Friday 11 December · time coming soon'
+tema-ven-esclusiva:
+  it: '<b>Locale interamente riservato</b> in esclusiva.'
+  en: '<b>Entire venue reserved</b> exclusively for us.'
+tema-ven-primo:
+  it: '<b>Primo</b> a scelta'
+  en: '<b>First course</b> of your choice'
+tema-ven-secondo:
+  it: '<b>Secondo</b> a scelta'
+  en: '<b>Second course</b> of your choice'
+tema-ven-acqua:
+  it: '<b>Acqua e coperto incluso</b> per tutti.'
+  en: '<b>Water and cover charge included</b> for everyone.'
+tema-ven-consumazioni:
+  it: 'Ulteriori consumazioni non comprese si possono acquistare direttamente in
+    autonomia al locale.'
+  en: 'Any further drinks not included can be bought directly at the venue, on
+    your own.'
+tema-ven-prezzi:
+  it: '<b>Prezzi agevolati per l&rsquo;evento:</b>'
+  en: '<b>Special event prices:</b>'
+tema-ven-prezzo-birra:
+  it: 'Caraffa di birra da 1 litro: <b>8&nbsp;&euro;</b>'
+  en: '1-litre jug of beer: <b>&euro;8</b>'
+tema-ven-prezzo-vino:
+  it: 'Caraffa di vino: <b>9&nbsp;&euro;</b>'
+  en: 'Jug of wine: <b>&euro;9</b>'
+tema-ven-prezzo-spritz:
+  it: 'Caraffa di spritz: <b>15&nbsp;&euro;</b>'
+  en: 'Jug of spritz: <b>&euro;15</b>'
+tema-ven-avviso:
+  it: 'Chi ha intolleranze o esigenze alimentari deve chiedere al banco.'
+  en: 'If you have food intolerances or dietary requirements, please ask at the
+    counter.'
+festa-info-titolo:
+  it: 'Luogo e orario'
+  en: 'Venue and time'
+festa-info-dove:
+  it: '<b>Dove:</b> 212 Soup · <a
+    href="https://www.google.com/maps/search/?api=1&query=212+Soup+Modena"
+    target="_blank" rel="noopener">apri su Google Maps</a> · <a
+    href="https://www.google.com/maps/dir/?api=1&destination=212+Soup+Modena"
+    target="_blank" rel="noopener">calcola il tragitto</a>'
+  en: '<b>Where:</b> 212 Soup · <a
+    href="https://www.google.com/maps/search/?api=1&query=212+Soup+Modena"
+    target="_blank" rel="noopener">open in Google Maps</a> · <a
+    href="https://www.google.com/maps/dir/?api=1&destination=212+Soup+Modena"
+    target="_blank" rel="noopener">get directions</a>'
+festa-info-quando:
+  it: '<b>Quando:</b> sabato 12 dicembre, con le navette dal <a
+    href="https://maps.app.goo.gl/CbX8tib4btRvFztz5?g_st=iw" target="_blank"
+    rel="noopener">punto di partenza</a>'
+  en: '<b>When:</b> Saturday 12 December, by shuttle from the <a
+    href="https://maps.app.goo.gl/CbX8tib4btRvFztz5?g_st=iw" target="_blank"
+    rel="noopener">departure point</a>'
+festa-info-1:
+  it: '<b>Sala riservata</b> in esclusiva.'
+  en: '<b>Private room</b> exclusively for us.'
+festa-info-2:
+  it: '<b>1 drink incluso</b> per ogni partecipante. Le consumazioni successive al
+    drink incluso si acquistano direttamente al bar.'
+  en: '<b>1 drink included</b> for every participant. Any drinks after the
+    included one can be bought directly at the bar.'
+festa-info-3:
+  it: '<b>Buffet dedicato</b>, studiato per assecondare tutte le esigenze.'
+  en: 'A <b>dedicated buffet</b>, designed to cater for all needs.'
+festa-info-4:
+  it: 'Un <b>barista dedicato a voi</b> durante tutta la serata.'
+  en: 'A <b>bartender dedicated to you</b> all evening.'
+festa-info-5:
+  it: '<b>Servizio di sicurezza.</b>'
+  en: '<b>Security service.</b>'
+festa-info-avviso:
+  it: 'Vi chiediamo <b>massima puntualità</b> e rispetto dei turni. Più ritardo
+    verrà fatto, più tardi inizierà la cena!<br><br>L&#39;alcol che sale sulle
+    navette deve essere <b>chiuso</b> e <b>NON</b> è possibile portare bottiglie
+    di vetro sulla navetta.<br>È vietato fumare sulle navette.<br>È severamente
+    vietato bere sulle navette e fare botellón davanti al locale.'
+  en: 'We ask you for <b>maximum punctuality</b> and to respect the shifts. The
+    later you are, the later dinner will start!<br><br>Alcohol brought onto the
+    shuttles must be <b>sealed</b> and glass bottles are <b>NOT</b> allowed on
+    the shuttle.<br>Smoking is forbidden on the shuttles.<br>Drinking on the
+    shuttles and drinking in the street (botellón) in front of the venue are
+    strictly forbidden.'
+checkin-titolo:
+  it: Check-in
+  en: Check-in
+checkin-titolo-fee:
+  it: Check-in
+  en: Check-in
+checkin-info-in:
+  it: "<b>Check-in evento</b> — orari e luoghi saranno pubblicati qui dagli
+    organizzatori."
+  en: "<b>Event check-in</b> — times and locations will be published here by the
+    organisers."
+checkin-info-fee:
+  it: "<b>Check-in Fee Feste</b> — orari e luogo saranno pubblicati qui dagli
+    organizzatori."
+  en: "<b>Fee Feste check-in</b> — time and location will be published here by
+    the organisers."
+ruolo-checkin:
+  it: Referente per il check-in
+  en: Check-in contact
+checkin-info-hotel:
+  it: "<b>Check-in hotel:</b> le istruzioni per l'hotel saranno pubblicate qui."
+  en: "<b>Hotel check-in:</b> hotel instructions will be published here."
+checkin-nota:
+  it: "Lo stato si aggiorna da solo quando l'OC approva il tuo check-in."
+  en: "The status updates by itself when the OC approves your check-in."
+checkin-welcome-kit:
+  it: "<b>Welcome kit:</b> cosa contiene e come si ritira al check-in."
+  en: "<b>Welcome kit:</b> what is inside and how to collect it at check-in."
+checkin-welcome-kit-apri:
+  it: "Apri la spiegazione del welcome kit"
+  en: "Open the welcome kit guide"
+checkin-in-no:
+  it: Check-in non ancora fatto
+  en: Check-in not done yet
+checkin-in-si:
+  it: Check-in effettuato
+  en: Check-in done
+navetta-titolo:
+  it: La tua navetta
+  en: Your shuttle
+navetta-numero:
+  it: Navetta
+  en: Shuttle
+navetta-partenza:
+  it: partenza alle
+  en: departs at
+navetta-puntuale:
+  it: Sii al punto di partenza qualche minuto prima, con il braccialetto. Si sale
+    solo sulla propria navetta.
+  en: Be at the departure point a few minutes early, with your wristband on. You
+    can only board your own shuttle.
+navetta-pickup:
+  it: '<b>Pick up point</b> (punto di partenza della navetta): <a
+    href="https://maps.app.goo.gl/CbX8tib4btRvFztz5?g_st=iw" target="_blank"
+    rel="noopener">apri su Google Maps</a>'
+  en: '<b>Pick up point</b> (shuttle departure): <a
+    href="https://maps.app.goo.gl/CbX8tib4btRvFztz5?g_st=iw" target="_blank"
+    rel="noopener">open in Google Maps</a>'
+navetta-gruppo:
+  it: Gruppo
+  en: Group
+navetta-responsabili:
+  it: OC a bordo
+  en: OC on board
+navetta-ritorni:
+  it: Navette di ritorno
+  en: Return shuttles
+navetta-ritorni-nota:
+  it: Le navette di ritorno partono a riempimento. Gli orari li comunichiamo sul
+    gruppo.
+  en: Return shuttles leave when full. We will share the times in the group chat.
+navetta-file:
+  it: "Apri il file delle navette"
+  en: "Open the shuttle list"
+navetta-niente:
+  it: Non trovo la tua navetta. Se devi prenderne una, chiedi a un membro dell'OC.
+  en: We can't find your shuttle. If you need one, ask a member of the OC.

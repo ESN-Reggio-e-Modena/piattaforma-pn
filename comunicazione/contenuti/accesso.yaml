@@ -1,0 +1,122 @@
+# Testi delle schermate di accesso e dei consensi.
+# Se cambi l'informativa privacy, aggiorna anche versioneInformativa (i consensi registrano la versione).
+versioneInformativa: 2027-01-01
+testi:
+  informativa-titolo:
+    it: Informativa privacy
+    en: Privacy notice
+  # L'informativa è il PDF app/public/informativa-privacy.pdf (Mod. 01). Se la cambi, aggiorna versioneInformativa.
+  informativa-apri:
+    it: Apri l'informativa privacy (PDF)
+    en: Open the privacy notice (PDF)
+  scorri-suggerimento:
+    it: Apri e leggi l'informativa per continuare.
+    en: Open and read the notice to continue.
+  privacy-titolo:
+    it: Informativa privacy (obbligatoria)
+    en: Privacy notice (required)
+  privacy-testo:
+    it: L'utente dichiara di aver preso visione dell'informativa sulla Privacy, acconsentendo al trattamento dei propri dati ai sensi del Regolamento UE 2016/679 (GDPR) e di essere a conoscenza dei diritti garantiti dalla medesima legge.
+    en: The user declares that they have read the Privacy notice, consenting to the processing of their personal data under EU Regulation 2016/679 (GDPR), and that they are aware of the rights guaranteed by that law.
+  immagini-titolo:
+    it: Liberatoria immagini (facoltativa)
+    en: Image release (optional)
+  immagini-testo:
+    it: L'utente autorizza a titolo gratuito, senza limiti di tempo, l'associazione a effettuare, durante le attività organizzate, riprese e fotografie che lo/la riguardano, autorizzando la conservazione e l'uso di tali video e immagini per le finalità ritenute opportune dall'associazione per la pubblicazione e/o diffusione in qualsiasi forma.
+    en: The user authorises the association, free of charge and without time limits, to take videos and photographs of them during the organised activities, and authorises the storage and use of such videos and images for the purposes the association deems appropriate, for publication and/or distribution in any form.
+  titolo-login:
+    it: Accesso all'area
+    en: Area sign-in
+  intro-login:
+    it: <b>Accedi con l’email con cui ti sei iscritto alla PN e la tua password.</b>
+    en: <b>Sign in with the email you registered for the PN with and your password.</b>
+  etichetta-email:
+    it: Email
+    en: Email
+  etichetta-password:
+    it: Password
+    en: Password
+  accedi:
+    it: Accedi
+    en: Sign in
+  primo-accesso:
+    it: Primo accesso o password dimenticata?
+    en: First login or forgot your password?
+  recupero-intro:
+    it: "Inserisci la tua email: ti mandiamo il link per scegliere la password."
+    en: "Enter your email: we will send you the link to choose your password."
+  invia-link:
+    it: Mandami il link
+    en: Send me the link
+  torna-login:
+    it: Torna all’accesso
+    en: Back to sign in
+  recupero-inviato:
+    it: Se sei iscritto riceverai un’email entro qualche minuto; controlla anche lo spam. Se non arriva scrivi a organizzazione@example.org.
+    en: If you are registered you will receive an email within a few minutes; check your spam folder too. If it does not arrive write to organizzazione@example.org.
+  errore-credenziali:
+    it: Email o password non corretti.
+    en: Wrong email or password.
+  errore-troppi:
+    it: Troppi tentativi, riprova tra qualche minuto.
+    en: Too many attempts, try again in a few minutes.
+  errore-rete:
+    it: "Connessione assente o lenta: riprova tra poco."
+    en: "No or slow connection: try again shortly."
+  consenso-intro:
+    it: "<b>Primo accesso</b><br>Prima di entrare leggi e accetta l'informativa privacy"
+    en: "<b>First login</b><br>Before entering, read and accept the privacy notice"
+  consenso-accetta:
+    it: Accetta ed entra
+    en: Accept and enter
+  non-iscritto:
+    it: Questo account non è nella lista degli iscritti. Se pensi sia un errore scrivi a organizzazione@example.org.
+    en: This account is not on the participant list. If you think this is a mistake write to organizzazione@example.org.
+  esci:
+    it: Esci
+    en: Log out
+  caricamento:
+    it: Caricamento…
+    en: Loading…
+  nota-spam:
+    it: <b>Controlla anche la cartella spam.</b>
+    en: <b>Check your spam folder too.</b>
+  scegli-titolo:
+    it: Scegli la tua password
+    en: Choose your password
+  scegli-intro:
+    it: "Account:"
+    en: "Account:"
+  nuova-password:
+    it: Nuova password (almeno 8 caratteri)
+    en: New password (at least 8 characters)
+  ripeti-password:
+    it: Ripeti la password
+    en: Repeat the password
+  salva-entra:
+    it: Salva ed entra
+    en: Save and enter
+  password-corta:
+    it: La password deve avere almeno 8 caratteri.
+    en: The password must be at least 8 characters long.
+  password-diverse:
+    it: Le due password non coincidono.
+    en: The two passwords do not match.
+  link-scaduto:
+    it: Il link è scaduto o è già stato usato. Chiedine uno nuovo.
+    en: The link has expired or has already been used. Ask for a new one.
+  chiedi-nuovo:
+    it: Chiedi un nuovo link
+    en: Ask for a new link
+  cambia-password:
+    it: Cambia password
+    en: Change password
+  cambia-password-inviato:
+    it: Ti abbiamo mandato un’email con il link per scegliere una nuova password.
+    en: We sent you an email with the link to choose a new password.
+  pannello:
+    it: Pannello organizzatori
+    en: Organisers panel
+  offline-riprova:
+    it: "Sei offline e quest’area non è ancora salvata sul telefono: riprova appena torna la connessione."
+    en: "You are offline and this area is not saved on your phone yet: try again when the connection is back."

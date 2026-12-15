@@ -1,0 +1,26 @@
+---
+import { t } from "../../../app/src/lib/contenuti";
+import { LINK_PREDEFINITI } from "../../../app/src/scripts/area/live";
+---
+<h2><span class="it" set:html={t("area.yaml", "trasporti-a-more").it} /><span class="en" lang="en" set:html={t("area.yaml", "trasporti-a-more").en} /></h2>
+  <div class="ar-griglia">
+    <article class="ar-card">
+      <img loading="lazy" class="ar-img ic ic-blu" src="/assets/area/vademecum-blu.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-rosso" src="/assets/area/vademecum-rosso.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-giallo" src="/assets/area/vademecum-giallo.webp" width="720" height="720" alt="">
+      <p><span class="it" set:html={t("area.yaml", "treni-bus-aeroporti-e-spostamenti").it} /><span class="en" lang="en" set:html={t("area.yaml", "treni-bus-aeroporti-e-spostamenti").en} /></p>
+      <a class="ar-btn" data-link-live="vademecumUrl" href={LINK_PREDEFINITI.vademecumUrl} target="_blank" rel="noopener"><span class="it" set:html={t("area.yaml", "apri-il-vademecum").it} /><span class="en" lang="en" set:html={t("area.yaml", "apri-il-vademecum").en} /></a>
+    </article>
+    <article class="ar-card">
+      <img loading="lazy" class="ar-img ic ic-blu" src="/assets/area/dott-blu.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-rosso" src="/assets/area/dott-rosso.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-giallo" src="/assets/area/dott-giallo.webp" width="720" height="720" alt="">
+      <p><span class="it" set:html={t("area.yaml", "dott-monopattini-e-bici-elettriche").it} /><span class="en" lang="en" set:html={t("area.yaml", "dott-monopattini-e-bici-elettriche").en} /></p>
+    </article>
+    <article class="ar-card">
+      <img loading="lazy" class="ar-img ic ic-blu" src="/assets/area/taxi-blu.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-rosso" src="/assets/area/taxi-rosso.webp" width="720" height="720" alt="">
+      <img loading="lazy" class="ar-img ic ic-giallo" src="/assets/area/taxi-giallo.webp" width="720" height="720" alt="">
+      <p><span class="it" set:html={t("area.yaml", "radio-taxi-cotamo-attivo-24").it} /><span class="en" lang="en" set:html={t("area.yaml", "radio-taxi-cotamo-attivo-24").en} /></p>
+    </article>
+  </div>

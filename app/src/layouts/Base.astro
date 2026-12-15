@@ -1,0 +1,56 @@
+---
+// Layout comune: meta, favicon, colori del tema (da comunicazione/tema/colori.yaml), font ospitati da noi,
+// scelta della lingua prima del rendering (come nella vecchia versione: data-lang + localStorage "pn-lang").
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+import { colori } from "../schemi";
+import { CARTELLA } from "../lib/contenuti";
+import { EDIZIONE } from "../lib/edizione";
+import { giorniEvento, oraLocale } from "../lib/date";
+import "../styles/sito.css";
+
+interface Props { titolo?: string; descrizione?: string; noindex?: boolean }
+const titoloPredefinito = `${EDIZIONE.nome} ${EDIZIONE.anno}`;
+const descrizionePredefinita = [EDIZIONE.nome, EDIZIONE.citta.join(", "), EDIZIONE.inizio === EDIZIONE.fine ? EDIZIONE.inizio : `${EDIZIONE.inizio}–${EDIZIONE.fine}`].filter(Boolean).join(" · ");
+const { titolo = titoloPredefinito, descrizione = descrizionePredefinita, noindex = false } = Astro.props;
+const tema = colori.parse(parse(readFileSync(`${CARTELLA}tema/colori.yaml`, "utf8")));
+const variabili = `:root{${Object.entries(tema).map(([k, v]) => `--${k}:${v}`).join(";")}}`;
+---
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titolo}</title>
+<meta name="description" content={descrizione}>
+{noindex && <meta name="robots" content="noindex">}
+<link rel="icon" href="/assets/favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-64.png?v=5" type="image/png" sizes="64x64">
+<link rel="alternate icon" href="/assets/favicon.ico?v=5">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
+<link rel="manifest" href="/assets/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content={EDIZIONE.nome}>
+<meta name="application-name" content={EDIZIONE.nome}>
+<script is:inline define:vars={{ edizione: { inizio: EDIZIONE.inizio, fine: EDIZIONE.fine, fuso: EDIZIONE.fuso, nome: EDIZIONE.nome, giorni: giorniEvento(), inizioMs: oraLocale(EDIZIONE.inizio, "00:00").getTime(), accoglienzaMs: oraLocale(EDIZIONE.inizio, "10:30").getTime(), fineMs: oraLocale(EDIZIONE.fine, "23:59").getTime() + 60_000 } }}>
+  window.__PN_EDIZIONE__ = edizione;
+</script>
+<meta name="theme-color" content={tema.blu ?? "#2E3192"}>
+<link rel="preload" href="/font/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style is:inline set:html={`${variabili}
+@font-face{font-family:"Instrument Sans";src:url("/font/instrument-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}`} />
+<script is:inline>
+  document.documentElement.classList.add("js");
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem("pn-lang"); } catch (e) {}
+    if (!l) l = (navigator.language || "it").toLowerCase().indexOf("it") === 0 ? "it" : "en";
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.lang = l;
+  })();
+</script>
+<slot name="testa" />
+</head>
+<body>
+<slot />
+</body>
+</html>

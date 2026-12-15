@@ -1,0 +1,10 @@
+id: lettera
+nome: Lettera d'Amore da MoRe
+descrizione: La lettera del Comitato Organizzatore.
+categoria: generico
+sezioneArea:
+  id: lettera
+  componente: app/Sezione.astro
+  ordine: 100
+  gruppi: [partecipante, oc, fee]
+  etichetta: Lettera d'Amore da MoRe

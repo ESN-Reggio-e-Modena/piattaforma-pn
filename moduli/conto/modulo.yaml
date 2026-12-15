@@ -1,0 +1,6 @@
+id: conto
+nome: Conto alla rovescia
+descrizione: Il timer dell'area, con le date dell'edizione.
+categoria: generico
+app:
+  modulo: app/modulo.ts

@@ -1,0 +1,35 @@
+rules_version = '2';
+// Regole Storage della PN (ARCHITETTURA, revisione R3, R7).
+// Mai fidarsi di request.auth != null da solo: la registrazione dal client è aperta.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function iscritto() {
+      return request.auth != null
+        && request.auth.token.get('iscritto', false) == true
+        && request.auth.token.get('consenso', false) == true;
+    }
+    function ruolo(r) { return request.auth != null && request.auth.token.get(r, false) == true; }
+
+    // Badge personali: letti con getBlob() dal proprietario, scritti a mano dagli informatici (console o script), mai da un client.
+    match /badge/{uid}/{file} {
+      allow read: if iscritto() && request.auth.uid == uid;
+      allow write: if false;
+    }
+    // Retro comune per categoria (retro-blu, retro-rosso): lo leggono tutti quelli con accesso all'area.
+    match /badge/{file} {
+      allow read: if iscritto();
+      allow write: if false;
+    }
+    // PDF caricati dagli informatici (console o script), letti dagli iscritti.
+    match /materiali/{file} {
+      allow read: if iscritto();
+      allow write: if false;
+    }
+    // Excel degli iscritti: si carica e basta, lo legge solo la Function.
+    match /import/{file} {
+      allow write: if (ruolo('iscrizioni') || ruolo('dev')) && request.resource.size < 5 * 1024 * 1024;
+    }
+    // @@MODULI@@
+    match /{all=**} { allow read, write: if false; }
+  }
+}

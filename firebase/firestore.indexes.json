@@ -1,0 +1,14 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "avvisi",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "pubblicato", "order": "ASCENDING" },
+        { "fieldPath": "visibileA", "arrayConfig": "CONTAINS" },
+        { "fieldPath": "creato", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

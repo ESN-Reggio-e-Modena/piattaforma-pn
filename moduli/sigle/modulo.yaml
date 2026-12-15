@@ -1,0 +1,10 @@
+id: sigle
+nome: Sigle e acronimi
+descrizione: La tabella delle sigle ESN, con la ricerca.
+categoria: generico
+sezioneArea:
+  id: sigle
+  componente: app/Sezione.astro
+  ordine: 700
+  gruppi: [partecipante]
+  etichetta: Sigle e acronimi
