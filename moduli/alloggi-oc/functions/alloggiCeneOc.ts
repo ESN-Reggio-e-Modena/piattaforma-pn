@@ -4,8 +4,8 @@
 // e una riga per ospite. Le altre schede sono una cena ciascuna: in A1 il titolo («Cena Bocciofila – venerdì 11/12 · …»),
 // poi blocchi con un titolo («In turno in serata», «Non in turno…», «Interpreti», «Senza turno – possono venire pagando…»),
 // l'intestazione «Nome | Ruolo | …» e una riga per persona. Le righe con un numero in B sono i totali e si saltano.
-import { chiaveNome, indicePersone, trovaPersona, type Alias, type Persona } from "./nomi.js";
-import type { Foglio } from "./rooming.js";
+import { chiaveNome, indicePersone, trovaPersona, type Alias, type Persona } from "../../lib/nomi.js";
+import type { Foglio } from "../../lib/rooming.js";
 
 /** Una notte (o più notti nello stesso posto) di chi viene ospitato. */
 export type NotteOc = { notte: string; dove: string; note: string; con: string[] };

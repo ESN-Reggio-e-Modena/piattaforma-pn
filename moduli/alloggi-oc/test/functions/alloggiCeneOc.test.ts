@@ -1,7 +1,7 @@
 // Alloggi e cene di OC e Staff: dati inventati, nessun dato vero.
 import { describe, expect, it } from "vitest";
-import { calcolaAlloggiCeneOc, caseSconosciute, leggiAlloggi, leggiCena, titoliDistinti } from "../src/lib/alloggiCeneOc.js";
-import type { Foglio } from "../src/lib/rooming.js";
+import { calcolaAlloggiCeneOc, caseSconosciute, leggiAlloggi, leggiCena, titoliDistinti } from "../../../src/moduli/alloggi-oc/alloggiCeneOc.js";
+import type { Foglio } from "../../../src/lib/rooming.js";
 
 const alloggi: Foglio = { nome: "Alloggi", righe: [
   ["Chi dorme dove", "", "", ""],

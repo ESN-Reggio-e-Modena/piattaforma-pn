@@ -14,6 +14,9 @@ import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { basename } from "node:path";
+import type { Alias, Persona } from "../functions/src/lib/nomi.js";
+import type { Foglio } from "../functions/src/lib/rooming.js";
+import { importaDalModulo } from "./lib/moduloGenerato.js";
 import { argomento, preparaProgetto } from "./lib/progetto.js";
 
 const progetto = preparaProgetto();
@@ -22,7 +25,21 @@ if (!file) throw new Error("Indica --file con il percorso dell'Excel «Alloggi e
 const conferma = process.argv.includes("--conferma");
 
 const { leggiFogliExcel } = await import("../functions/src/lib/roomingExcel.js");
-const { CAMPI_OC, calcolaAlloggiCeneOc, caseSconosciute } = await import("../functions/src/lib/alloggiCeneOc.js");
+// Il codice degli alloggi OC sta nel modulo `alloggi-oc`: si carica dalla cartella generata (serve il modulo acceso e `npm run genera`).
+// Qui sotto solo i tipi di ciò che questo comando usa.
+type DatiOc = {
+  ocNotti: { notte: string; dove: string }[]; ocOspiti: { notte: string; nomi: string[] }[];
+  ocCene: { cena: string; stato: "turno" | "invitato" | "pagaTu" }[];
+};
+type RisultatoOc = {
+  perUid: Map<string, DatiOc>; nonAbbinati: string[]; ambigui: { nome: string; uids: string[] }[]; cene: string[];
+  errori: string[]; saltate: string[]; ignorate: string[]; titoliCorretti: string[];
+};
+const { CAMPI_OC, calcolaAlloggiCeneOc, caseSconosciute } = await importaDalModulo<{
+  CAMPI_OC: readonly ("ocNotti" | "ocOspiti" | "ocCene")[];
+  calcolaAlloggiCeneOc: (fogli: readonly Foglio[], persone: readonly Persona[], alias?: Alias) => RisultatoOc;
+  caseSconosciute: (fogli: readonly Foglio[], persone: readonly Persona[], alias?: Alias) => string[];
+}>("alloggi-oc", "alloggiCeneOc");
 const { db, FieldValue } = await import("../functions/src/lib/admin.js");
 const { leggiAlias } = await import("../functions/src/lib/nomi.js");
 const { normalizzaEmail, uidDa } = await import("../functions/src/lib/uid.js");
