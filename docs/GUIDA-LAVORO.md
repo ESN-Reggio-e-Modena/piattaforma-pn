@@ -12,6 +12,8 @@ Dopo aver scaricato le novità (`git pull`), scrivi nel terminale, dentro la car
 
 ```bash
 npm install
+npm --prefix functions install
+npm --prefix firebase/test install
 ```
 
 Serve ad attivare i **controlli automatici**: fermano un Excel, una chiave o un messaggio vuoto prima

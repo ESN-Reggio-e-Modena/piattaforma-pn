@@ -179,7 +179,9 @@ const aiuto = () => dillo("",
   "  npm run aggiorna                       prende le novità di main",
   "", "Guida completa: docs/GUIDA-LAVORO.md", "");
 
-const [comando = "aiuto", ...resto] = process.argv.slice(2);
+const argomenti = process.argv.slice(2);
+if (argomenti.includes("--help") || argomenti.includes("-h") || argomenti.includes("--aiuto")) { aiuto(); process.exit(0); }
+const [comando = "aiuto", ...resto] = argomenti;
 segnalaSeNonSiPuo();
 switch (comando) {
   case "stato": stato(); break;
