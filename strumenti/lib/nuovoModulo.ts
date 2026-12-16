@@ -76,7 +76,7 @@ const leggimi = (id: string, nome: string) =>
     "l'edizione può cambiarli in edizione/contenuti/area.yaml). Si accende e si spegne da edizione/moduli.yaml.",
     "",
     "Per aggiungere altro (una scheda del pannello, Functions, regole, collezioni, un file da leggere da Drive) guarda",
-    "moduli/prova/ (un modulo di esempio che usa tutti i punti di aggancio) e moduli/drive-sync/LEGGIMI.md:",
+    "moduli/prova/ (un modulo di esempio: scheda del pannello, Functions, regole, collezioni) e moduli/drive-sync/LEGGIMI.md:",
     "tutto si dichiara in modulo.yaml.",
     "",
   ].join("\n");

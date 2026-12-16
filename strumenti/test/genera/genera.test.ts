@@ -1,8 +1,8 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { genera } from "../../genera/index.js";
-import { creaRadiceFinta } from "./fixture.js";
+import { creaRadiceFinta, scriviManifesto } from "./fixture.js";
 
 const regole = (radice: string) => readFileSync(join(radice, "generato", "firestore.rules"), "utf8");
 
@@ -42,5 +42,21 @@ describe("comando genera", () => {
     writeFileSync(join(radice, "edizione", "moduli.yaml"), "moduli:\n  xyz:\n    acceso: true\n");
     expect(() => genera({ radice })).toThrow("edizione/moduli.yaml: il modulo «xyz» non esiste in moduli/");
     expect(existsSync(join(radice, "generato"))).toBe(false);
+  });
+
+  it("una fonte Drive sbagliata ferma genera prima di cancellare: il generato/ di prima resta intero", () => {
+    const radice = creaRadiceFinta({ moduli: [] });
+    genera({ radice, acceso: "nessuno" });
+    const prima = regole(radice);
+    const scrivi = (p: string, t: string) => { mkdirSync(join(radice, p, ".."), { recursive: true }); writeFileSync(join(radice, p), t); };
+    scriviManifesto(radice, "drive-sync", "id: drive-sync\nnome: Motore\ndescrizione: Il motore.\ncategoria: generico\nfunctions:\n  indice: index\n");
+    scrivi("moduli/drive-sync/functions/index.ts", "export {};\n");
+    for (const id of ["uno", "due"]) {
+      scriviManifesto(radice, id, `id: ${id}\nnome: ${id}\ndescrizione: X.\ncategoria: generico\nfontiDrive:\n  - id: stessa\n    file: drive/stessa.ts\n`);
+      scrivi(`moduli/${id}/functions/drive/stessa.ts`, "export const fonte = {};\n");
+    }
+    expect(() => genera({ radice, acceso: ["drive-sync", "uno", "due"] })).toThrow("la fonte «stessa» è dichiarata da due moduli");
+    expect(regole(radice)).toBe(prima);
+    expect(existsSync(join(radice, "generato", "elenco.json"))).toBe(true);
   });
 });

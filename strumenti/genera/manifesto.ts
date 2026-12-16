@@ -45,7 +45,10 @@ const linkLive = z
 /** Una fonte che drive-sync può leggere da Drive: `file` sta in functions/drive/ del modulo ed esporta `fonte`. */
 const fonteDrive = z
   .object({
-    id: testo("l'id della fonte"),
+    // l'id diventa il nome di una proprietà e del documento impostazioni/{id}: lettere e cifre, senza trattini
+    id: z
+      .string({ error: "manca l'id della fonte" })
+      .regex(/^[A-Za-z][A-Za-z0-9]*$/, "l'id della fonte deve avere solo lettere e cifre, senza trattini (per esempio alloggiOc)"),
     file: z
       .string({ error: "manca il file della fonte" })
       .regex(/^drive\/[\w.-]+\.ts$/, "il file della fonte deve stare in drive/ ed essere un .ts, per esempio drive/turni.ts"),

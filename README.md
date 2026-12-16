@@ -90,6 +90,7 @@ npm run valida      # testi, email, link e immagini dei contenuti
 npm run tipi        # controllo dei tipi
 npm run test:veloci # test senza emulatori
 npm test            # test completi (emulatori Firebase, Java 21)
+npm run test:moduli # come npm test per le Functions e le regole, ma con TUTTI i moduli accesi (lo fa anche la CI)
 npm run build       # sito statico in app/dist
 npm run matrice     # prova i moduli accesi e spenti
 npm run nuova-edizione      # procedura guidata: scrive edizione/ e .firebaserc
@@ -120,7 +121,7 @@ Ogni comando di `strumenti/` risponde a `--help` e dice a cosa serve e come si u
 | `npx tsx strumenti/importa-iscritti.ts --progetto prod --file lista.xlsx` | importa gli iscritti (prima solo anteprima, poi `--conferma`) |
 | `npx tsx strumenti/aggiungi-iscritti.ts …` | aggiunge persone senza togliere nessuno |
 | `npx tsx strumenti/converti-riassunto.ts …` | prepara la lista unica per l'import dal «Riassunto iscrizioni» |
-| `npx tsx strumenti/importa-rooming.ts …`, `importa-alloggi-oc.ts`, `importa-colazioni.ts`, `importa-turni.ts`, `aggiorna-pack-fee.ts`, `importa-consensi.ts` | caricano nel database i fogli del rispettivo gruppo di lavoro |
+| `npx tsx strumenti/importa-rooming.ts …`, `importa-alloggi-oc.ts`, `importa-colazioni.ts`, `importa-turni.ts`, `aggiorna-pack-fee.ts`, `importa-consensi.ts` | caricano nel database i fogli del rispettivo gruppo di lavoro (`importa-turni` e `importa-alloggi-oc` usano il codice del loro modulo: serve il modulo acceso e `npm run genera`) |
 | `npx tsx strumenti/carica-badge.ts …` | carica i badge (cartella fuori dalla repo) |
 | `npx tsx strumenti/ruoli.ts …`, `primo-dev.ts`, `verifica-accessi.ts` | ruoli del pannello e controllo degli accessi |
 | `npx tsx strumenti/semina-emulatore.ts` | dati finti per provare tutto in locale |

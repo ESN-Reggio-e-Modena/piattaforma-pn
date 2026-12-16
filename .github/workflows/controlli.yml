@@ -37,6 +37,10 @@ jobs:
         run: npm run tipi
       - name: Test (con gli emulatori Firebase)
         run: npm test
+      # `npm test` usa i moduli accesi dell'edizione; qui si accendono TUTTI, così girano anche i test di regole, Functions e
+      # fonti Drive dei moduli che l'edizione tiene spenti (regola turni, sincronizzazione da Drive, ecc.).
+      - name: Test di tutti i moduli (con gli emulatori Firebase)
+        run: npm run test:moduli
       - name: Costruzione del sito
         run: npm run build
       - name: Matrice acceso/spento

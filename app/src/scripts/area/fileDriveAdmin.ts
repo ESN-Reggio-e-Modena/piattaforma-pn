@@ -1,5 +1,5 @@
 // Scheda «File da Drive» del pannello (organizzatore, iscrizioni): i file che si aggiornano da soli ogni 5 minuti
-// (functions/src/sincronizzaFile.ts). Per ogni file: ultimo esito, «Aggiorna ora» e impostazioni (link, alias, acceso/spento).
+// (moduli/drive-sync/functions/index.ts). Per ogni file: ultimo esito, «Aggiorna ora» e impostazioni (link, alias, acceso/spento).
 // Parla solo con la callable sincronizzaFile, che ricontrolla il ruolo.
 import { httpsCallable } from "firebase/functions";
 import { functions } from "../../lib/firebase";
@@ -77,7 +77,7 @@ export const avviaFileDriveAdmin = (radice: HTMLElement): void => {
     if (!s) { radice.innerHTML = `<p class="fa-nota">${esc(msg)}</p>`; return; }
     radice.innerHTML = `<p class="fa-nota">Ogni 5 minuti si controlla se i file sono cambiati e, se sì, si aggiornano i dati dell'area.
       ${s.emailServizio ? `Ogni file va condiviso come «Visualizzatore» con <code>${esc(s.emailServizio)}</code>.` : ""}
-      I turni si modificano solo nella Bibbia (Excel): dal sito non si possono cambiare.</p>${s.fonti.map(riquadro).join("")}`;
+      I dati si modificano solo nei file (Excel o Fogli Google): dal sito non si possono cambiare.</p>${s.fonti.map(riquadro).join("")}`;
   };
 
   const esegui = async (fonte: string, dati: Record<string, unknown>, ok = "") => {

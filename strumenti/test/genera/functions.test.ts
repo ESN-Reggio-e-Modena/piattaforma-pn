@@ -1,7 +1,7 @@
 import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assemblaFunctions } from "../../genera/functions.js";
+import { assemblaFunctions, controllaFonti } from "../../genera/functions.js";
 import { leggiManifesto } from "../../genera/manifesto.js";
 import { creaRadiceFinta, scriviManifesto } from "./fixture.js";
 
@@ -103,8 +103,8 @@ describe("assemblaggio delle Functions", () => {
       const registro = readFileSync(src(radice, "drive-sync", "fonti.generata.ts"), "utf8");
       expect(registro).toContain('import { fonte as f0 } from "../alfa/drive/alfa.js";');
       expect(registro).toContain('import { fonte as f1 } from "../beta/drive/betaDue.js";');
-      expect(registro).toContain("alfa: f0");
-      expect(registro).toContain("betaDue: f1");
+      expect(registro).toContain('"alfa": f0');
+      expect(registro).toContain('"betaDue": f1');
       // un modulo che ha solo la fonte non aggiunge export a index.ts
       const indiceGenerato = readFileSync(join(uscita(radice), "src", "index.ts"), "utf8");
       expect(indiceGenerato).not.toContain("alfa");
@@ -130,6 +130,20 @@ describe("assemblaggio delle Functions", () => {
       expect(existsSync(src(radice, "beta", "drive"))).toBe(false);
       expect(existsSync(join(uscita(radice), "test", "moduli", "beta", "drive"))).toBe(false);
       expect(existsSync(src(radice, "drive-sync"))).toBe(false);
+    });
+
+    it("un id di fonte con il trattino si rifiuta già nel manifesto, con un messaggio chiaro", () => {
+      const radice = creaRadiceFinta({ moduli: [] });
+      scriviManifesto(radice, "x", "id: x\nnome: X\ndescrizione: X.\ncategoria: generico\nfontiDrive:\n  - id: mia-fonte\n    file: drive/x.ts\n");
+      expect(() => leggiManifesto(join(radice, "moduli", "x"))).toThrow(/l'id della fonte deve avere solo lettere e cifre/);
+    });
+
+    it("la stessa fonte due volte nello stesso modulo dà un messaggio che non parla di «due moduli»", () => {
+      const radice = creaRadiceFinta({ moduli: [] });
+      motore(radice);
+      scriviManifesto(radice, "x", "id: x\nnome: X\ndescrizione: X.\ncategoria: generico\nfontiDrive:\n  - id: uno\n    file: drive/uno.ts\n  - id: uno\n    file: drive/uno.ts\n");
+      scrivi(radice, "moduli/x/functions/drive/uno.ts", "export const fonte = {};\n");
+      expect(() => controllaFonti(tutti(radice, "x", "drive-sync"))).toThrow("dichiarata due volte dal modulo «x»");
     });
 
     it("rifiuta due fonti con lo stesso id e un file che non esiste", () => {

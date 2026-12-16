@@ -75,7 +75,8 @@ Crea `moduli/mensa-sociale/` con il manifesto, i testi in italiano e inglese, un
 dell'area e un `LEGGIMI.md`, e si può accendere subito (`--accendi`) per vederlo con `npm run dev`. La sezione
 parte in fondo all'area; con `--gruppi=oc,fee` la vedono solo quei gruppi, con `--ordine=35` la sposti.
 Una scheda del pannello, Functions, regole e collezioni si aggiungono dopo, nel `modulo.yaml`: guarda
-`moduli/prova/`, che le usa tutte.
+`moduli/prova/` (scheda del pannello, Functions, regole, collezioni) e, per un file da leggere da Drive,
+`moduli/navette/` (la fonte più corta).
 
 Ogni modulo ha il suo `modulo.yaml` e un `LEGGIMI.md` con le istruzioni; `npm run moduli` mostra
 quali sono accesi, spenti o in attesa di dipendenze.

@@ -12,7 +12,8 @@
 //   --alias "Nome nel foglio=Nome nell'iscrizione"   oppure   --alias "Nome nel foglio=email"
 // Navette: di norma restano quelle della griglia del sabato; con --navette foglio vince «Turni navette» (il 6/12 era la versione
 // vecchia: con quella 10 persone risultavano in due posti alla stessa ora). L'anteprima mostra le sovrapposizioni in ogni caso.
-// Dal 7/12 la Bibbia si aggiorna anche da sola da Drive ogni ora (functions/src/sincronizzaFile.ts, R20): questo script resta il piano B.
+// La Bibbia si aggiorna anche da sola da Drive ogni 5 minuti (modulo drive-sync, fonte «turni»): questo script resta il piano B.
+// Il codice dei turni sta nel modulo turni: serve averlo acceso e aver lanciato `npm run genera` (altrimenti lo script lo dice).
 // Credenziali: `gcloud auth application-default login` con un account che ha accesso al progetto indicato in edizione/firebase.yaml.
 import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
