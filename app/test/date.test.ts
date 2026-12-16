@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dataInFuso, formattaPeriodo, giorniEvento, giorniIntorno, oraLocale, oraLocaleIn } from "../src/lib/date";
+import { dataInFuso, giorniEvento, giorniIntorno, oraLocale, oraLocaleIn } from "../src/lib/date";
+import { formattaPeriodo } from "../src/lib/periodo";
 import { EDIZIONE } from "../src/lib/edizione";
 
 describe("date dell'edizione", () => {

@@ -4,6 +4,7 @@ import { onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword,
 import { httpsCallable } from "firebase/functions";
 import { auth, functions } from "../../lib/firebase";
 import { caricaBadge } from "./moduli";
+import { chiaveErroreConsenso } from "./errori";
 import { $, C, ascolti, campo, coppia, dati, en, testo } from "./contesto";
 import { fileProtetto } from "./fileProtetti";
 import { preparaGioco } from "./moduli";
@@ -123,7 +124,7 @@ $("f-consenso").addEventListener("submit", async (e) => {
     await httpsCallable(functions, "registraConsensi")({ privacy: true, immagini: $<HTMLInputElement>("c-immagini").checked, versioneInformativa: dati.versioneInformativa });
     await auth.currentUser!.getIdToken(true); // il nuovo claim `consenso` serve subito alle regole
     await valuta(auth.currentUser);
-  } catch { messaggio("errore-rete", "err"); }
+  } catch (er) { messaggio(chiaveErroreConsenso(er), "err"); }
   finally { invia.disabled = false; }
 });
 
