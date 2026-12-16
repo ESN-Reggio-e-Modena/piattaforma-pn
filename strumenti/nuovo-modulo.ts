@@ -2,6 +2,7 @@
 // Crea moduli/<id>/ con un modulo che il generatore accetta subito (sezione dell'area, testi IT/EN, LEGGIMI).
 // Opzioni: --descrizione="…"  --ordine=150  --gruppi=partecipante,oc,fee  --accendi (lo accende in edizione/moduli.yaml)
 // Senza il nome chiede tutto a voce; con un terminale chiede anche se accenderlo subito.
+import "./lib/aiuto.mjs";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
