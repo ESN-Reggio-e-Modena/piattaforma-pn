@@ -40,6 +40,7 @@ npm install            # dipendenze e hook di Git
 npm run valida         # validatore dei contenuti
 npm run tipi           # controllo dei tipi
 npm test               # test completi (emulatori Firebase, serve Java 21)
+npm run test:moduli    # Functions e regole con TUTTI i moduli accesi (la CI lo esegue; poi rilancia npm run genera)
 npm run build          # costruisce il sito
 npm run genera         # ricompone generato/ dai moduli accesi
 ```

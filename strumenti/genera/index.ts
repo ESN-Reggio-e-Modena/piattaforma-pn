@@ -10,7 +10,7 @@ import { componiGruppi, scriviGruppi } from "./gruppi.js";
 import { componiImport } from "./importa.js";
 import { componiSito } from "./sito.js";
 import { componiClienti } from "./clienti.js";
-import { assemblaFunctions } from "./functions.js";
+import { assemblaFunctions, controllaFonti } from "./functions.js";
 import { leggiManifesto, trovaManifesti, type Manifesto } from "./manifesto.js";
 import { leggiModuliAccesi, risolviModuli } from "./moduli.js";
 import { componiRegistro, scriviRegistroApp } from "./registro.js";
@@ -72,6 +72,7 @@ export const genera = (o: OpzioniGenera = {}): EsitoGenera => {
     moduli.map((m) => regolaModulo(radice, m, "storage")).filter((f): f is FrammentoRegole => f !== null),
   );
   for (const modulo of moduli) controllaFunctions(modulo);
+  controllaFonti(moduli);
 
   const generato = join(radice, "generato");
   const generatiTest = join(radice, "firebase", "test", "generati");

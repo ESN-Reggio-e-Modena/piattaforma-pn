@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { motivoBloccoAuto } from "../src/lib/bloccoAuto.js";
+import { motivoBloccoAuto } from "../../../src/moduli/drive-sync/bloccoAuto.js";
 
 describe("blocco della sincronizzazione automatica", () => {
   it("il primo giro (nessun dato attuale) non blocca", () => {

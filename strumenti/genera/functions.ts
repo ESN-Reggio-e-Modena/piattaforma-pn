@@ -26,12 +26,13 @@ const dentroDrive = (percorsoRelativo: string): boolean => percorsoRelativo.spli
 type FonteDichiarata = { chiave: string; modulo: string; file: string };
 
 /** Le fonti Drive di tutti i moduli accesi, controllate: stesso id solo una volta e file che esiste. */
-const raccogliFonti = (moduli: Manifesto[]): FonteDichiarata[] => {
+export const raccogliFonti = (moduli: Manifesto[]): FonteDichiarata[] => {
   const viste = new Map<string, string>();
   const fonti: FonteDichiarata[] = [];
   for (const modulo of moduli) {
     for (const f of modulo.fontiDrive) {
       const altro = viste.get(f.id);
+      if (altro === modulo.id) throw new Error(`la fonte «${f.id}» è dichiarata due volte dal modulo «${modulo.id}»`);
       if (altro) throw new Error(`la fonte «${f.id}» è dichiarata da due moduli (${altro} e ${modulo.id})`);
       viste.set(f.id, modulo.id);
       if (!existsSync(join(modulo.cartella, "functions", f.file))) {
@@ -52,11 +53,16 @@ const scriviRegistroFonti = (cartellaMotore: string, fonti: FonteDichiarata[]): 
     ...fonti.map((f, i) => `import { fonte as f${i} } from "../${f.modulo}/${f.file.replace(/\.ts$/, ".js")}";`),
     "",
     "export const FONTI_DEI_MODULI: Record<string, Fonte> = {",
-    ...fonti.map((f, i) => `  ${f.chiave}: f${i},`),
+    ...fonti.map((f, i) => `  ${JSON.stringify(f.chiave)}: f${i},`),
     "};",
     "",
   ];
   writeFileSync(join(cartellaMotore, "fonti.generata.ts"), righe.join("\n"));
+};
+
+/** Controlla le fonti Drive PRIMA che `genera` cancelli generato/ (conta solo se drive-sync è acceso). */
+export const controllaFonti = (moduli: Manifesto[]): void => {
+  if (moduli.some((m) => m.id === MODULO_DRIVE)) raccogliFonti(moduli);
 };
 
 /** Ricrea <uscita> da zero: nucleo, moduli con Functions, export in index.ts e link a node_modules. */

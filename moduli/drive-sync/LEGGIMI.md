@@ -24,6 +24,11 @@ drive-sync è spento, la cartella `drive/` dei moduli non viene nemmeno copiata,
 fonte sparisce dal pannello. I test di una fonte stanno in `moduli/<modulo>/test/drive/` e valgono solo con
 drive-sync acceso.
 
+Un modulo che porta solo la fonte (senza Function proprie) non ha bisogno di `functions:` nel manifesto, ma se la
+sua fonte importa una libreria dello stesso modulo (per esempio `../navette.js`) deve dichiarare `functions: {}`,
+altrimenti `functions/` non viene copiata per intero e la compilazione fallisce. L'`id` di una fonte ha solo lettere
+e cifre (`alloggiOc`, non `alloggi-oc`): è anche il nome del documento `impostazioni/{id}`.
+
 Fonti già presenti: `turni` (Bibbia OC/Staff), `rooming`, `alloggiOc` (alloggi e cene OC), `navette`.
 Per una nuova fonte copia quella più simile (`moduli/navette/functions/drive/navette.ts` è la più corta). Una
 fonte può avere `rilettura: false` (si rilegge solo quando il file cambia), `senzaAlias` e `soloOrganizzatore`

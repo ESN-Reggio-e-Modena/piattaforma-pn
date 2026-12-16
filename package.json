@@ -18,6 +18,7 @@
     "prepare": "node strumenti/installa-hook.mjs",
     "configura": "node strumenti/installa-hook.mjs",
     "tipi": "npm run genera && tsc -p generato/functions --noEmit && tsc -p app --noEmit && tsc -p strumenti --noEmit",
+    "test:moduli": "tsx strumenti/genera/index.ts --tutti && firebase emulators:exec --project demo-pn --only auth,firestore,storage \"npm --prefix generato/functions test && npm --prefix firebase/test test\"",
     "test:veloci": "npm run genera && npm --prefix generato/functions run -s test:veloci && npm --workspace strumenti run -s test:veloci && npm --workspace app run -s test:veloci",
     "matrice": "tsx strumenti/genera/matrice.ts",
     "moduli": "tsx strumenti/moduli.ts",

@@ -18,5 +18,5 @@ Cosa c'è nel modulo:
 - `regole/firestore.rules`: i turni li leggono il gruppo oc e l'organizzatore; nessun client li scrive.
 - `test/`: i test delle funzioni, della fonte Drive e delle regole.
 
-Il comando da terminale `npm run … importa-turni` (piano B della sincronizzazione) carica questo codice dalla
+Il comando da terminale `npx tsx strumenti/importa-turni.ts` (piano B della sincronizzazione) carica questo codice dalla
 cartella generata: serve il modulo acceso e `npm run genera`.

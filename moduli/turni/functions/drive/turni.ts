@@ -1,7 +1,7 @@
 // Fonte Drive «Bibbia dei turni OC/Staff»: la rilegge il motore di drive-sync (moduli/drive-sync) e scrive turni/{id}.
 import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../../../lib/admin.js";
-import { motivoBloccoAuto } from "../../../lib/bloccoAuto.js";
+import { motivoBloccoAuto } from "../../drive-sync/bloccoAuto.js";
 import { leggiBibbia } from "../turniImport.js";
 import { aLotti, LOTTO, nomiDi, persone, type Fonte } from "../../drive-sync/aiuti.js";
 

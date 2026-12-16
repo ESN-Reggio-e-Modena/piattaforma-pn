@@ -1,5 +1,5 @@
 // «La tua navetta» nel Social Programme di sabato: dal profilo partecipanti/{uid} (campo navettaSab), scritto dalla fonte
-// «Turni navette del sabato» di functions/src/sincronizzaFile.ts. Modulo puro: testi ed escape arrivano da fuori (area.yaml).
+// «Turni navette del sabato» di moduli/navette/functions/drive/navette.ts. Modulo puro: testi ed escape arrivano da fuori (area.yaml).
 
 export type ProfiloNavetta = {
   navettaSab?: { numero: number; ora: string; gruppo?: string; responsabili?: string[]; ritorni?: { numero: number; ora: string }[] };

@@ -2,7 +2,7 @@
 // combinazione di moduli accesi. Le fonti vere (turni, rooming, alloggi OC, navette) hanno i loro test nei loro moduli.
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "../../../src/lib/admin.js";
-import { motivoBloccoAuto } from "../../../src/lib/bloccoAuto.js";
+import { motivoBloccoAuto } from "../../../src/moduli/drive-sync/bloccoAuto.js";
 import { FONTI, docImpostazioni, idDaLink, sincronizza, sincronizzaFileGestore, type Fonte, type LettoreDrive } from "../../../src/moduli/drive-sync/index.js";
 import { pulisci, richiesta } from "../../aiuti/emulatori.js";
 import { ID, ORG, finto } from "./aiuti.js";

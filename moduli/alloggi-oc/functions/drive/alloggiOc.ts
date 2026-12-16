@@ -2,7 +2,7 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../../../lib/admin.js";
 import { CAMPI_OC, calcolaAlloggiCeneOc, caseSconosciute } from "../alloggiCeneOc.js";
-import { motivoBloccoAuto } from "../../../lib/bloccoAuto.js";
+import { motivoBloccoAuto } from "../../drive-sync/bloccoAuto.js";
 import { nomiSimili } from "../../../lib/nomi.js";
 import { leggiFogliExcel } from "../../../lib/roomingExcel.js";
 import { aLotti, nomiDi, persone, type Fonte } from "../../drive-sync/aiuti.js";

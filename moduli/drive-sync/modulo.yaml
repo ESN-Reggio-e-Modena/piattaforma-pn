@@ -1,6 +1,6 @@
 id: drive-sync
 nome: Sincronizzazione Drive
-descrizione: Legge i fogli Drive di turni, rooming, alloggi e navette e li scrive su Firestore.
+descrizione: Legge da Drive i fogli dichiarati dagli altri moduli (turni, rooming, alloggi, navette) e li scrive su Firestore.
 categoria: esempio-2026
 functions:
   indice: index

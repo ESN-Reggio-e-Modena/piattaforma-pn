@@ -1,10 +1,12 @@
 // Turni di OC e Staff nell'area (R18): solo il gruppo oc li può leggere (le regole del modulo lo impongono).
 // Si ascoltano in tempo reale i turni dove compare il mio uid e si disegnano nella sezione «Turni» (app/Sezione.astro).
+import { auth } from "../../../app/src/lib/firebase";
 import { $, ascolti, coppia, dati, en, esc } from "../../../app/src/scripts/area/contesto";
 import type { Fs } from "../../../app/src/scripts/area/liveArea";
 import { calendarioTurni, colleghi, raggruppaTurni, romaOra, serataDi, statoTurno, type Turno } from "./turni";
 
 export const avviaTurniLive = ({ db, collection, onSnapshot, query, where }: Fs, uid: string): void => {
+  if (auth.currentUser?.uid !== uid) return;   // il codice arriva a scaricamento finito: se nel frattempo la persona è uscita, non si ascolta nulla
   let ultimi: Turno[] = [], disegnato = "";
   let sceltoKey = "";   // turno toccato nel calendario: le sue info compaiono sotto il calendario
   const chiave = (t: Turno) => `${t.giorno}|${t.inizio}|${t.fine}|${t.attivita}`;

@@ -1,7 +1,7 @@
 // Fonte Drive «Rooming dei partecipanti»: la rilegge il motore di drive-sync e scrive il soggiorno nel profilo.
 import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../../../lib/admin.js";
-import { motivoBloccoAuto } from "../../../lib/bloccoAuto.js";
+import { motivoBloccoAuto } from "../../drive-sync/bloccoAuto.js";
 import { CAMPO_ALLOGGIO, calcolaRooming, leggiRoomingDaFogli } from "../../../lib/rooming.js";
 import { leggiFogliRooming } from "../../../lib/roomingExcel.js";
 import { aLotti, nomiDi, persone, type Fonte } from "../../drive-sync/aiuti.js";

@@ -1,7 +1,7 @@
 // Fonte Drive «Turni navette del sabato»: la rilegge il motore di drive-sync e scrive `navettaSab` nel profilo.
 import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../../../lib/admin.js";
-import { motivoBloccoAuto } from "../../../lib/bloccoAuto.js";
+import { motivoBloccoAuto } from "../../drive-sync/bloccoAuto.js";
 import { calcolaNavette, leggiNavette } from "../navette.js";
 import { nomiSimili } from "../../../lib/nomi.js";
 import { leggiFogliExcel } from "../../../lib/roomingExcel.js";
@@ -10,7 +10,7 @@ import { aLotti, persone, type Fonte } from "../../drive-sync/aiuti.js";
 /** Turni navette del sabato (foglio del WG): ognuno trova nel profilo (`navettaSab`) la sua navetta, l'ora, il gruppo,
  *  i responsabili OC a bordo e gli orari dei ritorni. Vale per tutti i gruppi (partecipanti, OC/Staff, Fee Feste).
  *  Chi non è più nel foglio perde la navetta solo se tutti i nomi del foglio sono abbinati (come alloggi e cene OC). */
-export const CAMPO_NAVETTA = "navettaSab";
+const CAMPO_NAVETTA = "navettaSab";
 export const fonte: Fonte = {
   nome: "Turni navette del sabato",
   leggi: async (contenuto, alias) => {
