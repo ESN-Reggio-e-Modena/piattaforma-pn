@@ -2,8 +2,8 @@
 /* Layout: tutto centrato, fasce a tutta larghezza sul marmo (crema / blu / marmo / rosso).
    Testi in doppia lingua (.it / .en). Torre, canarini e cuori si muovono con lo scorrimento. */
 :root {
-  --display: "Bodoni Moda", "Didot", Georgia, serif;
-  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --display: "Bodoni Moda", "Didot", Georgia, serif;   /* titoli: serve un font con licenza verificata (Kelson Sans, vedi comunicazione/LEGGIMI.md) */
+  --body: "Lato", system-ui, "Helvetica Neue", Arial, sans-serif;   /* Lato: font di testo ESN (design system) */
   --wrap: 1160px;
   --gutter: clamp(16px, 4vw, 40px);
   color-scheme: light;
@@ -568,3 +568,7 @@ footer .fine { font-size: 0.85rem; color: var(--inchiostro); }
 .pw-occhio.vista .barra { display: inline; }
 /* Telefono: il logo in alto ha sempre la stessa misura (sito pubblico, accesso e area riservata) */
 @media (max-width: 600px) { .top .logo { flex: none; } .top .logo img { height: 34px; width: auto; } }
+
+/* ---------- Allineamento al design system ESN (~/ESN/design-system/DESIGN.md) ----------
+   Logo ESN nel piè di pagina. Le aree toccabili di almeno 44 × 44 px (§7) usano lo strato invisibile "Area di tocco" più sopra. I colori ESN sono in tema/colori.yaml. */
+.esn-marchio { height: 56px; width: auto; }

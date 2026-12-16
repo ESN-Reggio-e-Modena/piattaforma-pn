@@ -1,4 +1,5 @@
-# Colori del sito (formato #RRGGBB)
+# Colori del sito (formato #RRGGBB). Diventano variabili CSS: «blu» → var(--blu).
+# Colori dell'edizione (si cambiano per dare un'identità alla PN)
 blu: "#2E3192"
 rosso: "#A32100"
 cuore: "#B23C33"
@@ -6,3 +7,9 @@ giallo: "#FDD52E"
 crema: "#FBF6EE"
 carta: "#FFFDF8"
 inchiostro: "#161616"
+# Colori ESN del design system (non cambiarli: sono quelli ufficiali). Servono ai componenti nuovi: var(--esn-cyan) ecc.
+esn-cyan: "#00AEEF"
+esn-magenta: "#EC008C"
+esn-verde: "#7AC143"
+esn-arancio: "#F47B20"
+esn-blu: "#2E3192"

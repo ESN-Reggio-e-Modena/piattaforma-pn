@@ -37,8 +37,9 @@ pannello `/admin` oppure in `edizione/registro.yaml`, non nei testi pubblici.
 
 ## Colori e font
 
-`tema/colori.yaml` contiene i colori del sito nel formato `#RRGGBB` e `tema/font/` i font
-utilizzati dal tema.
+`tema/colori.yaml` contiene i colori del sito nel formato `#RRGGBB` (quelli `esn-*` sono i colori ufficiali
+ESN: non cambiarli) e `tema/font/` i font utilizzati dal tema (Lato). Il logo ESN è `immagini/esn-logo.svg`.
+Per usare un font dei titoli tuo: aggiungi il `.woff2` in `tema/font/`, un `@font-face` in `app/src/styles/sito.css` e il nome in `--display`.
 
 ## Cosa non si fa qui
 

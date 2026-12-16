@@ -1,5 +1,6 @@
 // Uso: npx tsx strumenti/importa-consensi.ts --progetto prod --file iscritti-consensi-AAAAMMGGhhmm.xlsx
 // Il giorno del cutover porta i consensi del vecchio sito in consensi/{uid}, con la data originale.
+import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
 import { argomento, preparaProgetto } from "./lib/progetto.js";
 
