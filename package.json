@@ -22,6 +22,7 @@
     "matrice": "tsx strumenti/genera/matrice.ts",
     "moduli": "tsx strumenti/moduli.ts",
     "nuova-edizione": "tsx strumenti/nuova-edizione.ts",
+    "nuovo-modulo": "tsx strumenti/nuovo-modulo.ts",
     "controlla-edizione": "tsx strumenti/controlla-edizione.ts",
     "stato": "node strumenti/flusso/pn.mjs stato",
     "nuovo": "node strumenti/flusso/pn.mjs nuovo",

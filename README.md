@@ -34,6 +34,7 @@ npm run build       # sito statico in app/dist
 npm run genera      # ricompone generato/ dai moduli accesi
 npm run matrice     # prova acceso/spento dei moduli
 npm run nuova-edizione      # procedura guidata: scrive edizione/ e .firebaserc
+npm run nuovo-modulo       # crea lo scheletro di un modulo (sezione dell'area, testi IT/EN)
 npm run controlla-edizione  # residui di un'altra edizione (valori d'esempio, nomi e link del 2026)
 ```
 
