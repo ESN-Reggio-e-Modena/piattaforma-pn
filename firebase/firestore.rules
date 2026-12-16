@@ -35,11 +35,6 @@ service cloud.firestore {
       allow read, write: if ruolo('comunicazione') || ruolo('dev');
     }
 
-    // Turni OC/Staff: inseriti a mano dalla console Firebase (le regole non valgono per chi la usa); i client possono solo leggerli.
-    match /turni/{id} {
-      allow read: if oc() || ruolo('organizzatore') || ruolo('dev');
-    }
-
     match /report/{id} {
       allow read: if ruolo('iscrizioni') || ruolo('comunicazione') || ruolo('dev');
       allow write: if false;                                              // solo Functions

@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { GIORNI_TURNI, giornoDeiTurni } from "../src/lib/turni.js";
-import { dataDaGiorno, giornoNelTesto } from "../src/lib/turniBibbia.js";
+import { GIORNI_TURNI, giornoDeiTurni } from "../../../src/moduli/turni/turni.js";
+import { dataDaGiorno, giornoNelTesto } from "../../../src/moduli/turni/turniBibbia.js";
 
 // Un'edizione a cavallo di due mesi, in primavera: i giorni dei turni non devono dipendere dal 2026.
-vi.mock("../src/lib/edizione.js", () => ({ EDIZIONE: { inizio: "2027-03-30", fine: "2027-04-01", fuso: "Europe/Rome" } }));
+vi.mock("../../../src/lib/edizione.js", () => ({ EDIZIONE: { inizio: "2027-03-30", fine: "2027-04-01", fuso: "Europe/Rome" } }));
 
 describe("giorni dei turni dall'edizione", () => {
   it("vanno da due giorni prima a un giorno dopo l'evento, anche a cavallo di due mesi", () => {

@@ -18,6 +18,8 @@ import "./lib/aiuto.mjs";
 import { readFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { basename } from "node:path";
+import type { Alias } from "../functions/src/lib/nomi.js";
+import { importaDalModulo } from "./lib/moduloGenerato.js";
 import { argomento, preparaProgetto } from "./lib/progetto.js";
 
 const progetto = preparaProgetto();
@@ -26,9 +28,20 @@ if (!file) throw new Error("Indica --file con il percorso dell'Excel della Bibbi
 const conferma = process.argv.includes("--conferma");
 const confermaRimozioni = process.argv.includes("--conferma-rimozioni");
 
-const { leggiBibbia } = await import("../functions/src/lib/turniImport.js");
-const { sovrapposizioni } = await import("../functions/src/lib/turniBibbia.js");
-const { MARGINE_DOPO, MARGINE_PRIMA } = await import("../functions/src/lib/turniAltriFogli.js");
+// Il codice dei turni sta nel modulo `turni`: si carica dalla cartella generata (serve il modulo acceso e `npm run genera`).
+// Qui sotto solo i tipi di ciò che questo comando usa.
+type Persona = { uid: string; nome: string; cognome: string };
+type Blocco = { giornoScheda: string; inizio: string; fine: string; etichetta: string; nome: string; luogo?: string };
+type Turno = { id: string; giorno: string; inizio: string; fine: string; attivita: string; persone: string[] };
+type Calcolato = {
+  turni: Turno[]; nonAbbinati: string[]; ambigui: { nome: string; uids: string[] }[]; senzaDescrizione: string[];
+  errori: string[]; estranei: string[]; blocchi: Blocco[]; navette: { blocchi: unknown[] }; navetteGriglia: Blocco[]; navetteDaGriglia: boolean;
+};
+const { leggiBibbia } = await importaDalModulo<{
+  leggiBibbia: (contenuto: Buffer, oc: Persona[], o: { alias?: Alias; navetteDaGriglia?: boolean }) => Promise<Calcolato>;
+}>("turni", "turniImport");
+const { sovrapposizioni } = await importaDalModulo<{ sovrapposizioni: (turni: Turno[]) => string[] }>("turni", "turniBibbia");
+const { MARGINE_DOPO, MARGINE_PRIMA } = await importaDalModulo<{ MARGINE_DOPO: number; MARGINE_PRIMA: number }>("turni", "turniAltriFogli");
 const { db, FieldValue } = await import("../functions/src/lib/admin.js");
 const { leggiAlias } = await import("../functions/src/lib/nomi.js");
 const { normalizzaEmail, uidDa } = await import("../functions/src/lib/uid.js");

@@ -34,7 +34,6 @@ beforeEach(async () => {
     await setDoc(doc(d, "avvisi/a2"), { pubblicato: false, visibileA: ["partecipante"], creato: new Date() });
     await setDoc(doc(d, "avvisi/a3"), { pubblicato: true, visibileA: ["oc"], creato: new Date() });
     await setDoc(doc(d, "report/import"), { creati: 1 });
-    await setDoc(doc(d, "turni/t1"), { giorno: "2026-12-12", inizio: "10:30", fine: "11:30", attivita: "Coffee break", persone: ["oc1"] });
   });
 });
 
@@ -108,25 +107,6 @@ describe("report", () => {
     await assertFails(setDoc(doc(isc(), "report/import"), { creati: 2 }));
   });
 });
-
-describe("turni (R18)", () => {
-  it("il gruppo oc e l'organizzatore leggono il planning", async () => {
-    await assertSucceeds(getDoc(doc(oc1(), "turni/t1")));
-    await assertSucceeds(getDocs(collection(oc1(), "turni")));
-    await assertSucceeds(getDoc(doc(org(), "turni/t1")));
-  });
-  it("partecipanti, estranei e anonimi non li leggono", async () => {
-    await assertFails(getDoc(doc(anna(), "turni/t1")));
-    await assertFails(getDoc(doc(estraneo(), "turni/t1")));
-    await assertFails(getDoc(doc(anonimo(), "turni/t1")));
-  });
-  it("nessun client li scrive, nemmeno l'organizzatore: si inseriscono a mano dalla console", async () => {
-    await assertFails(setDoc(doc(org(), "turni/t2"), { giorno: "2026-12-11", persone: [] }));
-    await assertFails(setDoc(doc(oc1(), "turni/t3"), { giorno: "2026-12-11", persone: ["oc1"] }));
-    await assertFails(updateDoc(doc(com(), "turni/t1"), { persone: [] }));
-  });
-});
-
 
 describe("collezioni tolte (messaggi, richieste, impostazioni)", () => {
   it("restano chiuse a tutti: niente scrittura anonima né lettura dell'organizzatore", async () => {

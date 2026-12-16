@@ -2,7 +2,7 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../../../lib/admin.js";
 import { motivoBloccoAuto } from "../../../lib/bloccoAuto.js";
-import { leggiBibbia } from "../../../lib/turniImport.js";
+import { leggiBibbia } from "../turniImport.js";
 import { aLotti, LOTTO, nomiDi, persone, type Fonte } from "../../drive-sync/aiuti.js";
 
 export const fonte: Fonte = {
