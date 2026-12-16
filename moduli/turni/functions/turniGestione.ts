@@ -3,7 +3,7 @@
 import { HttpsError, onCall, type CallableRequest } from "firebase-functions/v2/https";
 import { db } from "../../lib/admin.js";
 import { richiediRuolo } from "../../lib/permessi.js";
-import { compatto } from "../../lib/turni.js";
+import { compatto } from "../../lib/orari.js";
 
 type Richiesta = { azione?: string };
 

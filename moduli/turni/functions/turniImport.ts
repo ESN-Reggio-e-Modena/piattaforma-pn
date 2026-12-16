@@ -1,9 +1,9 @@
 // Dalla «Bibbia OC Staff» (.xlsx) ai turni da scrivere in `turni/{id}` (R18): lo usano sia lo script del terminale
 // (strumenti/importa-turni.ts, con anteprima) sia la sincronizzazione automatica da Drive (sincronizzaTurni.ts).
 // Nessun accesso a Firestore qui: le persone OC/Staff e gli alias arrivano da fuori.
-import { leggiUnioniExcel } from "./excelUnioni.js";
-import type { Alias } from "./nomi.js";
-import { leggiFogliExcel } from "./roomingExcel.js";
+import { leggiUnioniExcel } from "../../lib/excelUnioni.js";
+import type { Alias } from "../../lib/nomi.js";
+import { leggiFogliExcel } from "../../lib/roomingExcel.js";
 import { arricchisciRitiri, leggiNavette, sostituisciNavette } from "./turniAltriFogli.js";
 import { calcolaTurni, leggiGriglia, leggiSpiegazioni } from "./turniBibbia.js";
 

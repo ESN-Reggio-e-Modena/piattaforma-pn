@@ -10,6 +10,9 @@ sezioneArea:
   etichetta: Turni OC
 functions:
   indice: index
+regole:
+  firestore: regole/firestore.rules
+collezioni: [turni]
 fontiDrive:
   - id: turni
     file: drive/turni.ts

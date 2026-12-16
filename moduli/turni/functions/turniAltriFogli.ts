@@ -8,9 +8,10 @@
 //   Gli elenchi dei partecipanti sotto le corse NON si leggono (dati personali che all'app non servono).
 //   Il foglio dà solo l'ora di partenza: il turno va da MARGINE_PRIMA minuti prima a MARGINE_DOPO minuti dopo.
 // «Ritiri»: per ogni ritiro il luogo («Dove») e le note («Cosa», «Note»), aggiunti ai turni RITIRO… della griglia.
-import { chiaveNome } from "./nomi.js";
-import { compatto, giornoDeiTurni } from "./turni.js";
-import { descrizioneDi, giornoNelTesto, hhmm, minutiDa, parole, piuGiorni, type Blocco, type Spiegazione } from "./turniBibbia.js";
+import { chiaveNome } from "../../lib/nomi.js";
+import { compatto, hhmm, minutiDa } from "../../lib/orari.js";
+import { giornoDeiTurni } from "./turni.js";
+import { descrizioneDi, giornoNelTesto, parole, piuGiorni, type Blocco, type Spiegazione } from "./turniBibbia.js";
 
 export const MARGINE_PRIMA = 15, MARGINE_DOPO = 30;
 const nomiIn = (testo: string) => testo.split(",").map((n) => compatto(n)).filter(Boolean);

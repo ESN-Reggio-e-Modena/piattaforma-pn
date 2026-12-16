@@ -5,8 +5,9 @@
 // che dura: la larghezza dell'unione è la durata. Le colonne dopo mezzanotte appartengono al giorno dopo.
 // Scheda «Spiegazioni»: GIORNO | TURNO | COSA FARE | ORARIO | CHI → la descrizione di ogni turno.
 // «Turni navette» e «Ritiri» (solo luogo e note) si leggono in turniAltriFogli.ts (dei partecipanti sotto le corse non si legge nulla).
-import { chiaveNome, indicePersone, trovaPersona, type Alias, type Persona } from "./nomi.js";
-import { compatto, giornoDeiTurni, idTurno, type Turno } from "./turni.js";
+import { chiaveNome, indicePersone, trovaPersona, type Alias, type Persona } from "../../lib/nomi.js";
+import { compatto, hhmm, minutiDa } from "../../lib/orari.js";
+import { giornoDeiTurni, idTurno, type Turno } from "./turni.js";
 
 export type FoglioBibbia = { nome: string; righe: string[][]; unioni: string[] };
 // descrizione/luogo/note: già decisi da chi crea il blocco (navette, ritiri); se mancano la descrizione viene da «Spiegazioni»
@@ -26,11 +27,6 @@ export const giornoNelTesto = (testo: string): string | null => {
   return m ? dataDaGiorno(`${m[1]} ${m[2]}`) : null;
 };
 
-export const minutiDa = (v: string): number | null => {
-  const m = /(?:^|\D)([01]?\d|2[0-3])[:.]([0-5]\d)(?!\d)/.exec(v);
-  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
-};
-export const hhmm = (min: number) => { const m = ((min % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
 export const piuGiorni =(data: string, n: number) => (n ? new Date(Date.parse(`${data}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10) : data);
 
 /** "BC" → 54 (colonne da 0); "C5" → { riga: 4, col: 2 }. */

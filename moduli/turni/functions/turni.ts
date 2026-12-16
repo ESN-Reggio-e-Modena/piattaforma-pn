@@ -1,7 +1,8 @@
 // Turni di OC e Staff (R18): forma del documento `turni/{id}` e controlli comuni a import (strumenti/importa-turni.ts)
 // e pannello (callable turniGestione). Logica pura, senza Firebase.
 import { createHash } from "node:crypto";
-import { giorniIntorno } from "./date.js";
+import { giorniIntorno } from "../../lib/date.js";
+import { compatto } from "../../lib/orari.js";
 
 /** Giorni in cui OC e Staff hanno turni: dai due giorni prima al giorno dopo l'evento (le date stanno in edizione/edizione.yaml). */
 export const GIORNI_TURNI: readonly string[] = giorniIntorno(2, 1);
@@ -24,9 +25,6 @@ export type Turno = {
 };
 
 export const ORA = /^([01]\d|2[0-3]):[0-5]\d$/;
-
-/** Testo senza spazi doppi e senza spazi ai lati. */
-export const compatto = (v: unknown): string => String(v ?? "").replace(/\s+/g, " ").trim();
 
 /** Id stabile: stesso giorno, orario e attività → stesso documento (le persone si aggiungono allo stesso turno). */
 export const idTurno = (giorno: string, inizio: string, fine: string, attivita: string): string =>

@@ -1,0 +1,4 @@
+// Turni OC/Staff: li scrive la sincronizzazione da Drive (o lo script importa-turni), i client possono solo leggerli.
+match /turni/{id} {
+  allow read: if oc() || ruolo('organizzatore') || ruolo('dev');
+}
