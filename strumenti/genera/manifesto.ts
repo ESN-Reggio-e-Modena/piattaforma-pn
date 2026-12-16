@@ -42,8 +42,14 @@ const linkLive = z
   })
   .strict();
 
+/** Una fonte che drive-sync può leggere da Drive: `file` sta in functions/drive/ del modulo ed esporta `fonte`. */
 const fonteDrive = z
-  .object({ id: testo("l'id della fonte"), parser: testo("il parser"), scrittura: testo("la scrittura") })
+  .object({
+    id: testo("l'id della fonte"),
+    file: z
+      .string({ error: "manca il file della fonte" })
+      .regex(/^drive\/[\w.-]+\.ts$/, "il file della fonte deve stare in drive/ ed essere un .ts, per esempio drive/turni.ts"),
+  })
   .strict();
 
 const testoModulo = z

@@ -1,5 +1,5 @@
 // Callable (organizzatore): elenco dei turni di OC e Staff per la scheda «Turni» del pannello, in sola lettura.
-// I turni si modificano solo nella Bibbia (Excel su Drive): il sito la rilegge ogni 5 minuti (sincronizzaFile.ts).
+// I turni si modificano solo nella Bibbia (Excel su Drive): il sito la rilegge ogni 5 minuti (drive-sync).
 import { HttpsError, onCall, type CallableRequest } from "firebase-functions/v2/https";
 import { db } from "../../lib/admin.js";
 import { richiediRuolo } from "../../lib/permessi.js";

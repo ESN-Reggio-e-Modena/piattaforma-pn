@@ -32,8 +32,7 @@ linkLive:
     predefinito: https://example.com
 fontiDrive:
   - id: prova
-    parser: leggiProva
-    scrittura: scriviProva
+    file: drive/prova.ts
 testi:
   - chiave: prova-titolo
     it: Prova

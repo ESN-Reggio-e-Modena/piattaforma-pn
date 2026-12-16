@@ -11,3 +11,6 @@ sezioneArea:
   classi: [pann-rooming]
 app:
   modulo: app/modulo.ts
+fontiDrive:
+  - id: rooming
+    file: drive/rooming.ts

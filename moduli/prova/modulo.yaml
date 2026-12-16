@@ -29,10 +29,6 @@ linkLive:
   - campo: provaUrl
     etichetta: Link di prova
     predefinito: https://example.com/prova
-fontiDrive:
-  - id: prova
-    parser: leggiProva
-    scrittura: scriviProva
 testi:
   - chiave: prova-titolo
     it: Modulo di prova

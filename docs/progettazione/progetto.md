@@ -139,7 +139,7 @@ Un solo file dichiara tutti i punti di aggancio che oggi sono sparsi. Il generat
 | `collezioni`, `campiProfilo` | cosa legge e scrive, e come un import iscritti deve trattare i suoi campi (sempre / solo se presente nel file) | `lista.ts`, `confermaImport.ts` |
 | `ruoli` | ruoli aggiuntivi (un modulo può portarne uno suo) | `RUOLI` in `claims.ts`, `RUOLI_PANNELLO` in `avvio.ts` |
 | `interruttori`, `linkLive` | interruttori e link modificabili dal pannello | `INTERRUTTORI`, `LINK_DOCUMENTI` in `live.ts` |
-| `fontiDrive` | file da sincronizzare da Drive (parser + scrittura) | `FONTI` in `sincronizzaFile.ts` |
+| `fontiDrive` | file da sincronizzare da Drive: `id` della fonte e `file` (`drive/<nome>.ts`, che esporta `fonte`) | `FONTI` del motore `drive-sync` (generato in `fonti.generata.ts`) |
 | `testi` | chiavi di testo richieste, con schema | `area.yaml` unico |
 | `opzioni` | valori personalizzabili dall'edizione, con default e schema | costanti scritte nel codice |
 | `indici`, `headerHosting` | indici Firestore e header di cache del modulo | `firestore.indexes.json`, `firebase.json` |

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { turniGestioneGestore } from "../../../src/moduli/drive-sync/turniGestione.js";
+import { turniGestioneGestore } from "../../../src/moduli/turni/turniGestione.js";
 import { db } from "../../../src/lib/admin.js";
 import { pulisci, richiesta } from "../../aiuti/emulatori.js";
 

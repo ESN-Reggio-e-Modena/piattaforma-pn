@@ -8,7 +8,7 @@ export default defineConfig({
     include: ["test/**/*.test.ts"],
     exclude: [
       "test/accessi.test.ts", "test/anteprimaImport.test.ts", "test/claims.test.ts", "test/confermaImport.test.ts",
-      "test/registraConsensi.test.ts", "test/revisione.test.ts", "test/salute.test.ts", "test/moduli/drive-sync/turniGestione.test.ts", "test/sincronizzaFile.test.ts", "test/moduli/drive-sync/sincronizzaFile.test.ts", "test/ruoli.test.ts",
+      "test/registraConsensi.test.ts", "test/revisione.test.ts", "test/salute.test.ts", "test/moduli/turni/turniGestione.test.ts", "test/moduli/drive-sync/**", "test/moduli/*/drive/**", "test/ruoli.test.ts",
     ],
     fileParallelism: false,
     testTimeout: 20000,
