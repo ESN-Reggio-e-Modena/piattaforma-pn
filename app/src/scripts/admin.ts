@@ -45,7 +45,7 @@ onAuthStateChanged(auth, async (u) => {
   // gestione di Flappy Canary (si carica solo per chi ha il ruolo; la callable ricontrolla)
   if (moduloAcceso("flappy") && (ha("comunicazione") || ha("organizzatore")) && !flappyAvviato) { flappyAvviato = true; void import("./area/moduli").then((m) => m.avviaFlappyAdmin($("fa-corpo"))); }
   if ((ha("comunicazione") || ha("organizzatore")) && !accessiAvviati) { accessiAvviati = true; void import("./area/accessiAdmin").then((m) => m.avviaAccessiAdmin($("acc-corpo"))); }
-  if (moduloAcceso("turni") && ha("organizzatore") && !turniAvviati) { turniAvviati = true; void import("./area/turniAdmin").then((m) => m.avviaTurniAdmin($("tg-corpo"))); }
+  if (moduloAcceso("turni") && ha("organizzatore") && !turniAvviati) { turniAvviati = true; void import("./area/moduli").then((m) => m.avviaTurniAdmin($("tg-corpo"))); }
   if (ha("organizzatore") && !ruoliAvviati) { ruoliAvviati = true; void import("./area/ruoliAdmin").then((m) => m.avviaRuoliAdmin($("ru-corpo"))); }
   if (moduloAcceso("drive-sync") && (ha("organizzatore") || ha("iscrizioni")) && !fileDriveAvviati) { fileDriveAvviati = true; void import("./area/fileDriveAdmin").then((m) => m.avviaFileDriveAdmin($("fd-corpo"))); }
 });

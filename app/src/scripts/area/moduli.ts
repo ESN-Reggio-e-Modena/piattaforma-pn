@@ -1,5 +1,6 @@
 // Client dei moduli accesi: il generatore importa solo i moduli con app/modulo.ts.
 import { MODULI } from "../../../../generato/moduli-clienti.generati";
+import type { Fs } from "./liveArea";
 
 type Testo = (chiave: string) => string;
 type Esc = (v: unknown) => string;
@@ -16,6 +17,8 @@ export type ModuloClient = {
   avviaConto?: () => void;
   preparaGioco?: (uid: string, claims: Record<string, unknown>) => void;
   avviaFlappyAdmin?: (radice: HTMLElement) => void;
+  avviaTurniLive?: (fs: Fs, uid: string) => void;
+  avviaTurniAdmin?: (radice: HTMLElement) => void;
   mostraPack?: (pack: number | null, pk: HTMLElement | null) => void;
 };
 
@@ -70,4 +73,12 @@ export const preparaGioco = (uid: string, claims: Record<string, unknown>): void
 
 export const avviaFlappyAdmin = (radice: HTMLElement): void => {
   for (const modulo of Object.values(MODULI)) modulo.avviaFlappyAdmin?.(radice);
+};
+
+export const avviaTurniLive = (fs: Fs, uid: string): void => {
+  for (const modulo of Object.values(MODULI)) modulo.avviaTurniLive?.(fs, uid);
+};
+
+export const avviaTurniAdmin = (radice: HTMLElement): void => {
+  for (const modulo of Object.values(MODULI)) modulo.avviaTurniAdmin?.(radice);
 };

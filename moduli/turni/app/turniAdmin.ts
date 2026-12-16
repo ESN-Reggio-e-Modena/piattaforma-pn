@@ -1,10 +1,10 @@
 // Scheda «Turni» del pannello /admin (organizzatore): calendario dei turni di OC e Staff, in sola lettura.
 // I turni si modificano solo nella Bibbia (Excel su Drive): il sito la rilegge ogni 5 minuti.
-// Parla solo con la callable turniGestione (functions/src/turniGestione.ts), che ricontrolla il ruolo.
+// Parla solo con la callable turniGestione (moduli/turni/functions/turniGestione.ts), che ricontrolla il ruolo.
 import { httpsCallable } from "firebase/functions";
-import { functions } from "../../lib/firebase";
-import { giorniIntorno } from "../../lib/date";
-import { calendarioTurni, serataDi } from "../turni";
+import { functions } from "../../../app/src/lib/firebase";
+import { giorniIntorno } from "../../../app/src/lib/date";
+import { calendarioTurni, serataDi } from "./turni";
 
 type Turno = { id: string; giorno: string; inizio: string; fine: string; attivita: string; descrizione?: string; luogo?: string; note?: string; persone: string[]; nomi?: string[]; origine?: string };
 type Persona = { uid: string; nome: string; categoria: string };

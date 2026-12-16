@@ -8,6 +8,8 @@ sezioneArea:
   ordine: 30
   gruppi: [oc]
   etichetta: Turni OC
+app:
+  modulo: app/modulo.ts
 functions:
   indice: index
 regole:

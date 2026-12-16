@@ -1,8 +1,8 @@
 // Turni OC/Staff nell'area (R18): li scrive l'import della Bibbia (strumenti/importa-turni.ts) o il pannello (turniGestione).
 // Qui solo la logica pura per mostrarli: per giorno, con quello in corso e il prossimo in evidenza e i finiti in fondo.
 
-import { giorniEvento } from "../lib/date";
-import { EDIZIONE } from "../lib/edizione";
+import { giorniEvento } from "../../../app/src/lib/date";
+import { EDIZIONE } from "../../../app/src/lib/edizione";
 
 export type Turno = {
   giorno: string; inizio: string; fine: string; attivita: string; descrizione?: string; luogo?: string; note?: string;
