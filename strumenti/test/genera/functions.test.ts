@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, readFileSync, readlinkSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { assemblaFunctions } from "../../genera/functions.js";
@@ -55,5 +55,87 @@ describe("assemblaggio delle Functions", () => {
     const link = join(uscita(radice), "node_modules");
     expect(lstatSync(link).isSymbolicLink()).toBe(true);
     expect(readlinkSync(link)).toBe(join(radice, "functions", "node_modules"));
+  });
+
+  describe("fonti Drive dei moduli", () => {
+    const scrivi = (radice: string, rel: string, testo: string) => {
+      const file = join(radice, rel);
+      mkdirSync(join(file, ".."), { recursive: true });
+      writeFileSync(file, testo);
+    };
+    const motore = (radice: string) => {
+      scriviManifesto(radice, "drive-sync", "id: drive-sync\nnome: Motore\ndescrizione: Il motore.\ncategoria: generico\nfunctions:\n  indice: index\n");
+      scrivi(radice, "moduli/drive-sync/functions/index.ts", "export {};\n");
+      scrivi(radice, "moduli/drive-sync/functions/aiuti.ts", "export type Fonte = unknown;\n");
+    };
+    const conFonte = (radice: string, id: string, fonte: string, opzioni: { functions?: boolean } = {}) => {
+      scriviManifesto(
+        radice, id,
+        `id: ${id}\nnome: ${id}\ndescrizione: Con una fonte.\ncategoria: generico\n${opzioni.functions ? "functions:\n  indice: index\n" : ""}fontiDrive:\n  - id: ${fonte}\n    file: drive/${fonte}.ts\n`,
+      );
+      scrivi(radice, `moduli/${id}/functions/drive/${fonte}.ts`, "export const fonte = {};\n");
+      scrivi(radice, `moduli/${id}/test/drive/${fonte}.test.ts`, "export {};\n");
+      if (opzioni.functions) scrivi(radice, `moduli/${id}/functions/index.ts`, "export {};\n");
+    };
+    const tutti = (radice: string, ...ids: string[]) => ids.map((i) => leggiManifesto(join(radice, "moduli", i)));
+    const src = (radice: string, ...p: string[]) => join(uscita(radice), "src", "moduli", ...p);
+
+    it("con drive-sync acceso copia la fonte e il suo test e le registra in fonti.generata.ts", () => {
+      const radice = creaRadiceFinta({ moduli: [] });
+      motore(radice);
+      conFonte(radice, "alfa", "alfa");
+      conFonte(radice, "beta", "betaDue", { functions: true });
+      assemblaFunctions({ radice, moduli: tutti(radice, "alfa", "beta", "drive-sync"), uscita: uscita(radice) });
+      expect(existsSync(src(radice, "alfa", "drive", "alfa.ts"))).toBe(true);
+      expect(existsSync(src(radice, "beta", "drive", "betaDue.ts"))).toBe(true);
+      expect(existsSync(join(uscita(radice), "test", "moduli", "alfa", "drive", "alfa.test.ts"))).toBe(true);
+      const registro = readFileSync(src(radice, "drive-sync", "fonti.generata.ts"), "utf8");
+      expect(registro).toContain('import { fonte as f0 } from "../alfa/drive/alfa.js";');
+      expect(registro).toContain('import { fonte as f1 } from "../beta/drive/betaDue.js";');
+      expect(registro).toContain("alfa: f0");
+      expect(registro).toContain("betaDue: f1");
+      // un modulo che ha solo la fonte non aggiunge export a index.ts
+      const indiceGenerato = readFileSync(join(uscita(radice), "src", "index.ts"), "utf8");
+      expect(indiceGenerato).not.toContain("alfa");
+      expect(indiceGenerato).toContain('export * from "./moduli/beta/index.js";');
+    });
+
+    it("senza fonti il registro è vuoto ma c'è", () => {
+      const radice = creaRadiceFinta({ moduli: [] });
+      motore(radice);
+      assemblaFunctions({ radice, moduli: tutti(radice, "drive-sync"), uscita: uscita(radice) });
+      const registro = readFileSync(src(radice, "drive-sync", "fonti.generata.ts"), "utf8");
+      expect(registro).toContain("export const FONTI_DEI_MODULI");
+      expect(registro).not.toContain("import { fonte");
+    });
+
+    it("con drive-sync spento la cartella drive/ dei moduli non viene copiata", () => {
+      const radice = creaRadiceFinta({ moduli: [] });
+      conFonte(radice, "alfa", "alfa");
+      conFonte(radice, "beta", "beta", { functions: true });
+      assemblaFunctions({ radice, moduli: tutti(radice, "alfa", "beta"), uscita: uscita(radice) });
+      expect(existsSync(src(radice, "alfa"))).toBe(false);
+      expect(existsSync(src(radice, "beta", "index.ts"))).toBe(true);
+      expect(existsSync(src(radice, "beta", "drive"))).toBe(false);
+      expect(existsSync(join(uscita(radice), "test", "moduli", "beta", "drive"))).toBe(false);
+      expect(existsSync(src(radice, "drive-sync"))).toBe(false);
+    });
+
+    it("rifiuta due fonti con lo stesso id e un file che non esiste", () => {
+      const radice = creaRadiceFinta({ moduli: [] });
+      motore(radice);
+      conFonte(radice, "alfa", "uguale");
+      conFonte(radice, "beta", "uguale");
+      expect(() => assemblaFunctions({ radice, moduli: tutti(radice, "alfa", "beta", "drive-sync"), uscita: uscita(radice) })).toThrow(
+        "la fonte «uguale» è dichiarata da due moduli (alfa e beta)",
+      );
+      const radice2 = creaRadiceFinta({ moduli: [] });
+      motore(radice2);
+      conFonte(radice2, "gamma", "gamma");
+      rmSync(join(radice2, "moduli", "gamma", "functions", "drive", "gamma.ts"));
+      expect(() => assemblaFunctions({ radice: radice2, moduli: tutti(radice2, "gamma", "drive-sync"), uscita: uscita(radice2) })).toThrow(
+        "il modulo «gamma» dichiara la fonte «gamma» ma manca drive/gamma.ts",
+      );
+    });
   });
 });

@@ -4,3 +4,6 @@ descrizione: La navetta del sabato nel profilo.
 categoria: esempio-2026
 app:
   modulo: app/modulo.ts
+fontiDrive:
+  - id: navette
+    file: drive/navette.ts

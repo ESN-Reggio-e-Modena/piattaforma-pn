@@ -1,5 +1,6 @@
-// File dell'OC e del WG su Drive → Firestore, in automatico ogni 5 minuti (R18 e R20): Bibbia dei turni, rooming, alloggi e cene OC/Staff,
-// ordine del giorno dell'Assemblea, turni navette del sabato.
+// File dell'OC e del WG su Drive → Firestore, in automatico ogni 5 minuti (R18 e R20). Questo è il motore: parla con Drive,
+// tiene il blocco di sicurezza, il lease e il pannello. Cosa si legge e cosa si scrive lo decidono le fonti dei moduli
+// (turni, rooming, alloggi OC, navette…): ognuna sta in moduli/<modulo>/functions/drive/ e si dichiara in `fontiDrive`.
 // A ogni giro si chiede a Drive solo quando il file è stato modificato; se è cambiato lo si scarica come .xlsx e lo si legge
 // con lo stesso codice degli script del terminale (che restano il piano B). Va bene sia un Foglio Google sia un .xlsx su Drive.
 // I file si leggono in sola lettura: all'account di servizio delle Functions basta l'accesso «Visualizzatore».
@@ -9,13 +10,8 @@ import { HttpsError, onCall, type CallableRequest } from "firebase-functions/v2/
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import { GoogleAuth } from "google-auth-library";
 import { db } from "../../lib/admin.js";
-import { CAMPI_OC, calcolaAlloggiCeneOc, caseSconosciute } from "../../lib/alloggiCeneOc.js";
-import { calcolaNavette, leggiNavette } from "../../lib/navette.js";
-import { leggiAlias, nomiSimili, type Alias } from "../../lib/nomi.js";
+import { leggiAlias } from "../../lib/nomi.js";
 import { richiediRuolo } from "../../lib/permessi.js";
-import { CAMPO_ALLOGGIO, calcolaRooming, leggiRoomingDaFogli } from "../../lib/rooming.js";
-import { leggiFogliExcel, leggiFogliRooming } from "../../lib/roomingExcel.js";
-import { leggiBibbia, motivoBloccoAuto } from "../../lib/turniImport.js";
 import { normalizzaEmail, uidDa } from "../../lib/uid.js";
 
 const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -60,174 +56,14 @@ export const idDaLink = (link: string): string | null => {
 };
 
 // ---------- le fonti ----------
-/** Cosa una fonte ha letto dal file: se `blocco` o `errori` non sono vuoti non si scrive nulla. */
-type Lettura = { errori: string[]; avvisi: string[]; blocco?: string | null; scrivi: () => Promise<string>; totale: number };
-/** `rilettura: false`: il file si rilegge solo quando cambia, non anche ogni RILETTURA ore. `senzaAlias`: il file non ha nomi da abbinare. */
-type Fonte = { nome: string; rilettura?: false; senzaAlias?: true; leggi: (contenuto: Buffer, alias: Alias, imp: Record<string, unknown>) => Promise<Lettura> };
+// Le fonti (turni, rooming, alloggi OC, navette…) le portano i moduli: fonti.generata.ts le elenca, generato da `npm run genera`.
+// `FONTI` è modificabile apposta: i test del motore ci mettono una fonte finta.
+import { FONTI_DEI_MODULI } from "./fonti.generata.js";
+import type { Fonte, Lettura } from "./aiuti.js";
 
-const persone = async (soloOc: boolean) => {
-  const q = soloOc ? db.collection("partecipanti").where("gruppo", "==", "oc") : db.collection("partecipanti");
-  return (await q.get()).docs.filter((d) => d.get("attivo") !== false);
-};
-const nomiDi = (docs: FirebaseFirestore.QueryDocumentSnapshot[]) => docs.map((d) => ({ uid: d.id, nome: String(d.get("nome") ?? ""), cognome: String(d.get("cognome") ?? "") }));
-/** Un lotto di Firestore è atomico fino a 500 scritture: fino a quel numero o passa tutto o niente. Oltre, si spezza nell'ordine dato. */
-export const LOTTO = 500;
-const aLotti = async (op: ((b: FirebaseFirestore.WriteBatch) => void)[]) => {
-  for (let i = 0; i < op.length; i += LOTTO) { const b = db.batch(); op.slice(i, i + LOTTO).forEach((f) => f(b)); await b.commit(); }
-};
-
-const turni: Fonte = {
-  nome: "Bibbia dei turni OC/Staff",
-  rilettura: false,
-  leggi: async (contenuto, alias, imp) => {
-    const letto = await leggiBibbia(contenuto, nomiDi(await persone(true)), { alias, navetteDaGriglia: imp.navette !== "foglio" });
-    const avvisi = [...letto.nonAbbinati.map((n) => `Non abbinato (non vedrà i suoi turni): ${n}`), ...letto.ambigui.map((a) => `Omonimi, non abbinati: ${a.nome}`)];
-    const attuali = await db.collection("turni").get();
-    return {
-      // un alias verso chi non è OC/Staff è un errore, non un blocco: «Aggiorna comunque» non deve poterlo scavalcare
-      errori: [...letto.errori, ...(letto.estranei.length ? ["Un alias punta a chi non è OC/Staff attivo: correggilo nel pannello."] : [])],
-      avvisi, totale: letto.turni.length, blocco: motivoBloccoAuto({ attuali: attuali.size, nuovi: letto.turni.length }),
-      scrivi: async () => {
-        // turni nuovi e cancellati nello stesso lotto atomico: se la scrittura si ferma non restano turni doppi
-        // (un turno con l'orario cambiato ha un id nuovo: senza atomicità comparirebbe sia col vecchio sia col nuovo orario).
-        // Solo oltre LOTTO operazioni si spezza, e allora prima i nuovi e poi le cancellazioni: nessuno resta senza turni.
-        const nuovi = new Set(letto.turni.map((t) => t.id));
-        const tolti = attuali.docs.filter((d) => !nuovi.has(d.id));
-        await aLotti([
-          ...letto.turni.map(({ id, ...t }) => (b: FirebaseFirestore.WriteBatch) => { b.set(db.doc(`turni/${id}`), { ...t, aggiornato: FieldValue.serverTimestamp() }); }),
-          ...tolti.map((d) => (b: FirebaseFirestore.WriteBatch) => { b.delete(d.ref); }),
-        ]);
-        if (letto.turni.length + tolti.length > LOTTO) console.warn(`turni: ${letto.turni.length + tolti.length} scritture, oltre un lotto atomico`);
-        return `${letto.turni.length} turni, tolti ${tolti.length}.`;
-      },
-    };
-  },
-};
-
-const rooming: Fonte = {
-  nome: "Rooming dei partecipanti",
-  leggi: async (contenuto, alias) => {
-    const { righe, errori } = leggiRoomingDaFogli(await leggiFogliRooming(contenuto));
-    const attivi = await persone(false);
-    const calcolato = calcolaRooming(righe, nomiDi(attivi), alias);
-    const idAttivi = new Set(attivi.map((d) => d.id));
-    const campi = Object.values(CAMPO_ALLOGGIO);
-    const conAlloggio = attivi.filter((d) => campi.some((c) => d.get(c))).length;
-    // come nello script: chi non è più nel foglio non si tocca (il WG lo svuota a mano), si segnala soltanto
-    const rimasti = attivi.filter((d) => !calcolato.perUid.has(d.id) && campi.some((c) => d.get(c)));
-    const avvisi = [
-      ...calcolato.nonAbbinati.map((n) => `Non abbinato: ${n.nome} [${n.scheda}]`), ...calcolato.ambigui.map((n) => `Omonimi, non abbinati: ${n.nome} [${n.scheda}]`),
-      ...calcolato.avvisi, ...rimasti.map((d) => `Non più nel foglio, il soggiorno vecchio resta: ${d.get("nome")} ${d.get("cognome")}`),
-    ];
-    return {
-      errori: [...errori, ...([...calcolato.perUid.keys()].some((u) => !idAttivi.has(u)) ? ["Un alias punta a chi non è iscritto: correggilo nel pannello."] : [])],
-      avvisi, totale: calcolato.perUid.size, blocco: motivoBloccoAuto({ attuali: conAlloggio, nuovi: calcolato.perUid.size }),
-      scrivi: async () => {
-        await aLotti([...calcolato.perUid].map(([uid, dati]) => (b) => {
-          const agg: Record<string, unknown> = { aggiornato: FieldValue.serverTimestamp() };
-          for (const c of campi) agg[c] = dati[c] ?? FieldValue.delete();
-          b.set(db.doc(`partecipanti/${uid}`), agg, { mergeFields: [...campi, "aggiornato"] });
-        }));
-        return `${calcolato.perUid.size} profili aggiornati.`;
-      },
-    };
-  },
-};
-
-const quanti = (docs: FirebaseFirestore.QueryDocumentSnapshot[], c: string) =>
-  docs.reduce((n, d) => n + (Array.isArray(d.get(c)) ? (d.get(c) as unknown[]).length : 0), 0);
-const quantiNuovi = (perUid: Map<string, Record<string, unknown[]>>, c: string) => [...perUid.values()].reduce((n, d) => n + (d[c]?.length ?? 0), 0);
-
-const alloggiOc: Fonte = {
-  nome: "Alloggi e cene OC/Staff",
-  leggi: async (contenuto, alias) => {
-    const fogli = await leggiFogliExcel(contenuto);
-    const oc = await persone(true);
-    const calcolato = calcolaAlloggiCeneOc(fogli, nomiDi(oc), alias);
-    const idOc = new Set(oc.map((d) => d.id));
-    const conDati = oc.filter((d) => CAMPI_OC.some((c) => d.get(c) !== undefined));
-    const mancanti = conDati.filter((d) => !calcolato.perUid.has(d.id));
-    const nome = (d: FirebaseFirestore.QueryDocumentSnapshot) => `${d.get("nome") ?? ""} ${d.get("cognome") ?? ""}`.trim();
-    // chi manca dal file perde alloggi e cene, a meno che non sia solo scritto male: se somiglia a un nome del file rimasto senza
-    // abbinamento (o a una riga non letta) la persona «manca» solo in apparenza, e svuotarla le toglierebbe i dati veri.
-    // Chi non somiglia a nessuno è uscito davvero e si svuota subito, anche se altri nomi del file sono ancora da abbinare.
-    const dubbi = [...calcolato.nonAbbinati, ...calcolato.ambigui.map((a) => a.nome), ...calcolato.saltate];
-    const simili = new Map(mancanti.map((d) => [d.id, nomiSimili(nome(d), dubbi)]));
-    const daSvuotare = mancanti.filter((d) => !simili.get(d.id)!.length);
-    const avvisi = [
-      ...calcolato.nonAbbinati.map((n) => `Non abbinato: ${n}`), ...calcolato.ambigui.map((a) => `Omonimi, non abbinati: ${a.nome}`),
-      ...calcolato.saltate.map((n) => `Senza «Ruolo», riga non letta: ${n}`),
-      ...calcolato.ignorate.map((n) => `Scheda «${n}» ignorata: non ha la colonna «Nome» di una cena`),
-      ...calcolato.titoliCorretti.map((t) => `Titolo duplicato, cena distinta lo stesso: ${t}`),
-      ...caseSconosciute(fogli, nomiDi(oc), alias).map((c) => `«Dorme da» sconosciuto: ${c}`),
-      ...mancanti.map((d) => simili.get(d.id)!.length
-        ? `Non più nel file, NON svuotato: somiglia a un nome non abbinato (${simili.get(d.id)!.join("; ")}). Se è la stessa persona, aggiungi l'alias nel pannello: ${nome(d)}`
-        : `Non più nel file, svuotato: ${nome(d)}`),
-    ];
-    return {
-      errori: [...calcolato.errori, ...([...calcolato.perUid.keys()].some((u) => !idOc.has(u)) ? ["Un alias punta a chi non è OC/Staff attivo: correggilo nel pannello."] : [])],
-      // la regola della metà sulle persone e anche su notti e cene: chi è in una cena resta tra le persone anche se le notti spariscono
-      avvisi, totale: calcolato.perUid.size,
-      blocco: motivoBloccoAuto({ attuali: conDati.length, nuovi: calcolato.perUid.size })
-        ?? motivoBloccoAuto({ attuali: quanti(oc, "ocNotti"), nuovi: quantiNuovi(calcolato.perUid, "ocNotti") })
-        ?? motivoBloccoAuto({ attuali: quanti(oc, "ocCene"), nuovi: quantiNuovi(calcolato.perUid, "ocCene") }),
-      scrivi: async () => {
-        const scritture = [...[...calcolato.perUid].map(([uid, d]) => ({ uid, d: d as Record<string, unknown> | null })), ...daSvuotare.map((d) => ({ uid: d.id, d: null }))];
-        await aLotti(scritture.map(({ uid, d }) => (b) => {
-          const agg: Record<string, unknown> = { aggiornato: FieldValue.serverTimestamp() };
-          for (const c of CAMPI_OC) agg[c] = d?.[c] ?? FieldValue.delete();
-          b.set(db.doc(`partecipanti/${uid}`), agg, { mergeFields: [...CAMPI_OC, "aggiornato"] });
-        }));
-        return `${calcolato.perUid.size} profili aggiornati, ${daSvuotare.length} svuotati.`;
-      },
-    };
-  },
-};
-
-/** Turni navette del sabato (foglio del WG): ognuno trova nel profilo (`navettaSab`) la sua navetta, l'ora, il gruppo,
- *  i responsabili OC a bordo e gli orari dei ritorni. Vale per tutti i gruppi (partecipanti, OC/Staff, Fee Feste).
- *  Chi non è più nel foglio perde la navetta solo se tutti i nomi del foglio sono abbinati (come alloggi e cene OC). */
-export const CAMPO_NAVETTA = "navettaSab";
-const navette: Fonte = {
-  nome: "Turni navette del sabato",
-  leggi: async (contenuto, alias) => {
-    const letto = leggiNavette(await leggiFogliExcel(contenuto));
-    const attivi = await persone(false);
-    const calcolato = calcolaNavette(letto, attivi.map((d) => ({ uid: d.id, nome: String(d.get("nome") ?? ""), cognome: String(d.get("cognome") ?? ""), sezione: String(d.get("sezione") ?? "") })), alias);
-    const idAttivi = new Set(attivi.map((d) => d.id));
-    const conNavetta = attivi.filter((d) => d.get(CAMPO_NAVETTA) !== undefined);
-    const mancanti = conNavetta.filter((d) => !calcolato.perUid.has(d.id));
-    const nome = (d: FirebaseFirestore.QueryDocumentSnapshot) => `${d.get("nome") ?? ""} ${d.get("cognome") ?? ""}`.trim();
-    // Chi manca dal foglio perde la navetta, a meno che non sia solo scritto male: se somiglia a un nome del foglio rimasto senza
-    // abbinamento (refuso, nome abbreviato, omonimo) la si tiene. Chi non somiglia a nessuno è uscito davvero e la perde subito,
-    // anche se altri nomi del foglio sono ancora da abbinare (per esempio persone non iscritte): così una modifica al foglio non blocca le altre.
-    const dubbi = [...calcolato.nonAbbinati, ...calcolato.ambigui];
-    const simili = new Map(mancanti.map((d) => [d.id, nomiSimili(nome(d), dubbi)]));
-    const daSvuotare = mancanti.filter((d) => !simili.get(d.id)!.length);
-    return {
-      errori: [...letto.errori, ...([...calcolato.perUid.keys()].some((u) => !idAttivi.has(u)) ? ["Un alias punta a chi non è iscritto: correggilo nel pannello."] : [])],
-      avvisi: [
-        ...letto.avvisi, ...calcolato.nonAbbinati.map((n) => `Non abbinato (non vedrà la sua navetta): ${n}`), ...calcolato.ambigui.map((n) => `Omonimi, non abbinati: ${n}`),
-        ...calcolato.doppi.map((n) => `Su due navette: ${n}`),
-        ...mancanti.map((d) => simili.get(d.id)!.length
-          ? `Non più nel foglio, navetta NON tolta: somiglia a un nome non abbinato (${simili.get(d.id)!.join("; ")}). Se è la stessa persona, aggiungi l'alias nel pannello: ${nome(d)}`
-          : `Non più nel foglio, navetta tolta: ${nome(d)}`),
-      ],
-      totale: calcolato.perUid.size, blocco: motivoBloccoAuto({ attuali: conNavetta.length, nuovi: calcolato.perUid.size }),
-      scrivi: async () => {
-        const scritture = [...[...calcolato.perUid].map(([uid, d]) => ({ uid, d: d as unknown })), ...daSvuotare.map((d) => ({ uid: d.id, d: null as unknown }))];
-        await aLotti(scritture.map(({ uid, d }) => (b) => {
-          b.set(db.doc(`partecipanti/${uid}`), { [CAMPO_NAVETTA]: d ?? FieldValue.delete(), aggiornato: FieldValue.serverTimestamp() }, { mergeFields: [CAMPO_NAVETTA, "aggiornato"] });
-        }));
-        return `${calcolato.perUid.size} persone con la navetta (${letto.corse.length} corse, ${letto.ritorni.length} ritorni), ${daSvuotare.length} tolte.`;
-      },
-    };
-  },
-};
-
-export * from "./turniGestione.js";
-export const FONTI = { turni, rooming, alloggiOc, navette } as const satisfies Record<string, Fonte>;
-export type ChiaveFonte = keyof typeof FONTI;
+export type { Fonte, Lettura } from "./aiuti.js";
+export const FONTI: Record<string, Fonte> = { ...FONTI_DEI_MODULI };
+export type ChiaveFonte = string;
 const eFonte = (k: unknown): k is ChiaveFonte => typeof k === "string" && Object.hasOwn(FONTI, k);
 export const docImpostazioni = (k: ChiaveFonte) => `impostazioni/${k}`;
 
@@ -287,7 +123,7 @@ const esegui = async (chiave: ChiaveFonte, rif: FirebaseFirestore.DocumentRefere
     }
     if (info.cestino) return salva({ esito: "errore", messaggio: "Il file è nel cestino di Drive: ripristinalo o metti il link di quello nuovo.", ...vuoto });
     if ((info.byte ?? 0) > MAX_BYTE) return salva({ esito: "errore", messaggio: "Il file è troppo grande (oltre 25 MB): togli le schede che non servono.", ...vuoto });
-    const recente = typeof imp.lettoIl === "number" && (FONTI[chiave].rilettura === false || adesso - imp.lettoIl < RILETTURA);
+    const recente = typeof imp.lettoIl === "number" && (FONTI[chiave]!.rilettura === false || adesso - imp.lettoIl < RILETTURA);
     if (!o.rileggi && recente && info.modificato && info.modificato === imp.versioneLetta) {
       // dopo un errore passeggero (Drive non raggiungibile) il pannello non deve continuare a mostrare «Errore»
       await rif.set({ ultimoControllo: FieldValue.serverTimestamp(), ...(imp.esito === "errore" ? { esito: "invariato", messaggio: "Il file non è cambiato." } : {}) }, { merge: true });
@@ -308,7 +144,7 @@ const esegui = async (chiave: ChiaveFonte, rif: FirebaseFirestore.DocumentRefere
   let letto: Lettura;
   try {
     const voci = Array.isArray(imp.alias) ? imp.alias.map(String) : [];
-    letto = await FONTI[chiave].leggi(contenuto, leggiAlias(voci, (e) => uidDa(normalizzaEmail(e))), imp);
+    letto = await FONTI[chiave]!.leggi(contenuto, leggiAlias(voci, (e) => uidDa(normalizzaEmail(e))), imp);
   } catch (e) {
     return salva({ esito: "errore", messaggio: `Il file non si legge: ${(e as Error).message}`, ...vuoto });
   }
@@ -345,10 +181,9 @@ export const sincronizzaFileAuto = onSchedule(
 
 // ---------- pannello ----------
 const ora = (v: unknown) => (v && typeof (v as { toMillis?: unknown }).toMillis === "function" ? (v as { toMillis: () => number }).toMillis() : null);
-/** La Bibbia dei turni (link, «Aggiorna ora») la gestisce solo l'organizzazione: `iscrizioni` non legge i turni. */
-const SOLO_ORGANIZZATORE: readonly ChiaveFonte[] = ["turni"];
+/** Una fonte con `soloOrganizzatore` (la Bibbia dei turni) la gestisce solo l'organizzazione: `iscrizioni` non la legge. */
 const puoGestire = (req: CallableRequest<unknown>, k: ChiaveFonte) =>
-  !SOLO_ORGANIZZATORE.includes(k) || req.auth?.token.organizzatore === true || req.auth?.token.dev === true;
+  !FONTI[k]!.soloOrganizzatore || req.auth?.token.organizzatore === true || req.auth?.token.dev === true;
 
 const stato = async (req: CallableRequest<unknown>) => {
   const fonti = await Promise.all((Object.keys(FONTI) as ChiaveFonte[]).map(async (k) => {
@@ -358,8 +193,8 @@ const stato = async (req: CallableRequest<unknown>) => {
       : { attiva: tutto.attiva, esito: tutto.esito, nomeFile: tutto.nomeFile, link: tutto.link ? "configurato" : "", ultimaSincronizzazione: tutto.ultimaSincronizzazione, ultimoControllo: tutto.ultimoControllo };
     return {
       // il link per «apri il file» si ricostruisce dall'id: quello digitato potrebbe puntare altrove
-      chiave: k, nome: FONTI[k].nome, modificabile: puoGestire(req, k), link: String(d.link ?? ""), apri: typeof d.fileId === "string" && d.fileId ? `https://drive.google.com/open?id=${d.fileId}` : "",
-      forzabile: d.esito === "bloccata" && d.forzabile === true, usaAlias: !FONTI[k].senzaAlias, alias: Array.isArray(d.alias) ? d.alias.map(String) : [], attiva: d.attiva === true,
+      chiave: k, nome: FONTI[k]!.nome, modificabile: puoGestire(req, k), link: String(d.link ?? ""), apri: typeof d.fileId === "string" && d.fileId ? `https://drive.google.com/open?id=${d.fileId}` : "",
+      forzabile: d.esito === "bloccata" && d.forzabile === true, usaAlias: !FONTI[k]!.senzaAlias, alias: Array.isArray(d.alias) ? d.alias.map(String) : [], attiva: d.attiva === true,
       esito: String(d.esito ?? ""), messaggio: String(d.messaggio ?? ""), errori: d.errori ?? [], avvisi: d.avvisi ?? [], nomeFile: String(d.nomeFile ?? ""),
       ultimaSincronizzazione: ora(d.ultimaSincronizzazione), ultimoControllo: ora(d.ultimoControllo),
     };

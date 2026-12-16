@@ -11,12 +11,53 @@ import {
   symlinkSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
 import type { Manifesto } from "./manifesto.js";
 
 const FILE_RADICE = ["package.json", "package-lock.json", "tsconfig.json", "vitest.config.ts", "vitest.veloce.config.ts"];
 
 export type EsitoFunctions = { moduli: string[] };
+
+/** Il modulo che legge i fogli da Drive: le fonti dichiarate dagli altri moduli (`fontiDrive`) si agganciano a lui solo se è acceso. */
+export const MODULO_DRIVE = "drive-sync";
+
+const dentroDrive = (percorsoRelativo: string): boolean => percorsoRelativo.split(sep)[0] === "drive";
+
+type FonteDichiarata = { chiave: string; modulo: string; file: string };
+
+/** Le fonti Drive di tutti i moduli accesi, controllate: stesso id solo una volta e file che esiste. */
+const raccogliFonti = (moduli: Manifesto[]): FonteDichiarata[] => {
+  const viste = new Map<string, string>();
+  const fonti: FonteDichiarata[] = [];
+  for (const modulo of moduli) {
+    for (const f of modulo.fontiDrive) {
+      const altro = viste.get(f.id);
+      if (altro) throw new Error(`la fonte «${f.id}» è dichiarata da due moduli (${altro} e ${modulo.id})`);
+      viste.set(f.id, modulo.id);
+      if (!existsSync(join(modulo.cartella, "functions", f.file))) {
+        throw new Error(`il modulo «${modulo.id}» dichiara la fonte «${f.id}» ma manca ${f.file}`);
+      }
+      fonti.push({ chiave: f.id, modulo: modulo.id, file: f.file });
+    }
+  }
+  return fonti;
+};
+
+/** Scrive fonti.generata.ts accanto al motore: un import per fonte e la mappa che il motore legge. */
+const scriviRegistroFonti = (cartellaMotore: string, fonti: FonteDichiarata[]): void => {
+  mkdirSync(cartellaMotore, { recursive: true });
+  const righe = [
+    "// Generato da `npm run genera`: le fonti Drive dei moduli accesi. Non modificarlo.",
+    'import type { Fonte } from "./aiuti.js";',
+    ...fonti.map((f, i) => `import { fonte as f${i} } from "../${f.modulo}/${f.file.replace(/\.ts$/, ".js")}";`),
+    "",
+    "export const FONTI_DEI_MODULI: Record<string, Fonte> = {",
+    ...fonti.map((f, i) => `  ${f.chiave}: f${i},`),
+    "};",
+    "",
+  ];
+  writeFileSync(join(cartellaMotore, "fonti.generata.ts"), righe.join("\n"));
+};
 
 /** Ricrea <uscita> da zero: nucleo, moduli con Functions, export in index.ts e link a node_modules. */
 export const assemblaFunctions = (o: {
@@ -45,24 +86,35 @@ export const assemblaFunctions = (o: {
   if (!existsSync(indice)) throw new Error(`${indice}: manca il punto d'ingresso delle Functions`);
 
   const moduli: string[] = [];
+  const motore = o.moduli.some((m) => m.id === MODULO_DRIVE);
+  const fonti = motore ? raccogliFonti(o.moduli) : [];
+
   for (const modulo of o.moduli) {
-    if (!modulo.functions) continue;
-    const da = join(modulo.cartella, "functions");
-    if (!existsSync(da)) {
-      throw new Error(`${modulo.cartella}: il modulo «${modulo.id}» dichiara Functions ma manca la cartella functions/`);
-    }
+    const haFonti = motore && modulo.fontiDrive.length > 0;
+    if (!modulo.functions && !haFonti) continue;
     const a = join(o.uscita, "src", "moduli", modulo.id);
-    mkdirSync(a, { recursive: true });
-    cpSync(da, a, { recursive: true });
+
+    if (modulo.functions) {
+      const da = join(modulo.cartella, "functions");
+      if (!existsSync(da)) {
+        throw new Error(`${modulo.cartella}: il modulo «${modulo.id}» dichiara Functions ma manca la cartella functions/`);
+      }
+      mkdirSync(a, { recursive: true });
+      // la cartella drive/ (le fonti per drive-sync) vale solo se drive-sync è acceso: senza, importerebbe un modulo che non c'è
+      cpSync(da, a, { recursive: true, filter: (src) => motore || !dentroDrive(relative(da, src)) });
+      moduli.push(modulo.id);
+    } else {
+      const da = join(modulo.cartella, "functions", "drive");
+      if (existsSync(da)) cpSync(da, join(a, "drive"), { recursive: true });
+    }
 
     const testDa = join(modulo.cartella, "test", "functions");
-    if (existsSync(testDa)) {
-      const testA = join(o.uscita, "test", "moduli", modulo.id);
-      mkdirSync(testA, { recursive: true });
-      cpSync(testDa, testA, { recursive: true });
-    }
-    moduli.push(modulo.id);
+    if (modulo.functions && existsSync(testDa)) cpSync(testDa, join(o.uscita, "test", "moduli", modulo.id), { recursive: true });
+    const testDrive = join(modulo.cartella, "test", "drive");
+    if (haFonti && existsSync(testDrive)) cpSync(testDrive, join(o.uscita, "test", "moduli", modulo.id, "drive"), { recursive: true });
   }
+
+  if (motore) scriviRegistroFonti(join(o.uscita, "src", "moduli", MODULO_DRIVE), fonti);
 
   if (moduli.length) {
     let testo = readFileSync(indice, "utf8");

@@ -75,8 +75,9 @@ const leggimi = (id: string, nome: string) =>
     `Sezione dell'area: il contenuto sta in app/Sezione.astro e i testi in testi.yaml (nella cartella del modulo;`,
     "l'edizione può cambiarli in edizione/contenuti/area.yaml). Si accende e si spegne da edizione/moduli.yaml.",
     "",
-    "Per aggiungere altro (una scheda del pannello, Functions, regole, collezioni) guarda moduli/prova/ (un modulo di esempio che usa tutti i punti di aggancio) e strumenti/genera/manifesto.ts",
-    "(tutto si dichiara in modulo.yaml).",
+    "Per aggiungere altro (una scheda del pannello, Functions, regole, collezioni, un file da leggere da Drive) guarda",
+    "moduli/prova/ (un modulo di esempio che usa tutti i punti di aggancio) e moduli/drive-sync/LEGGIMI.md:",
+    "tutto si dichiara in modulo.yaml.",
     "",
   ].join("\n");
 

@@ -8,3 +8,8 @@ sezioneArea:
   ordine: 30
   gruppi: [oc]
   etichetta: Turni OC
+functions:
+  indice: index
+fontiDrive:
+  - id: turni
+    file: drive/turni.ts

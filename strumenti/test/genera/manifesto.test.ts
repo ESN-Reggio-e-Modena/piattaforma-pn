@@ -30,7 +30,7 @@ describe("manifesto del modulo", () => {
     expect(m.ruoli).toEqual([]);
     expect(m.interruttori[0]).toEqual({ campo: "prova", etichetta: "Prova", chi: "a tutti" });
     expect(m.linkLive[0].predefinito).toBe("https://example.com");
-    expect(m.fontiDrive[0]).toEqual({ id: "prova", parser: "leggiProva", scrittura: "scriviProva" });
+    expect(m.fontiDrive[0]).toEqual({ id: "prova", file: "drive/prova.ts" });
     expect(m.testi[0]).toEqual({ chiave: "prova-titolo", it: "Prova", en: "Test" });
     expect(m.opzioni).toEqual({ colore: "blu" });
     expect(m.indici).toHaveLength(1);
@@ -66,6 +66,12 @@ describe("manifesto del modulo", () => {
     expect(() => leggiManifesto(modulo(radice))).toThrow(
       "l'id del modulo può contenere solo lettere minuscole, numeri e trattini",
     );
+  });
+
+  it("rifiuta un file di fonte Drive fuori da drive/", () => {
+    const radice = creaRadiceFinta();
+    cambia(radice, "file: drive/prova.ts", "file: index.ts");
+    expect(() => leggiManifesto(modulo(radice))).toThrow("il file della fonte deve stare in drive/");
   });
 
   it("rifiuta un gruppo sconosciuto nella sezione", () => {
