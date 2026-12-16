@@ -84,7 +84,8 @@ const schema = z
       .optional(),
     schedaPannello: schedaPannello.optional(),
     app: z.object({ modulo: testo("il modulo client") }).strict().optional(),
-    functions: z.object({ indice: testo("l'indice delle Functions") }).strict().optional(),
+    // `indice`: il file che esporta le Function del modulo; senza (`functions: {}`) il modulo porta solo librerie
+    functions: z.object({ indice: testo("l'indice delle Functions").optional() }).strict().optional(),
     regole: z.object({ firestore: z.string().optional(), storage: z.string().optional() }).strict().optional(),
     collezioni: lista(testo("la collezione"), "le collezioni"),
     campiProfilo: lista(campoProfilo, "i campi del profilo"),

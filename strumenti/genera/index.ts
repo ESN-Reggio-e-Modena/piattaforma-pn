@@ -34,6 +34,7 @@ const controllaFunctions = (modulo: Manifesto): void => {
   if (!existsSync(cartella)) {
     throw new Error(`${modulo.cartella}: il modulo «${modulo.id}» dichiara Functions ma manca la cartella functions/`);
   }
+  if (!modulo.functions.indice) return;   // solo librerie: nessun file da esportare
   const indice = join(cartella, `${modulo.functions.indice}.ts`);
   if (!existsSync(indice)) {
     throw new Error(`${modulo.cartella}: manca ${modulo.functions.indice}.ts nel modulo «${modulo.id}»`);

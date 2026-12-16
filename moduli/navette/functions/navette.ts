@@ -6,8 +6,8 @@
 //   «Nome» | «Ruolo» | «Sezione» | «CHECK SALITA»      intestazione dell'elenco, poi una persona per riga in ogni colonna
 //   «NAVETTE DI RITORNO», poi righe «01:20 | Navetta 1 | Nome, Nome»   orari dei ritorni, facoltativi (partono a riempimento)
 // Sezione e caselle di salita non si leggono: all'app servono solo chi sale su quale navetta e i responsabili OC a bordo.
-import { chiaveNome, indicePersone, trovaPersona, type Alias, type Persona } from "./nomi.js";
-import { compatto, hhmm, minutiDa } from "./orari.js";
+import { chiaveNome, indicePersone, trovaPersona, type Alias, type Persona } from "../../lib/nomi.js";
+import { compatto, hhmm, minutiDa } from "../../lib/orari.js";
 
 export type Ritorno = { numero: number; ora: string };
 export type Corsa = { numero: number; ora: string; gruppo: string };

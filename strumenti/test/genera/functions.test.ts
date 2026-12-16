@@ -57,6 +57,17 @@ describe("assemblaggio delle Functions", () => {
     expect(readlinkSync(link)).toBe(join(radice, "functions", "node_modules"));
   });
 
+  it("un modulo con solo librerie (functions: {}) copia i file ma non aggiunge export a index.ts", () => {
+    const radice = creaRadiceFinta({ moduli: [] });
+    scriviManifesto(radice, "libri", "id: libri\nnome: Libri\ndescrizione: Solo librerie.\ncategoria: generico\nfunctions: {}\n");
+    mkdirSync(join(radice, "moduli", "libri", "functions"), { recursive: true });
+    writeFileSync(join(radice, "moduli", "libri", "functions", "lib.ts"), "export const x = 1;\n");
+    const modulo = leggiManifesto(join(radice, "moduli", "libri"));
+    assemblaFunctions({ radice, moduli: [modulo], uscita: uscita(radice) });
+    expect(existsSync(join(uscita(radice), "src", "moduli", "libri", "lib.ts"))).toBe(true);
+    expect(readFileSync(join(uscita(radice), "src", "index.ts"), "utf8")).toBe(indice(radice));
+  });
+
   describe("fonti Drive dei moduli", () => {
     const scrivi = (radice: string, rel: string, testo: string) => {
       const file = join(radice, rel);

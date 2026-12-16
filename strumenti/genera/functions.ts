@@ -116,12 +116,12 @@ export const assemblaFunctions = (o: {
 
   if (motore) scriviRegistroFonti(join(o.uscita, "src", "moduli", MODULO_DRIVE), fonti);
 
-  if (moduli.length) {
+  const conIndice = moduli.filter((id) => o.moduli.find((m) => m.id === id)!.functions!.indice);
+  if (conIndice.length) {
     let testo = readFileSync(indice, "utf8");
     if (!testo.endsWith("\n")) testo += "\n";
-    for (const id of moduli) {
-      const modulo = o.moduli.find((m) => m.id === id)!;
-      testo += `export * from "./moduli/${id}/${modulo.functions!.indice}.js";\n`;
+    for (const id of conIndice) {
+      testo += `export * from "./moduli/${id}/${o.moduli.find((m) => m.id === id)!.functions!.indice}.js";\n`;
     }
     writeFileSync(indice, testo);
   }

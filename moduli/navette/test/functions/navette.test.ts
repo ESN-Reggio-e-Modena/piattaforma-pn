@@ -1,7 +1,7 @@
 // Turni navette del sabato: lettura del foglio e abbinamento ai profili. Nomi inventati: nessun dato vero nella repo.
 import { describe, expect, it } from "vitest";
-import { calcolaNavette, eResponsabile, leggiNavette } from "../src/lib/navette.js";
-import { nomiSimili } from "../src/lib/nomi.js";
+import { calcolaNavette, eResponsabile, leggiNavette } from "../../../src/moduli/navette/navette.js";
+import { nomiSimili } from "../../../src/lib/nomi.js";
 
 const v = "";
 const FOGLIO = { nome: "Turni navette", righe: [

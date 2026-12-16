@@ -2,7 +2,7 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../../../lib/admin.js";
 import { motivoBloccoAuto } from "../../../lib/bloccoAuto.js";
-import { calcolaNavette, leggiNavette } from "../../../lib/navette.js";
+import { calcolaNavette, leggiNavette } from "../navette.js";
 import { nomiSimili } from "../../../lib/nomi.js";
 import { leggiFogliExcel } from "../../../lib/roomingExcel.js";
 import { aLotti, persone, type Fonte } from "../../drive-sync/aiuti.js";

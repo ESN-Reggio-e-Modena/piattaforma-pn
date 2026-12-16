@@ -1,7 +1,7 @@
 // Fonte Drive «Alloggi e cene OC/Staff»: la rilegge il motore di drive-sync e scrive alloggi e cene nel profilo dell'OC.
 import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../../../lib/admin.js";
-import { CAMPI_OC, calcolaAlloggiCeneOc, caseSconosciute } from "../../../lib/alloggiCeneOc.js";
+import { CAMPI_OC, calcolaAlloggiCeneOc, caseSconosciute } from "../alloggiCeneOc.js";
 import { motivoBloccoAuto } from "../../../lib/bloccoAuto.js";
 import { nomiSimili } from "../../../lib/nomi.js";
 import { leggiFogliExcel } from "../../../lib/roomingExcel.js";

@@ -11,6 +11,8 @@ sezioneArea:
   classi: [pann-rooming]
 app:
   modulo: app/modulo.ts
+# solo librerie (nessuna Function propria) e la fonte per drive-sync
+functions: {}
 fontiDrive:
   - id: alloggiOc
     file: drive/alloggiOc.ts
