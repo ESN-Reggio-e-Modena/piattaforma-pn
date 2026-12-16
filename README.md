@@ -93,6 +93,7 @@ npm test            # test completi (emulatori Firebase, Java 21)
 npm run build       # sito statico in app/dist
 npm run matrice     # prova i moduli accesi e spenti
 npm run nuova-edizione      # procedura guidata: scrive edizione/ e .firebaserc
+npm run nuovo-modulo       # crea lo scheletro di un modulo (sezione dell'area, testi IT/EN)
 npm run controlla-edizione  # residui di un'altra edizione (valori d'esempio, nomi e link del 2026)
 ```
 

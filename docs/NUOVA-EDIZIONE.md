@@ -65,6 +65,18 @@ In `edizione/moduli.yaml` accendi solo i moduli che servono. I moduli spenti non
 all'area né comandi al pannello. I moduli `esempio-2026` restano spenti salvo che tu voglia
 partire dall'esempio.
 
+Per un modulo tuo, che il modello non ha:
+
+```bash
+npm run nuovo-modulo -- "Mensa sociale"
+```
+
+Crea `moduli/mensa-sociale/` con il manifesto, i testi in italiano e inglese, un componente per la sezione
+dell'area e un `LEGGIMI.md`, e si può accendere subito (`--accendi`) per vederlo con `npm run dev`. La sezione
+parte in fondo all'area; con `--gruppi=oc,fee` la vedono solo quei gruppi, con `--ordine=35` la sposti.
+Una scheda del pannello, Functions, regole e collezioni si aggiungono dopo, nel `modulo.yaml`: guarda
+`moduli/prova/`, che le usa tutte.
+
 Ogni modulo ha il suo `modulo.yaml` e un `LEGGIMI.md` con le istruzioni; `npm run moduli` mostra
 quali sono accesi, spenti o in attesa di dipendenze.
 
