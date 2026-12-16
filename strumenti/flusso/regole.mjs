@@ -33,7 +33,7 @@ const VIETATI = [
   [/^functions\/lib\//, "sono i file generati dalla build delle Functions: si ricreano da soli"],
   [/^(badge|private)\//, "contiene dati personali dei partecipanti: non va mai in repo"],
   [/^public\/b\//, "contiene dati personali dei partecipanti: non va mai in repo"],
-  [/(^|\/)\.env(\..+)?$/, "un file .env può contenere segreti"],
+  [/(^|\/)\.env(\..+)?$/, "un file .env può contenere segreti (solo .env.example alla radice, senza valori, si può salvare)"],
   [/\.(xlsx|xls|xlsm|csv)$/i, "un foglio Excel o CSV può contenere dati personali dei partecipanti"],
   [/\.(pem|p12|pfx|key)$/i, "sembra una chiave privata"],
   [/(chiave|service-?account|credentials|secret)[^/]*\.json$/i, "sembra un file di chiavi o credenziali"],
@@ -46,17 +46,19 @@ export const MAX_BYTE = 8 * 1024 * 1024;
 /** `null` se il file può essere salvato, altrimenti il motivo (in italiano). */
 export const motivoFileVietato = (percorso) => {
   const p = percorso.replace(/\\/g, "/");
+  if (p === ".env.example") return null;   // l'unico .env ammesso: solo alla radice, e il suo contenuto è controllato qui sotto
   for (const [re, motivo] of VIETATI) if (re.test(p)) return motivo;
   return null;
 };
 
-const ESTENSIONI_TESTO = /\.(m?[jt]s|json|md|ya?ml|html?|astro|css|txt|sh|bat)$/i;
+const ESTENSIONI_TESTO = /(\.(m?[jt]s|json|md|ya?ml|html?|astro|css|txt|sh|bat)|^\.env\.example)$/i;
 const SEGRETI = [
   [/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/, "una chiave privata"],
   [/"private_key"\s*:\s*"/, "le credenziali di un account di servizio"],
   [/\bghp_[A-Za-z0-9]{36}\b/, "un token di GitHub"],
   [/\bxox[bpa]-[A-Za-z0-9-]{10,}/, "un token di Slack"],
   [/\bAKIA[0-9A-Z]{16}\b/, "una chiave di Amazon"],
+  [/\bAIza[0-9A-Za-z_-]{35}\b/, "una chiave di Google"],
 ];
 
 /** `null` se il contenuto di un file di testo è a posto, altrimenti cosa sembra contenere. */
