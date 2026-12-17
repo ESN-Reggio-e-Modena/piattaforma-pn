@@ -32,3 +32,6 @@ app/public/assets/
 app/public/font/
 # rapporti di copertura dei test (npm test -- --coverage)
 coverage/
+
+# bozze di lavoro degli agenti (specifiche e piani, con percorsi del computer di chi le scrive)
+docs/superpowers/
