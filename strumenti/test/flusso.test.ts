@@ -26,6 +26,14 @@ describe("file che non vanno mai salvati", () => {
       expect(motivoFileVietato(p), p).toBeNull();
     }
   });
+  it(".env.example (solo nomi di variabili, nessun valore segreto) è ammesso; ogni altro .env resta vietato", () => {
+    expect(motivoFileVietato(".env.example")).toBeNull();
+    for (const p of [".env", ".env.production", ".env.example.local", "functions/.env.pn-2027-prod", "functions/.env.example", "app/.env.example"]) expect(motivoFileVietato(p), p).toBeTruthy();
+  });
+  it(".env.example è controllato anche nel contenuto: una chiave Google al suo interno ferma il salvataggio", () => {
+    expect(motivoContenutoVietato(".env.example", "PUBLIC_FIREBASE_API_KEY=" + "AIza" + "x".repeat(35))).toMatch(/chiave/);
+    expect(motivoContenutoVietato(".env.example", "PUBLIC_AMBIENTE=locale\n")).toBeNull();
+  });
   it("capisce anche i percorsi di Windows", () => {
     expect(motivoFileVietato("badge\\x\\fronte.webp")).toBeTruthy();
   });

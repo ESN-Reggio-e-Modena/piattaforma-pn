@@ -2,7 +2,7 @@
 // Hero del sito pubblico: nome, città e date vengono dall'edizione.
 import { t } from "../../lib/contenuti";
 import { EDIZIONE } from "../../lib/edizione";
-import { formattaPeriodo } from "../../lib/date";
+import { formattaPeriodo } from "../../lib/periodo";
 
 const dataCal = (iso: string, aggiungiGiorni = 0) => {
   const d = new Date(iso + "T12:00:00Z");

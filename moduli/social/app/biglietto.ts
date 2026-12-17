@@ -7,6 +7,8 @@ export const scriviNomeBiglietto = (nome: string) => {
 const scriviNome = (el: HTMLElement, nome: string) => {
   el.textContent = nome;
   el.style.fontSize = "";
+  const biglietto = el.closest<HTMLElement>(".biglietto");
+  if (biglietto?.getAttribute("role") === "button") aggiornaEtichetta(biglietto); // il nome arriva dopo che il biglietto è diventato un pulsante
   // la sezione può essere nascosta (larghezza 0): si misura appena si vede
   const adatta = () => {
     const larg = el.parentElement?.clientWidth ?? 0, max = larg * 0.42;   // il nome sta a sinistra, prima dei cherubini
@@ -22,9 +24,16 @@ const scriviNome = (el: HTMLElement, nome: string) => {
 export const avviaBigliettoGrande = () => {
   document.querySelectorAll<HTMLElement>(".biglietto").forEach(apriAlTocco);
 };
+/** Nome accessibile del biglietto: contiene il testo dell'immagine e il nome scritto sopra (WCAG 2.5.3) e dice che si apre a schermo intero. */
+export const etichettaBiglietto = (alt: string, nome = ""): string => {
+  const contenuto = [alt.trim(), nome.trim()].filter(Boolean).join(", ");
+  return contenuto ? `${contenuto}: apri a schermo intero · open full screen` : "Apri il biglietto a schermo intero · Open the ticket full screen";
+};
+const aggiornaEtichetta = (b: HTMLElement) =>
+  b.setAttribute("aria-label", etichettaBiglietto(b.querySelector("img")?.getAttribute("alt") ?? "", b.querySelector(".biglietto-nome")?.textContent ?? ""));
 const apriAlTocco = (b: HTMLElement) => {
   b.tabIndex = 0; b.setAttribute("role", "button");
-  b.setAttribute("aria-label", "Apri il biglietto a schermo intero · Open the ticket full screen");
+  aggiornaEtichetta(b);
   let sopra: HTMLElement | null = null;
   const chiudi = () => { sopra?.remove(); sopra = null; document.removeEventListener("keydown", tasto); };
   const tasto = (e: KeyboardEvent) => { if (e.key === "Escape") chiudi(); };

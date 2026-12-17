@@ -69,10 +69,10 @@
 .ar-top { display: flex; justify-content: center; margin-bottom: 14px; }
 .ar-utente { display: grid; gap: 2px; margin-bottom: clamp(24px, 4vw, 40px); }
 .ar-k { font-family: var(--display); font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1; color: var(--rosso); }
-.ar-nome { color: var(--blu); font-size: clamp(2.8rem, 8vw, 4.6rem); line-height: 1; }
+.ar-nome { color: var(--blu); font-size: clamp(2.8rem, 8vw, 4.6rem); line-height: 1; overflow-wrap: anywhere; }   /* un nome lungo va a capo invece di uscire dallo schermo */
 .ar-mail { font-weight: 600; opacity: 0.8; }
 .ar-sez { max-width: 1120px; margin: 0 auto clamp(44px, 6vw, 64px); display: grid; gap: 18px; }
-.ar-sez > h2 { color: var(--rosso); font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; }
+.ar-sez > h2 { color: var(--rosso); font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; overflow-wrap: anywhere; }
 .ar-griglia { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 .ar-griglia > .ar-card { flex: 1 1 260px; max-width: 330px; }
 .ar-card { background: var(--carta); border-radius: 16px; padding: 22px 20px 24px; display: grid; gap: 10px; justify-items: center; align-content: start; box-shadow: 0 12px 26px rgba(70, 45, 20, 0.12); border-top: 5px solid var(--blu); }
@@ -276,7 +276,7 @@
 /* colore della tipologia: cornici di sezioni e card, titoli di sezione */
 #riservata.t-rosso { --tema: var(--rosso); --tema-titolo: var(--rosso); }
 #riservata.t-blu { --tema: var(--blu); --tema-titolo: var(--blu); }
-#riservata.t-giallo { --tema: #F2BE00; --tema-titolo: #E9B300; }
+#riservata.t-giallo { --tema: #F2BE00; --tema-titolo: #8C6B00; }   /* giallo scuro: contrasto 4,5:1 su bianco, crema e riquadro degli avvisi; il giallo precedente, più chiaro, faceva 1,9:1 */
 #riservata[class*="t-"] .ar-sez.pann, #riservata[class*="t-"] .ar-sez.pann-rosso, #riservata[class*="t-"] .ar-sez.pann-giallo { border-top-color: var(--tema); }
 #riservata[class*="t-"] .ar-card, #riservata[class*="t-"] .pann-rosso .ar-card, #riservata[class*="t-"] .pann-giallo .ar-card { border-top-color: var(--tema); }
 #riservata[class*="t-"] .ar-sez > h2 { color: var(--tema-titolo); }
@@ -289,7 +289,7 @@
 #fin-contatto[style*="--btn"] .ar-btn { background: var(--btn); color: var(--btn-testo); }   /* la scheda del contatto sta fuori da #riservata: pulsanti nel colore dell'area */
 #fin-contatto[style*="--btn"] .ar-btn:hover { background: var(--btn-hover); }
 /* FEE Feste: profilo giallo */
-.ar-profilo.c-giallo { --ang: var(--blu); --txt: #E9B300; }
+.ar-profilo.c-giallo { --ang: var(--blu); --txt: #8C6B00; }
 .ar-profilo.c-giallo .ar-nome, .ar-profilo.c-giallo .ar-sez-esn { text-shadow: 0 1px 0 rgba(150, 105, 0, 0.35); }
 .ar-cat.giallo { background: var(--giallo); color: var(--blu); }
 .ar-sez.pann-giallo { border-top-color: var(--giallo); }
@@ -713,7 +713,8 @@ html.flappy-aperto { overflow: hidden; }
 .ar-menu-lista[hidden] { display: none; }
 .ar-menu-lista a { display: block; text-align: left; padding: 10px 14px; border-radius: 10px; color: var(--blu); font-weight: 700; text-decoration: none; font-size: 0.98rem; }
 .ar-menu-lista a:hover, .ar-menu-lista a:focus-visible { background: rgba(46, 49, 146, 0.09); color: var(--rosso); outline: none; }
-@media (max-width: 600px) { .ar-menu-testo { display: none; } .ar-menu-btn { padding: 8px 11px; } }
+/* il testo si nasconde solo alla vista: il pulsante tiene il suo nome per gli screen reader */
+@media (max-width: 600px) { .ar-menu-testo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .ar-menu-btn { padding: 8px 11px; } }
 /* la sezione scelta non finisce sotto la testata fissa */
 #riservata section.ar-sez { scroll-margin-top: 84px; }
 /* «Cambia password»: pulsante come gli altri, del colore della sezione */
@@ -880,7 +881,7 @@ html.flappy-aperto { overflow: hidden; }
 .tema-figura { display: block; width: 100%; max-width: 560px; height: auto; margin: 6px auto 0; border-radius: 12px; }
 /* Scritte in grassetto nel colore dell'area (rosso, blu o giallo scuro, per leggerlo bene sul chiaro); non nei pulsanti e nei riquadri già colorati */
 #riservata[class*="t-"] { --tema-grassetto: var(--tema-titolo); }
-#riservata.t-giallo { --tema-grassetto: #B88A00; }
+#riservata.t-giallo { --tema-grassetto: #8C6B00; }
 #riservata[class*="t-"] #contenuto :is(b, strong):not(:is(button, .ar-btn, .ar-cat, .flappy-avviso, .notifica-anteprima, .badge-box, table thead) *) { color: var(--tema-grassetto); }
 /* Box del tema della festa nel colore dell'area (non sempre rosso) */
 #riservata .tema-festa { border-top-color: var(--tema, var(--rosso)); }
@@ -995,7 +996,7 @@ html.flappy-aperto { overflow: hidden; }
 /* Colori dell'area (blu Partecipanti, rosso OC e Staff, giallo Fee Feste): evidenziazioni, cornici dei contatti e scritte */
 #riservata.t-blu { --evid: var(--blu); }
 #riservata.t-rosso { --evid: var(--rosso); }
-#riservata.t-giallo { --evid: #B07F00; }   /* il giallo dell'area, un po' più scuro perché si legga sul riquadro chiaro */
+#riservata.t-giallo { --evid: #7F6100; }   /* giallo scuro: 4,5:1 o più sul riquadro chiaro (il precedente #B07F00 faceva 3,3:1) */
 #riservata .contatto .avatar::after, #riservata .contatto-scheda .avatar::after, #fin-contatto .contatto-scheda .avatar::after { content: ""; position: absolute; inset: 0; background: var(--tema, #A32100); -webkit-mask: url(/assets/anello.svg) center / 100% 100% no-repeat; mask: url(/assets/anello.svg) center / 100% 100% no-repeat; transition: transform 0.6s ease; pointer-events: none; }
 #riservata .contatto .avatar .anello, #riservata .contatto-scheda .avatar .anello, #fin-contatto .contatto-scheda .avatar .anello { visibility: hidden; }
 #riservata .contatto:hover .avatar::after, #riservata .contatto:focus-visible .avatar::after { transform: rotate(25deg); }
@@ -1046,7 +1047,7 @@ html[data-lang="en"] .evidenzia::before, html[data-lang="en"] .rooming-disclaime
 /* Guide (area e accesso): testo centrato; parole importanti in grassetto nel colore dell'area (blu partecipante e accesso, rosso OC, giallo scuro Fee) */
 #guida { --evid: var(--blu, #2E3192); }
 #guida.t-rosso { --evid: var(--rosso, #A32100); }
-#guida.t-giallo { --evid: #E9B300; }   /* stesso giallo dei titoli dell'area (--tema-titolo) */
+#guida.t-giallo { --evid: #8C6B00; }   /* stesso giallo dei titoli dell'area (--tema-titolo) */
 .app-guida .guida p { text-align: center; }
 .app-guida .guida p b { font-weight: 800; color: var(--evid, var(--blu, #2E3192)); }
 

@@ -63,6 +63,9 @@ testi:
   errore-rete:
     it: "Connessione assente o lenta: riprova tra poco."
     en: "No or slow connection: try again shortly."
+  errore-consenso:
+    it: "Non siamo riusciti a registrare il tuo consenso. Se succede di nuovo scrivi a organizzazione@example.org."
+    en: "We could not save your consent. If it happens again write to organizzazione@example.org."
   consenso-intro:
     it: "<b>Primo accesso</b><br>Prima di entrare leggi e accetta l'informativa privacy"
     en: "<b>First login</b><br>Before entering, read and accept the privacy notice"

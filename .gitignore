@@ -17,6 +17,7 @@ firebase-debug.*.log
 # Segreti
 .env
 .env.*
+!/.env.example
 *-chiave*.json
 
 # Dati personali dei partecipanti (mai nella repo)
@@ -29,3 +30,5 @@ firebase-debug.*.log
 firebase/test/node_modules/
 app/public/assets/
 app/public/font/
+# rapporti di copertura dei test (npm test -- --coverage)
+coverage/

@@ -7,7 +7,7 @@ import Contenuto from "../components/area/Contenuto.astro";
 import T from "../components/comuni/Testo.astro";
 import { carica, t, ta, versioneInformativa } from "../lib/contenuti";
 import type { Programma } from "../schemi";
-import { formattaPeriodo } from "../lib/date";
+import { formattaPeriodo } from "../lib/periodo";
 import "../styles/area.css";
 
 const { testi } = carica<{ testi: Record<string, { it: string; en: string }> }>("accesso.yaml");

@@ -32,6 +32,8 @@ npm run dev                      # sito + emulatori Firebase (dati finti; l'indi
 Con `npm run dev` acceso, in un altro terminale puoi creare gli account di prova con
 `npx tsx strumenti/semina-emulatore.ts`.
 
+Se lavori con un agente (Claude Code, Codex…) o riprendi il progetto dopo mesi: [AGENTS.md](AGENTS.md) ha i comandi, la mappa dei moduli e le procedure per aggiungere un modulo e un test; [docs/audit.md](docs/audit.md) dice cosa è verificato e cosa resta aperto.
+
 ## Dove si cambia cosa
 
 | Voglio cambiare… | File o cartella |

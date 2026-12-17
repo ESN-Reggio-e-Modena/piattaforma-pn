@@ -54,3 +54,44 @@ describe("design ESN", () => {
       expect(css, regola).toContain(regola);
   });
 });
+
+// Difetti trovati da `npm run a11y` (axe-core): restano corretti.
+describe("accessibilità dell'area (regole di axe-core)", () => {
+  const css = readFileSync(new URL("app/src/styles/area.css", radice), "utf8");
+
+  it("il giallo dei titoli dell'area gialla ha contrasto almeno 4,5:1 su bianco, crema e riquadro degli avvisi", () => {
+    const giallo = /#riservata\.t-giallo \{[^}]*--tema-titolo: (#[0-9A-Fa-f]{6})/.exec(css)?.[1];
+    expect(giallo, "manca --tema-titolo nel tema giallo").toBeDefined();
+    for (const fondo of ["#FFFFFF", tema.crema, "#FEF7E2"]) expect(contrasto(giallo!, fondo), fondo).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("il giallo del grassetto dell'area gialla ha contrasto almeno 4,5:1 su bianco, crema e riquadro degli avvisi", () => {
+    const giallo = /#riservata\.t-giallo \{[^}]*--tema-grassetto: (#[0-9A-Fa-f]{6})/.exec(css)?.[1];
+    expect(giallo, "manca --tema-grassetto nel tema giallo").toBeDefined();
+    for (const fondo of ["#FFFFFF", tema.crema, "#FEF7E2"]) expect(contrasto(giallo!, fondo), fondo).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("il giallo delle evidenziazioni (--evid) ha contrasto almeno 4,5:1 sul riquadro .evidenzia (giallo al 12 %) su bianco, crema e fondo degli avvisi", () => {
+    const evid = /#riservata\.t-giallo \{ --evid: (#[0-9A-Fa-f]{6})/.exec(css)?.[1];
+    expect(evid, "manca --evid nel tema giallo").toBeDefined();
+    const base = /#riservata\.t-giallo \{ --tema: (#[0-9A-Fa-f]{6});/.exec(css)?.[1];
+    expect(base, "manca --tema nel tema giallo").toBeDefined();
+    // il riquadro è color-mix(--tema 12 %, trasparente): sul fondo diventa 12 % di --tema + 88 % di fondo
+    const sopra = (fondo: string) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(base!.slice(i, i + 2), 16) * 0.12 + parseInt(fondo.slice(i, i + 2), 16) * 0.88).toString(16).padStart(2, "0")).join("");
+    for (const fondo of ["#FFFFFF", tema.crema, "#FEF7E2"]) expect(contrasto(evid!, sopra(fondo)), fondo).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("i titoli grandi dell'area (nome e titoli di sezione) vanno a capo anche in mezzo a una parola lunga, invece di uscire dalla finestra a 360 px", () => {
+    expect(css).toMatch(/\.ar-nome \{[^}]*overflow-wrap: anywhere/);
+    expect(css).toMatch(/\.ar-sez > h2 \{[^}]*overflow-wrap: anywhere/);
+  });
+
+  it("nell'area non resta il giallo chiaro #E9B300 usato come colore del testo (1,9:1 su bianco)", () => {
+    expect(css).not.toMatch(/#E9B300/i);
+  });
+
+  it("il pulsante del menu dell'area non perde il nome sotto i 600 px (testo nascosto solo alla vista)", () => {
+    expect(css).not.toMatch(/\.ar-menu-testo \{ display: none; \}/);
+    expect(css).toMatch(/@media \(max-width: 600px\) \{ \.ar-menu-testo \{ position: absolute;/);
+  });
+});
