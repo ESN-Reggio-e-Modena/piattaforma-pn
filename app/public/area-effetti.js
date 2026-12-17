@@ -43,30 +43,6 @@
     guida.addEventListener("click", function (e) { if (e.target === guida) chiudiGuida(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !guida.hidden) chiudiGuida(); });
   })();
-  // canarino che arriva in volo e si posa: anima .volo-in lungo un arco e poi lo sostituisce con .posato
-  window.atterraggio = function (scena, ritardo) {
-    if (!scena) return;
-    var volo = scena.querySelector(".volo-in"), posato = scena.querySelector(".posato");
-    if (!volo || !posato) return;
-    var ridotto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (ridotto || !volo.animate) { posato.classList.add("fermo"); return; }
-    posato.classList.remove("fermo"); posato.style.opacity = 0;
-    var P = [[-560, -70], [-390, -170], [-140, -120], [0, 0]], N = 90, F = [], ARR = 0.88;
-    function bez(t, k) { var u = 1 - t; return u*u*u*P[0][k] + 3*u*u*t*P[1][k] + 3*u*t*t*P[2][k] + t*t*t*P[3][k]; }
-    for (var i = 0; i <= N; i++) {
-      var t = i / N, tt = Math.min(1, t / ARR), s = 1 - Math.pow(1 - tt, 2.2);
-      var x = bez(s, 0), y = bez(s, 1), s2 = Math.min(1, s + 0.01), dx = bez(s2, 0) - x, dy = bez(s2, 1) - y;
-      var ang = (dx === 0 && dy === 0) ? 0 : Math.atan2(dy, dx) * 180 / Math.PI * 0.35;
-      var e = tt < 0.7 ? 0 : (tt - 0.7) / 0.3; e = e * e * (3 - 2 * e); ang = ang * (1 - e);
-      var bob = Math.sin(tt * 2 * Math.PI * 5) * 6 * (1 - tt);
-      var op = t < 0.04 ? t / 0.04 : t < 0.9 ? 1 : Math.max(0, 1 - (t - 0.9) / 0.1);
-      F.push({ offset: t, opacity: op, transform: "translate(" + x.toFixed(1) + "px," + (y + bob).toFixed(1) + "px) rotate(" + ang.toFixed(1) + "deg)" });
-    }
-    var D = ritardo || 500, T = 2100;
-    volo.animate(F, { duration: T, delay: D, easing: "linear", fill: "both" });
-    posato.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T * 0.14, delay: D + T * 0.86, easing: "ease-in-out", fill: "forwards" })
-      .finished.then(function () { posato.style.opacity = ""; posato.classList.add("fermo"); });
-  };
   // ricerca nelle sigle (attivata quando l'area è caricata)
   window.attivaSigle = function (C) {
     var inp = C.querySelector("#sigle-cerca"); if (!inp) return;

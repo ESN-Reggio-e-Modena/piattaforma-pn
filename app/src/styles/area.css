@@ -6,14 +6,11 @@
 .card-login h1 { color: var(--rosso); font-size: clamp(2.4rem, 6vw, 3.2rem); line-height: 1; }
 .card-login img.cuore { width: 86px; margin: 0 auto; }
 .card-login form { display: grid; gap: 12px; min-width: 0; }
-#email-mostra { overflow-wrap: anywhere; }
+
 .card-login input, .card-login button { width: 100%; min-width: 0; box-sizing: border-box; }
 .card-login .link-secondario { width: auto; justify-self: center; }
 .card-login input { font: inherit; font-size: 1.05rem; padding: 13px 16px; border-radius: 12px; border: 1.5px solid rgba(46, 49, 146, 0.3); background: #fff; color: var(--inchiostro); text-align: center; }
 .card-login input:focus { outline: 3px solid var(--giallo); border-color: var(--blu); }
-.card-login input.codice { font-size: clamp(1.4rem, 6vw, 1.8rem); letter-spacing: 0.35em; text-indent: 0.35em; font-weight: 700; color: var(--blu); caret-color: var(--blu); }
-.card-login input.codice::placeholder { color: rgba(46, 49, 146, 0.28); transition: color 0.15s; }
-.card-login input.codice:focus::placeholder { color: transparent; }
 .card-login button[type=submit], .ar-btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 13px 22px; background: var(--blu); color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s, translate 0.2s; }
 .card-login button[type=submit]:hover, .ar-btn:hover { background: var(--rosso); translate: 0 -2px; }
 .card-login button[disabled] { cursor: wait; background: var(--blu); position: relative; color: transparent; }
@@ -31,30 +28,15 @@
 .consenso:has(input:checked) { border-color: var(--blu); background: #F4F4FD; }
 .consenso:has(#c-privacy:not(:checked)) b { color: var(--rosso); }
 #c-invia.spento { background: var(--blu); opacity: 0.4; cursor: not-allowed; }
-/* informativa da scorrere prima dei consensi */
-.informativa-titolo { font-size: 1.05rem; color: var(--blu); margin: 0; text-align: left; }
-.informativa { max-height: min(46vh, 340px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; text-align: left; background: #fff; border: 1.5px solid rgba(46, 49, 146, 0.3); border-radius: 14px; padding: 14px 16px; font-size: 0.86rem; line-height: 1.5; overflow-wrap: anywhere; }
-.informativa:focus-visible { outline: 3px solid var(--giallo); border-color: var(--blu); }
-.informativa.segnaposto { border: 3px dashed var(--rosso); background: #FBE6E1; color: var(--rosso); font-size: 1rem; }
 .suggerimento-scorri { margin: -4px 0 0; font-size: 0.88rem; font-weight: 700; color: var(--rosso); }
 .suggerimento-scorri::before { content: "↓ "; }
 #f-consenso:not(.letta) .consenso { opacity: 0.5; cursor: not-allowed; }
 #f-consenso:not(.letta) .consenso input { cursor: not-allowed; }
 .btn-cambia-pin { display: inline-flex; align-items: center; gap: 6px; justify-self: center; margin-top: 2px; font-size: 0.9rem; }
 .btn-cambia-pin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.box-pin { background: #fffdf8; border-radius: 22px; padding: 28px 24px 24px; width: min(400px, 100%); display: grid; gap: 8px; text-align: left; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
-.box-pin h3 { margin: 0 0 6px; font-family: var(--display); color: var(--blu); font-size: 1.7rem; text-align: center; }
-.box-pin label { font-weight: 700; font-size: 0.92rem; margin-top: 4px; }
-.box-pin .codice { width: 100%; box-sizing: border-box; font: inherit; font-size: clamp(1.4rem, 6vw, 1.7rem); padding: 11px 16px; border-radius: 12px; border: 1.5px solid rgba(46, 49, 146, 0.3); background: #fff; text-align: center; letter-spacing: 0.35em; text-indent: 0.35em; font-weight: 700; color: var(--blu); }
-.box-pin .codice:focus { outline: 3px solid var(--giallo); border-color: var(--blu); }
-.box-pin .codice::placeholder { color: rgba(46, 49, 146, 0.28); }
-.box-pin .btn-salva { margin-top: 10px; border: 0; border-radius: 999px; padding: 14px; background: var(--blu); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-.box-pin .btn-salva:disabled { opacity: 0.6; }
-.pin-aiuto { font-size: 0.85rem; margin: -4px 0 4px; opacity: 0.8; }
-#f-nuovo .codice + .codice { margin-top: 10px; }
+
 .card-login .intro { font-size: 1.05rem; line-height: 1.5; color: var(--inchiostro); }
-.blu-forte { color: var(--blu); font-weight: 700; }
-.rosso-forte { color: var(--rosso); font-weight: 700; }
+
 .area:has(#login:not([hidden])) { padding-top: clamp(96px, 9vw, 112px); }
 .area:has(#login:not([hidden])) { display: flex; flex-direction: column; padding-bottom: 0; }
 .area:has(#login:not([hidden])) > .wrap { flex: 1; display: flex; flex-direction: column; }
@@ -66,9 +48,9 @@
 .banner-login .bl-nome { margin: 0; font-family: var(--display); font-size: clamp(2rem, 5vw, 2.9rem); line-height: 0.95; text-transform: uppercase; color: var(--blu); text-wrap: balance; }
 .banner-login .bl-dove { margin: 0; font-weight: 700; letter-spacing: 0.04em; }
 .banner-login .bl-data { display: inline-block; margin: 4px 0 0; padding: 6px 16px; background: var(--blu); color: #fff; border-radius: 999px; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em; }
-.ar-top { display: flex; justify-content: center; margin-bottom: 14px; }
+
 .ar-utente { display: grid; gap: 2px; margin-bottom: clamp(24px, 4vw, 40px); }
-.ar-k { font-family: var(--display); font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1; color: var(--rosso); }
+
 .ar-nome { color: var(--blu); font-size: clamp(2.8rem, 8vw, 4.6rem); line-height: 1; overflow-wrap: anywhere; }   /* un nome lungo va a capo invece di uscire dallo schermo */
 .ar-mail { font-weight: 600; opacity: 0.8; }
 .ar-sez { max-width: 1120px; margin: 0 auto clamp(44px, 6vw, 64px); display: grid; gap: 18px; }
@@ -77,31 +59,16 @@
 .ar-griglia > .ar-card { flex: 1 1 260px; max-width: 330px; }
 .ar-card { background: var(--carta); border-radius: 16px; padding: 22px 20px 24px; display: grid; gap: 10px; justify-items: center; align-content: start; box-shadow: 0 12px 26px rgba(70, 45, 20, 0.12); border-top: 5px solid var(--blu); }
 .ar-card h3 { color: var(--blu); font-size: clamp(1.6rem, 3vw, 1.9rem); line-height: 1.05; }
-.ar-ico { width: 64px; height: 64px; border-radius: 50%; background: var(--giallo); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(70, 45, 20, 0.18); }
-.ar-ico svg { width: 60%; height: 60%; fill: none; stroke: var(--blu); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.ar-ico-xl { width: 96px; height: 96px; flex: none; }
-.ar-big { display: flex; align-items: center; gap: 22px; text-align: left; background: var(--blu); color: #fff; text-decoration: none; border-radius: 18px; padding: 22px 26px; max-width: 680px; margin: 0 auto; box-shadow: 0 16px 32px rgba(70, 45, 20, 0.2); transition: translate 0.25s, background 0.25s; }
-.ar-big:hover { translate: 0 -2px; background: var(--rosso); }
-.ar-big-t { display: grid; gap: 4px; } .ar-big-t b { color: var(--giallo); font-size: 1.25rem; }
-@media (max-width: 560px) { .ar-big { flex-direction: column; text-align: center; } }
-.ar-store { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.ar-btn-scuro { background: #161616; } .ar-btn svg { width: 18px; height: 18px; fill: currentColor; }
-.ar-btn.off { background: #bbb; cursor: default; translate: none; }
-.spotify { width: 100%; max-width: 680px; margin: 0 auto; border: 0; border-radius: 14px; height: 352px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18); background: #121212; }
-/* testo scuro sul verde Spotify: il bianco su #1DB954 non arriva a 4,5:1 (WCAG 1.4.3) */
-.ar-spotify-link { justify-self: center; background: #1DB954; color: #191414; }
-.ar-spotify-link:hover { background: #1ED760; }
+
+ .ar-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
 .ar-img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
 /* icone delle card: una per colore (blu, rosso, giallo), si mostra solo quella del tema attivo */
 .ar-img.ic { display: none; }
 #riservata.t-blu .ar-img.ic-blu, #riservata.t-rosso .ar-img.ic-rosso, #riservata.t-giallo .ar-img.ic-giallo { display: block; }
 .ar-card { padding: 14px 14px 20px; }
-.ar-card-xl { max-width: 420px !important; }
+
 .ar-griglia > .ar-card { flex: 1 1 230px; max-width: 280px; }
-.playlist { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: center; max-width: 900px; margin: 0 auto; width: 100%; }
-.playlist .spotify { height: 300px; max-width: none; }
-.playlist .ar-spotify-link { grid-column: 1 / -1; }
-@media (max-width: 700px) { .playlist { grid-template-columns: 1fr; justify-items: center; } .playlist-img { max-width: 300px; } }
 
 /* ---- busta animata ---- */
 .busta { position: relative; display: block; width: min(460px, 88vw); margin: 0 auto; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -131,7 +98,7 @@
 .busta.aperta .bs-sigillo { transition: transform 0.35s ease 0s, opacity 0.35s ease 0s; }
 .busta.aperta .busta-scena { transition: margin-top 0.5s ease 0s; }
 @keyframes busta-dondola { 0%, 100% { rotate: 0deg; } 25% { rotate: -2deg; } 75% { rotate: 2deg; } }
-.busta-txt { display: grid; gap: 2px; margin-top: 14px; } .busta-txt b { font-size: 1.15rem; color: var(--blu); }
+
 .busta:focus-visible { outline: 3px solid var(--giallo); outline-offset: 6px; border-radius: 12px; }
 
 /* ---- finestre (lettera e badge) ---- */
@@ -178,10 +145,8 @@
 .ar-griglia > .ar-card { max-width: none !important; width: 250px; }
 .ar-card { display: flex !important; flex-direction: column; align-items: center; box-sizing: border-box; }
 .ar-card > p { min-height: 4.5em; margin: 4px 0; }
-.ar-card > .ar-btn, .ar-card > .ar-store { margin-top: auto; }
-.ar-store { flex-wrap: nowrap !important; gap: 6px !important; }
-.ar-store .ar-btn { padding: 10px 11px; font-size: 0.8rem; gap: 5px; white-space: nowrap; }
-.ar-store .ar-btn svg { width: 15px; height: 15px; }
+.ar-card > .ar-btn { margin-top: auto; }
+
 .ar-card > .ar-btn { padding: 12px 18px; min-height: 44px; }
 @media (max-width: 560px) { .ar-griglia { grid-template-columns: repeat(auto-fit, minmax(0, 300px)); } .ar-griglia > .ar-card { width: 100%; } }
 .btn-torna { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-left: auto; background: var(--blu); color: #fff; text-decoration: none; border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700; transition: background 0.2s; }
@@ -198,7 +163,7 @@
 .ar-sez.pann-rosso { border-top-color: var(--rosso); }
 .pann-rosso .ar-card { border-top-color: var(--rosso); }
 .pann-rosso .ar-btn { background: var(--rosso); } .pann-rosso .ar-btn:hover { background: var(--blu); }
-/* profilo con angeli e torre */
+/* profilo con angeli */
 .ar-profilo { --ang: var(--blu); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; max-width: 1120px; margin: 0 auto clamp(30px, 5vw, 56px); min-height: 360px; }
 .ar-profilo.c-rosso { --ang: #C32A1B; --txt: var(--rosso); } .ar-profilo { --txt: var(--blu); }
 .ar-profilo .ar-nome, .ar-profilo .ar-sez-esn { color: var(--txt); }
@@ -226,12 +191,7 @@
 .a1 .w1, .a2 .w1, .a2 .w2 { animation-duration: 1.4s !important; animation-timing-function: cubic-bezier(.37, 0, .63, 1) !important; }
 .ar-sez.pann { max-width: 640px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
 .ar-griglia { grid-template-columns: repeat(auto-fit, 250px) !important; }
-.ar-coppia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 760px; margin: 0 auto clamp(44px, 6vw, 64px); align-items: stretch; }
-.ar-coppia > .ar-sez.pann { margin: 0; max-width: none; width: 100%; }
-@media (max-width: 760px) { .ar-coppia { grid-template-columns: 1fr; max-width: 640px; } }
-.ar-mappa { position: relative; overflow: hidden; background: #e8e4dc; }
-.ar-mappa iframe { position: absolute; left: 0; top: -46px; width: 100%; height: calc(100% + 46px); border: 0; }
-.playlist { grid-template-columns: minmax(0, 220px) minmax(0, 1fr) !important; }
+
 .ar-utente { background: #fff; border-radius: 26px; padding: clamp(22px, 4vw, 34px) clamp(22px, 4vw, 44px); box-shadow: 0 18px 40px rgba(70, 45, 20, 0.16); }
 .ar-profilo { gap: clamp(10px, 3vw, 30px) !important; }
 .busta { width: min(580px, 92vw) !important; }
@@ -241,12 +201,7 @@
 .lettera-aperta .faccia.r { background: #FAF8F5 !important; }
 .angelo .parte i { will-change: transform; }
 /* v4 */
-.ar-coppia { grid-template-columns: minmax(310px, 0.75fr) minmax(0, 1.25fr) !important; max-width: 1000px !important; }
-@media (max-width: 860px) { .ar-coppia { grid-template-columns: 1fr !important; max-width: 640px !important; } }
-.ar-sez-mappa { display: flex !important; flex-direction: column; align-items: center; gap: 16px; }
-.ar-mappa-grande { width: 100%; flex: 1; min-height: 460px; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 22px rgba(70, 45, 20, 0.15); background: #e8e4dc; }
-.ar-mappa-grande iframe { display: block; width: 100%; height: 100%; min-height: 460px; border: 0; }
-.ar-mappa-nota { font-size: 0.9rem; margin: 0; }
+
 .ar-cat { box-shadow: none !important; font-family: var(--display) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.05em !important; font-size: clamp(1.3rem, 3.4vw, 1.6rem) !important; padding: 12px 28px !important; margin: 0 !important; }
 .ar-utente { display: grid !important; gap: 14px !important; justify-items: center; }
 .ar-utente > * { margin: 0 !important; }
@@ -258,21 +213,16 @@
 .btn-esci + .btn-torna { margin-left: 0; }
 @media (max-width: 520px) { .btn-esci, .btn-torna { padding: 6px 10px; font-size: 0.75rem; } .btn-torna .lungo { display: none; } }
 /* v5 */
-.playlist-testo { max-width: 620px; margin: -6px auto 20px; text-align: center; font-size: 1.02rem; line-height: 1.6; }
-.playlist-solo { display: grid; justify-items: center; gap: 16px; }
-.playlist-solo .playlist-img { width: min(280px, 80vw); border-radius: 14px; box-shadow: 0 10px 22px rgba(70, 45, 20, 0.15); transition: translate 0.25s; }
-.playlist-solo a:hover .playlist-img { translate: 0 -2px; }
-.lettera-testo { display: none; }
+
 .busta { width: 100% !important; max-width: 580px; }
 @media (max-width: 640px) {
   .lettera-aperta { width: 96vw; }
   #fin-lettera { padding: 60px 4px 20px; }
 }
-@keyframes lt-apri { from { opacity: 0; transform: scaleY(0.4) translateY(30px); } }
+
 .esci { background: #fff; border: 1.5px solid var(--blu); color: var(--blu); border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
 .esci:hover { background: var(--blu); color: #fff; }
 [hidden] { display: none !important; }
-/* conto alla rovescia della sessione */
 /* colore della tipologia: cornici di sezioni e card, titoli di sezione */
 #riservata.t-rosso { --tema: var(--rosso); --tema-titolo: var(--rosso); }
 #riservata.t-blu { --tema: var(--blu); --tema-titolo: var(--blu); }
@@ -284,20 +234,15 @@
 #riservata.t-blu { --btn: var(--blu); --btn-hover: #1f2270; --btn-testo: #fff; }
 #riservata.t-rosso { --btn: var(--rosso); --btn-hover: #6f1700; --btn-testo: #fff; }
 #riservata.t-giallo { --btn: #FEE227; --btn-hover: #F2CD00; --btn-testo: var(--blu); }   /* lo stesso giallo del canarino */
-#riservata[class*="t-"] .ar-btn:not(.off) { background: var(--btn); color: var(--btn-testo); }   /* anche App Store e Google Play: nel colore della pagina */
-#riservata[class*="t-"] .ar-btn:not(.off):hover { background: var(--btn-hover); }
-#fin-contatto[style*="--btn"] .ar-btn { background: var(--btn); color: var(--btn-testo); }   /* la scheda del contatto sta fuori da #riservata: pulsanti nel colore dell'area */
-#fin-contatto[style*="--btn"] .ar-btn:hover { background: var(--btn-hover); }
+#riservata[class*="t-"] .ar-btn { background: var(--btn); color: var(--btn-testo); }
+#riservata[class*="t-"] .ar-btn:hover { background: var(--btn-hover); }
+
 /* FEE Feste: profilo giallo */
 .ar-profilo.c-giallo { --ang: var(--blu); --txt: #8C6B00; }
 .ar-profilo.c-giallo .ar-nome, .ar-profilo.c-giallo .ar-sez-esn { text-shadow: 0 1px 0 rgba(150, 105, 0, 0.35); }
 .ar-cat.giallo { background: var(--giallo); color: var(--blu); }
 .ar-sez.pann-giallo { border-top-color: var(--giallo); }
 .pann-giallo .ar-card { border-top-color: var(--giallo); }
-/* mappa: copre foto e titolo dell'autore (la foto parte a ~50px), lascia l'icona del menu a sinistra (fino a ~40px) e le icone a destra */
-.ar-mappa-grande { position: relative; }
-/* misurato sullo screenshot: il bordo sinistro coincide con la colonna del menu a tendina, l'altezza con la barra di Google (nessuno scalino sotto) */
-.mappa-velo { position: absolute; z-index: 2; top: 0; left: 44px; right: 0; height: 60px; background: #4D6A79; }   /* copre titolo, condivisione e schermo intero della barra di Google; lascia libero il menu a sinistra */
 .app-corpo { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .app-corpo .app-uccello { width: 110px; display: grid; place-items: center; animation: app-volteggia 7s ease-in-out infinite; }
 .app-corpo .app-uccello .uc { height: 96px; width: auto; filter: drop-shadow(0 10px 10px rgba(70, 45, 20, 0.16)); }
@@ -323,42 +268,6 @@
 .app-guida .ico-in { display: inline-block; width: 22px; height: 22px; vertical-align: -5px; fill: none; stroke: var(--blu, #2E3192); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .app-guida .chiudi-g { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: #555; }
 .app-guida .ok { margin-top: 18px; width: 100%; border: 0; border-radius: 999px; padding: 12px; background: var(--blu, #2E3192); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-/* scena posizionata sopra il bordo di un box bianco: altezza 0, i figli escono verso l'alto */
-.deco-scena { position: relative; height: 0; pointer-events: none; z-index: 3; }
-.ar-utente > .deco-scena { position: absolute; left: 0; right: 0; top: 0; }
-
-/* canarino posato sul bordo */
-/* le zampe sono all'88% dell'altezza dell'immagine: bottom negativo = zampe appoggiate sul bordo del riquadro */
-.posato { position: absolute; bottom: -11px; right: 12%; height: 92px; width: auto; opacity: 0; transform-origin: 50% 100%; }
-.posato.fermo { opacity: 1; animation: posato-vive 5.2s 0.6s ease-in-out infinite; }
-@keyframes posato-vive { 0%, 46%, 100% { transform: none; } 52% { transform: rotate(-9deg); } 56% { transform: rotate(-2deg); } 60% { transform: rotate(-8deg); } 66% { transform: none; } 80% { transform: translateY(-3px) rotate(2deg); } 86% { transform: none; } 92% { transform: scaleY(1.04); } }
-
-/* canarino in volo (stessi strati del sito pubblico) */
-.volo-in { position: absolute; bottom: -18px; right: calc(12% - 34px); width: 122px; opacity: 0; will-change: transform; }
-.volo-in .uc { display: block; width: 100%; height: auto; animation: none; }
-.volo-in .uc .l-near, .volo-in .uc .l-far, .volo-in .uc .l-body { animation-duration: 0.3s; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-.volo-in .uc .l-near { animation-name: volo-ala; } .volo-in .uc .l-far { animation-name: volo-ala-l; } .volo-in .uc .l-body { animation-name: volo-corpo; }
-
-@media (max-width: 600px) {
-  .posato { height: 74px; right: 10%; bottom: -9px; }
-  .volo-in { width: 98px; right: calc(10% - 27px); bottom: -14px; }
-}
-@media (prefers-reduced-motion: reduce) { .volo-in { display: none; } .posato { opacity: 1; animation: none; } }
-
-/* cuori che compaiono, salgono e svaniscono */
-.cuore-deco { position: absolute; width: 30px; height: 30px; fill: var(--rosso); opacity: 0; filter: drop-shadow(0 4px 6px rgba(70, 45, 20, 0.2)); animation: cuore-deco 4.6s ease-out infinite; animation-delay: var(--r, 0s); }
-.cuore-deco.s { width: 20px; height: 20px; }
-@keyframes cuore-deco { 0% { opacity: 0; transform: scale(0.2); } 12% { opacity: 0.95; transform: scale(1.15); } 20% { transform: scale(1); } 60% { opacity: 0.85; transform: translateY(-16px) scale(1); } 80%, 100% { opacity: 0; transform: translateY(-36px) scale(0.9); } }
-@media (max-width: 600px) { .cuore-deco { width: 22px; height: 22px; } .cuore-deco.s { width: 15px; height: 15px; } }
-@media (prefers-reduced-motion: reduce) { .cuore-deco { animation: none; opacity: 0.8; } }
-/* da cellulare non c'è spazio ai lati dei box: i cuori stanno sopra il bordo */
-@media (max-width: 700px) {
-  .deco-scena .cuore-deco:nth-of-type(1) { left: 6% !important; right: auto !important; top: -46px !important; }
-  .deco-scena .cuore-deco:nth-of-type(2) { left: 24% !important; right: auto !important; top: -78px !important; }
-  .deco-scena .cuore-deco:nth-of-type(3) { left: 44% !important; right: auto !important; top: -40px !important; }
-  .deco-scena .cuore-deco:nth-of-type(4) { left: auto !important; right: 36% !important; top: -86px !important; }
-  .deco-scena .cuore-deco:nth-of-type(5) { display: none; }
-}
 
 /* pulcino che dorme sopra il box Rooming */
 .pann-rooming { overflow: visible; margin-top: 80px !important; }
@@ -375,30 +284,16 @@
 .rooming-testo { max-width: 560px; margin: 0 auto; }
 .pann-rooming .ar-btn { justify-self: center; }
 .hotel-titolo { font-family: var(--display); color: var(--blu); font-size: clamp(1.9rem, 5vw, 2.4rem); line-height: 1.05; margin: 14px 0 4px; }
-.hotel-lista { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 10px; width: min(460px, 100%); text-align: left; }
-.hotel-lista li { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 12px; padding: 12px 16px; box-shadow: 0 6px 14px rgba(70, 45, 20, 0.1); border-left: 6px solid #3D9A48; }
-.hotel-lista li::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #3D9A48; box-shadow: 0 0 0 3px rgba(61, 154, 72, 0.2); }
-.hotel-lista a { color: var(--blu); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.hotel-lista a:hover { color: var(--rosso); }
-.hotel-nota { font-size: 0.95rem; }
 
 /* intolleranze */
 .intoll-riga { font-size: 1.15rem; }
 .intoll-riga b { color: var(--tema-titolo, var(--blu)); }
-/* assemblea */
-.ass-griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; width: 100%; }
-/* OC e Staff vedono solo l'ODG: una card sola, centrata e non larga quanto la sezione */
-.ass-griglia:has(> .ass-card[hidden]:not(#odg-card)) { grid-template-columns: minmax(0, 420px); justify-content: center; }   /* #odg-card si nasconde quando c'è l'ODG vero: non deve far impilare le altre card */
-@media (max-width: 600px) { .ass-griglia { grid-template-columns: 1fr; } .sigle-tab { font-size: 0.88rem; } }
-.ass-card { background: #fff; border-radius: 16px; border-top: 5px solid var(--tema, var(--blu)); padding: 22px 18px 20px; display: grid; justify-items: center; align-content: start; gap: 10px; text-align: center; box-shadow: 0 10px 22px rgba(70, 45, 20, 0.1); }
-.ass-card h3 { margin: 0; font-family: var(--display); color: var(--tema-titolo, var(--blu)); font-size: 1.6rem; }
-.ass-card p { margin: 0; font-size: 1.02rem; line-height: 1.45; }
-.ass-card .ar-btn { margin-top: auto; }
-.ass-ico { width: 62px; height: 62px; border-radius: 50%; background: var(--tema, var(--blu)); display: grid; place-items: center; }
-.ass-ico svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 600px) {  .sigle-tab { font-size: 0.88rem; } }
+
 /* sigle: chiuse finché non si tocca l'icona */
 details.sigle { padding: 0 !important; overflow: hidden; }
-/* sigle e acronimi: sottosezione dentro «Assemblea generale», con la stessa cornice delle schede */
+/* sigle e acronimi: sottosezione dentro «Sigle», con la stessa cornice delle schede */
 details.sigle-sub { background: #fff; border-radius: 16px; border-top: 5px solid var(--tema, var(--blu)); box-shadow: 0 10px 22px rgba(70, 45, 20, 0.1); width: 100%; box-sizing: border-box; }
 details.sigle > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 18px 22px; text-align: left; }
 details.sigle > summary::-webkit-details-marker { display: none; }
@@ -427,10 +322,9 @@ details.sigle[open] .sigle-hint { font-size: 0; padding: 6px 10px; } details.sig
 .sigle-tab td { padding: 9px 14px 9px 0; line-height: 1.4; }
 .sigle-tab tbody tr:not(.sg-gruppo) + tr:not(.sg-gruppo) > * { border-top: 1px solid rgba(46, 49, 146, 0.08); }
 
-/* --- Novità del 24/11 (R17–R20) --- */
 .ar-pacchetti { margin: 0.4em 0 0; font-size: 0.95rem; }
-.turni-lista, .aiuto-lista { list-style: none; padding: 0; margin: 0.5em 0 0; text-align: left; }
-.turni-lista li, .aiuto-lista li { background: #fff; border-left: 4px solid var(--rosso); border-radius: 8px; padding: 0.6em 0.9em; margin-bottom: 0.6em; }
+.turni-lista { list-style: none; padding: 0; margin: 0.5em 0 0; text-align: left; }
+.turni-lista li { background: #fff; border-left: 4px solid var(--rosso); border-radius: 8px; padding: 0.6em 0.9em; margin-bottom: 0.6em; }
 .turni-lista li.finito { opacity: 0.55; }
 /* turni per giorno: orario grande, nome del turno, «cosa fare» e con chi; il turno in corso o il prossimo si evidenzia sopra con .evidenzia (regola 12) */
 .turni-giorno { margin: 1.1em 0 0.2em; font-size: 1.05rem; text-transform: capitalize; text-align: left; }
@@ -440,15 +334,13 @@ details.sigle[open] .sigle-hint { font-size: 0; padding: 6px 10px; } details.sig
 .turni-lista small { margin-top: 4px; }
 .turni-finiti { margin-top: 1em; text-align: left; }
 .turni-finiti summary { cursor: pointer; font-weight: 700; }
-.turni-lista small, .aiuto-lista small { display: block; opacity: 0.75; }
-.aiuto-lista li { border-left-color: var(--giallo); }
-.aiuto-lista li.gestita { border-left-color: #1E6B35; }
-.f-aiuto textarea { width: 100%; max-width: 560px; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1px solid #ccc; font: inherit; }
+.turni-lista small { display: block; opacity: 0.75; }
+
 /* pulsante «Pannello organizzatori» in cima al profilo, sopra il nome */
 .link-pannello { margin: 0 0 10px; justify-self: center; }
 
 /* gestione di Flappy Canary (pannello in fondo all'area, solo ruoli) */
-#sez-flappy-admin { text-align: left; }
+
 .fa-blocco { background: #fff; border-radius: 14px; padding: 16px 16px 14px; margin-top: 14px; box-shadow: 0 6px 16px rgba(70, 45, 20, 0.08); display: grid; gap: 10px; }
 .fa-blocco h3 { margin: 0; font-size: 1.2rem; color: var(--tema-titolo, var(--blu)); }
 .fa-nota { font-size: 0.88rem; color: #5a4a3a; margin: 0; }
@@ -460,14 +352,11 @@ details.sigle[open] .sigle-hint { font-size: 0; padding: 6px 10px; } details.sig
 .fa-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .fa-lista li { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 8px 10px; background: #f6f1e8; border-radius: 8px; font-size: 0.9rem; }
 .fa-lista li.fa-passato { opacity: 0.55; }
+
 .fa-lista button, .fa-azioni button, .fa-pericolo { font: inherit; font-size: 0.8rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--blu); background: #fff; color: var(--blu); cursor: pointer; }
 .fa-pericolo { border-color: var(--rosso) !important; color: var(--rosso) !important; }
 .fa-stat { display: flex; flex-wrap: wrap; gap: 12px; } .fa-stat div { flex: 1; min-width: 90px; text-align: center; font-size: 0.82rem; } .fa-stat b { display: block; font-size: 1.6rem; color: var(--tema-titolo, var(--blu)); }
-.fa-scroll { overflow-x: auto; max-height: 70vh; overflow-y: auto; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(46, 49, 146, 0.12); }
-.fa-tab { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
-.fa-tab th { position: sticky; top: 0; background: var(--blu); color: #fff; padding: 8px 10px; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.fa-tab td { padding: 8px 10px; vertical-align: top; border-top: 1px solid rgba(46, 49, 146, 0.08); }
-.fa-tab tr.fa-bloccato td { background: #fbe6e1; }
+
 .fa-azioni { display: flex; flex-wrap: wrap; gap: 4px; min-width: 150px; }
 .fa-msg { min-height: 1.3em; margin: 0; font-weight: 700; } .fa-msg.ok { color: #1f7a3a; } .fa-msg.err { color: var(--rosso); }
 
@@ -489,6 +378,7 @@ html.flappy-aperto { overflow: hidden; }
 .fa-g { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "pos nome rec" "dati dati dati" "azioni azioni azioni" "storico storico storico"; gap: 8px 10px; align-items: center; padding: 12px; background: #fffdf8; border: 1px solid rgba(46, 49, 146, 0.14); border-radius: 12px; text-align: left; }
 .fa-g.fa-bloccato { background: #fbe6e1; }
 .fa-g.fa-podio { border-color: #e0a21b; box-shadow: 0 0 0 2px rgba(224, 162, 27, 0.35); }
+
 .fa-g-pos { grid-area: pos; text-align: center; font-size: 1.35rem; font-weight: 700; color: var(--tema-titolo, var(--blu)); }
 .fa-g-nome { grid-area: nome; display: grid; gap: 3px; min-width: 0; justify-items: start; }
 .fa-g-nome b { font-size: 1.05rem; overflow-wrap: anywhere; } .fa-g-nome .fa-nota { overflow-wrap: anywhere; }
@@ -512,46 +402,14 @@ html.flappy-aperto { overflow: hidden; }
   .fa-g .fa-azioni button { min-height: 34px; font-size: 0.8rem; }
 }
 
-.fa-tipo { font-style: normal; font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; background: #eee7d8; color: #5a4a3a; margin-left: 4px; }
-#nt-form label { display: grid; gap: 4px; font-size: 0.9rem; text-align: left; } #nt-form input:not([type=checkbox]), #nt-form textarea { font: inherit; padding: 10px 12px; border: 1px solid #b9a98a; border-radius: 8px; background: #fff; width: 100%; box-sizing: border-box; }
-#nt-form fieldset { border: 0; padding: 0; margin: 0; } #nt-form fieldset label { display: flex; gap: 6px; align-items: center; }
-#nt-form summary { cursor: pointer; font-size: 0.9rem; margin-bottom: 6px; }
 .fa-blocco { text-align: left; } .fa-blocco .fa-stat, .fa-blocco h3 { text-align: center; }
 
-/* contatti in fondo all'area: foto con la cornice a cuori della pagina pubblica; numero e pulsanti solo toccando la foto */
-/* telefono: due file da due; computer: una sola fila da quattro */
-.contatti { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; justify-items: center; }
-@media (min-width: 700px) { .contatti { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
-.contatto { appearance: none; background: none; border: 0; font: inherit; cursor: pointer; display: grid; align-content: start; justify-items: center; gap: 2px; width: 100%; max-width: 150px; padding: 6px 4px 10px; border-radius: 14px; color: inherit; }
-.contatto:hover .anello, .contatto:focus-visible .anello { transform: rotate(25deg); }
-.contatto:focus-visible { outline: 3px solid var(--giallo); outline-offset: 2px; }
-.contatto .nome, .contatto-scheda .nome { font-family: var(--display); font-size: 1.4rem; color: var(--tema-titolo, var(--blu)); line-height: 1.05; margin: 4px 0 0; text-transform: uppercase; }
-.contatto .ruolo, .contatto-scheda .ruolo { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tema-titolo, var(--rosso)); margin: 0; }
-.contatto-scheda { background: #fffdf8; border-radius: 22px; padding: 26px 24px 24px; width: min(340px, 100%); display: grid; justify-items: center; gap: 4px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
-.contatto-scheda .avatar { width: 150px; }
-.contatto-scheda .tel { font-size: 1.1rem; font-weight: 700; margin: 8px 0 10px; letter-spacing: 0.02em; }
-.contatto-scheda .ar-btn { width: 100%; box-sizing: border-box; justify-content: center; margin-top: 8px; min-height: 48px; }
-.contatto-scheda .ar-btn svg { width: 18px; height: 18px; fill: currentColor; }
-
-/* campanella delle notifiche nella testata dell'area: sbarrata = spente, piena e colorata = accese */
-.btn-campana { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--blu); background: #fff; color: var(--blu); display: inline-grid; place-items: center; padding: 0; cursor: pointer; transition: background 0.2s, color 0.2s; }
-/* i pulsanti della testata stanno tutti a destra, uno accanto all'altro: la campanella è l'ultima, dopo IT/EN */
 .top .btn-esci, .top .btn-torna { margin-left: 0; }
-.btn-campana svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.btn-campana .barra { display: block; }
-.btn-campana.attiva { background: var(--blu); color: #fff; }
-.btn-campana.attiva .corpo { fill: currentColor; }
-.btn-campana.attiva .barra { display: none; }
-.btn-campana:hover:not(:disabled) { background: var(--rosso); border-color: var(--rosso); color: #fff; }
-.btn-campana:focus-visible { outline: 3px solid var(--giallo); outline-offset: 2px; }
-.btn-campana:disabled { opacity: 0.6; cursor: default; }
-.campana-msg { position: fixed; top: 74px; right: 12px; z-index: 60; max-width: min(300px, calc(100vw - 24px)); background: #1c1628; color: #fff; font-size: 0.85rem; line-height: 1.35; padding: 10px 14px; border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); }
-@media (max-width: 520px) { .btn-campana { width: 34px; height: 34px; } .btn-campana svg { width: 18px; height: 18px; } }
 
 /* ---- Card delle sezioni (Survival Guide, Trasporti, Codice di condotta...): altezza naturale, niente spazio vuoto ----
    Prima tutte le card di una sezione si allungavano alla più alta e il pulsante restava in fondo: restava un buco bianco in mezzo. */
 .ar-card > p { min-height: 0 !important; margin: 2px 0 0 !important; }
-.ar-card > .ar-btn, .ar-card > .ar-store { margin-top: 8px !important; }
+.ar-card > .ar-btn { margin-top: 8px !important; }
 .ar-griglia { align-items: start; }
 
 /* Trasporti e Codice di condotta: telefono = una card sotto l'altra; computer = tutte sulla stessa fila */
@@ -563,9 +421,6 @@ html.flappy-aperto { overflow: hidden; }
   .ar-larga .ar-griglia > .ar-card { max-width: none !important; justify-self: stretch; }
 }
 
-/* Survival Guide sopra la mappa, a tutta larghezza, con la card orizzontale su schermi larghi */
-.ar-coppia { grid-template-columns: minmax(0, 1fr) !important; max-width: 760px !important; }
-.ar-coppia > .ar-sez.pann { max-width: none; }
 #sez-survival .ar-griglia { display: block !important; }
 #sez-survival .ar-card { width: 100% !important; max-width: none !important; box-sizing: border-box; display: grid !important; justify-items: center; gap: 4px; }
 #sez-survival .ar-img { width: min(220px, 70%); }
@@ -596,11 +451,11 @@ html.flappy-aperto { overflow: hidden; }
 @media (min-width: 760px) {
   .ar-larga .ar-griglia { align-items: stretch; }
   .ar-larga .ar-card { display: flex !important; flex-direction: column; }
-  .ar-larga .ar-card > .ar-btn, .ar-larga .ar-card > .ar-store { margin-top: auto !important; }
+  .ar-larga .ar-card > .ar-btn { margin-top: auto !important; }
   .ar-larga .ar-card > p { margin-bottom: 8px !important; }
 }
-/* stessa altezza per tutti i pulsanti delle card (anche App Store e Google Play), così stanno sulla stessa linea */
-.ar-larga .ar-card > .ar-btn, .ar-larga .ar-store .ar-btn { box-sizing: border-box; height: 46px; min-height: 46px; padding-top: 0; padding-bottom: 0; align-items: center; }
+/* stessa altezza per tutti i pulsanti delle card, così stanno sulla stessa linea */
+.ar-larga .ar-card > .ar-btn { box-sizing: border-box; height: 46px; min-height: 46px; padding-top: 0; padding-bottom: 0; align-items: center; }
 /* Codice di condotta e Modulo segnalazioni: card della stessa misura di quelle dei Trasporti, affiancate al centro */
 @media (min-width: 760px) {
   .ar-sez.ar-larga#sez-codice { max-width: 1000px; }
@@ -608,32 +463,13 @@ html.flappy-aperto { overflow: hidden; }
 }
 
 /* pulsante secondario (contorno): «Aggiungi il gioco alla Home» sotto «Gioca», nel colore della pagina */
-.ar-btn.secondario svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#riservata[class*="t-"] .ar-btn.secondario { background: #fff; color: var(--btn); box-shadow: inset 0 0 0 2px var(--btn); }
-#riservata[class*="t-"] .ar-btn.secondario:hover { background: var(--btn); color: var(--btn-testo); }
-.ar-flappy .ar-btn.secondario { margin-top: 0 !important; }
-#riservata.t-giallo .ar-btn.secondario { color: var(--blu); box-shadow: inset 0 0 0 2px var(--btn); }   /* giallo su bianco non si legge: testo blu */
-#riservata.t-giallo .ar-btn.secondario:hover { color: var(--btn-testo); }
-.ar-btn.secondario svg { flex: none; width: 20px; height: 20px; }
-/* tutti i box bianchi dell'area hanno la stessa larghezza (anche la coppia Survival Guide + mappa); i paragrafi si adattano e restano centrati */
+
+   /* giallo su bianco non si legge: testo blu */
+
+/* tutti i box bianchi dell'area hanno la stessa larghezza; i paragrafi si adattano e restano centrati */
 .ar-sez.pann, .ar-sez.pann.ar-larga, .ar-sez.ar-larga { max-width: 1000px; width: 100%; box-sizing: border-box; margin-left: auto; margin-right: auto; }
-.ar-coppia { max-width: 1000px !important; width: 100%; }
-.ar-coppia > .ar-sez.pann { max-width: none; }
-.ar-sez.pann > p, .ar-sez.pann > .rooming-testo, .ar-sez.pann > .playlist-testo { max-width: 760px; margin-left: auto; margin-right: auto; }
-/* contatti: foto e icone più grandi */
-.contatti { gap: 18px 10px; }
-.contatto { max-width: 240px; }
-.contatto .avatar { width: min(100%, 190px); }
-.contatto .nome { font-size: clamp(1.45rem, 3.4vw, 1.8rem); }
-.contatto .ruolo { font-size: 0.74rem; }
-@media (max-width: 699px) { .contatto .avatar { width: min(100%, 165px); } }
-.contatto-scheda { width: min(380px, 100%); }
-.contatto-scheda .avatar { width: 230px; }
-.contatto-scheda .nome { font-size: 1.9rem; }
-.contatto-scheda .tel { font-size: 1.25rem; }
-.contatto-scheda .ar-btn { min-height: 58px; font-size: 1.1rem; gap: 12px; }
-.contatto-scheda .ar-btn svg { width: 28px; height: 28px; flex: none; }
-.contatto-scheda .ar-btn { font-size: 1rem; line-height: 1.15; text-align: center; }
+
+.ar-sez.pann > p, .ar-sez.pann > .rooming-testo { max-width: 760px; margin-left: auto; margin-right: auto; }
 
 /* Flappy nell'area: il testo sotto il titolo, il gioco grande e i tasti a destra (su telefono uno sotto l'altro) */
 .flappy-testo { max-width: 760px; margin: 0 auto 22px; text-align: center; line-height: 1.55; }
@@ -643,14 +479,6 @@ html.flappy-aperto { overflow: hidden; }
 
 /* Survival Guide: niente secondo box bianco dentro il box (resta solo quello esterno della sezione) */
 #sez-survival .ar-card { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding-inline: 0 !important; }
-
-/* «Serve aiuto?»: casella e pulsante «Invia» al centro */
-.f-aiuto { display: grid; justify-items: center; gap: 10px; }
-.f-aiuto .msg { text-align: center; }
-.aiuto-wa { display: grid; justify-items: center; gap: 12px; margin: 14px 0 20px; }
-.aiuto-wa-icona { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
-.aiuto-wa .ar-btn { display: inline-flex; align-items: center; gap: 8px; }
-.aiuto-wa .ar-btn svg { width: 20px; height: 20px; flex: none; }
 
 /* Flappy: classifica dei primi 10 in tabella, sotto i pulsanti */
 .flappy-top { margin-top: 10px; text-align: left; }
@@ -675,7 +503,7 @@ html.flappy-aperto { overflow: hidden; }
 .ar-profilo .ar-utente { grid-area: u; width: 100%; max-width: none; margin: 0 auto !important; }
 @media (min-width: 701px) { .ar-profilo { grid-template-columns: 1fr 1fr !important; max-width: 1000px !important; } .ar-profilo .a1 { --w: 290px !important; } .ar-profilo .a2 { --w: 262px !important; } }
 /* nome e sezione prendono il colore del tipo di area (blu, rosso o giallo): vedi .ar-profilo.c-* */
-.cuore-deco { display: none !important; }
+
 .bs-sigillo { animation: none !important; }   /* niente cuori animati nell'area: nemmeno il sigillo del badge che pulsava */
 
 /* gli angeli stanno dentro il box bianco del profilo */
@@ -721,7 +549,7 @@ html.flappy-aperto { overflow: hidden; }
 .ar-btn.btn-cambia-pin { font-size: 1rem; margin-top: 6px; }
 .ar-btn.btn-cambia-pin svg { width: 18px; height: 18px; stroke-width: 2.2; }
 
-/* Telefono: testata più compatta (logo che porta al sito, Esci, notifiche, sezioni, lingua) e menù delle sezioni a tutta larghezza */
+/* Telefono: testata più compatta (logo che porta al sito, Esci, sezioni, lingua) e menù delle sezioni a tutta larghezza */
 @media (max-width: 600px) {
   .top .wrap { gap: 8px; }
   .top .logo img { height: 34px; }
@@ -738,11 +566,6 @@ html.flappy-aperto { overflow: hidden; }
 .vol-testo p { margin: 0; }
 @media (max-width: 600px) { .vol-riga { grid-template-columns: 1fr; justify-items: center; } .vol-logo { max-width: 260px; } .vol-testo { justify-items: center; text-align: center; } }
 
-/* ODG, Assembly e Wiki: i pulsanti allineati sulla stessa riga, in fondo alle card */
-.ass-card:not([hidden]) { display: flex !important; flex-direction: column; align-items: center; }
-.ass-card p { flex: 1 1 auto; }
-.ass-card .ar-btn { margin-top: 4px; }
-
 /* Survival Guide: immagine grande a sinistra; a destra il titolo, il paragrafo e sotto il pulsante */
 #sez-survival .sv-titolo { margin: 0; font-family: var(--display); color: var(--tema-titolo, var(--blu)); font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; }
 @media (min-width: 560px) {
@@ -753,15 +576,6 @@ html.flappy-aperto { overflow: hidden; }
   #sez-survival .ar-card > .ar-btn { grid-row: 4; justify-self: start !important; }
 }
 
-/* il segnaposto verde degli hotel dentro la frase */
-.ico-hotel { display: inline-block; width: 1.35em; height: 1.35em; vertical-align: -0.3em; margin: 0 0.1em; }
-.ico-hotel svg { width: 100%; height: 100%; display: block; }
-
-/* App Store e Google Play: stessa grandezza di scritta degli altri pulsanti (se non stanno affiancati, vanno a capo) */
-.ar-store { flex-wrap: wrap !important; gap: 8px !important; }
-.ar-store .ar-btn { font-size: inherit !important; padding: 12px 16px !important; gap: 7px !important; }
-.ar-store .ar-btn svg { width: 17px !important; height: 17px !important; }
-
 /* Volontariato e Survival Guide: il pulsante al centro sotto il paragrafo */
 .vol-testo .ar-btn { justify-self: center; }
 @media (min-width: 560px) { #sez-survival .ar-card > .ar-btn { justify-self: center !important; } }
@@ -770,9 +584,6 @@ html.flappy-aperto { overflow: hidden; }
 .vol-testo h2 { margin: 0; text-align: left; color: var(--rosso); font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.05; }
 #riservata[class*="t-"] .vol-testo h2 { color: var(--tema-titolo); }
 @media (max-width: 600px) { .vol-testo h2 { text-align: center; } }
-
-/* Gioco: l'avviso dell'Assemblea Generale (gioco fermo, poi una notifica) */
-.flappy-avviso { max-width: 560px; margin: 6px auto 14px; padding: 10px 14px; border-radius: 12px; background: rgba(46, 49, 146, 0.07); border-left: 4px solid var(--tema, var(--blu)); font-size: 0.93rem; line-height: 1.45; text-align: left; }
 
 /* «Porta la PN sempre con te»: accanto al testo il telefono con l'app della PN nella schermata Home */
 .app-riga { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 420px); justify-content: center; align-items: center; gap: clamp(18px, 5vw, 48px); }
@@ -784,38 +595,24 @@ html.flappy-aperto { overflow: hidden; }
 .app-corpo h2 { margin: 0; text-align: center; color: var(--rosso); font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.05; }
 #riservata[class*="t-"] .app-corpo h2 { color: var(--tema-titolo); }
 
-/* Gioco: avviso dell'Assemblea al centro, con sotto l'anteprima della notifica di ripresa */
-.flappy-avviso { text-align: center !important; display: grid; gap: 12px; justify-items: center; border-left: 0 !important; padding: 14px 16px !important; }
-.flappy-avviso p { margin: 0; }
-.notifica-anteprima { display: flex; gap: 11px; align-items: flex-start; width: min(100%, 360px); box-sizing: border-box; padding: 11px 13px; border-radius: 20px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 8px 22px rgba(20, 20, 40, 0.16); text-align: left; font-size: 0.86rem; line-height: 1.3; color: #1d1d22; }
-.notifica-anteprima img { width: 38px; height: 38px; border-radius: 9px; flex: none; }
-.na-corpo { display: grid; gap: 1px; min-width: 0; flex: 1; }
-.na-riga { display: flex; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: #6b6b74; text-transform: uppercase; letter-spacing: 0.03em; }
-.na-corpo b { font-size: 0.9rem; }
-
 /* Anteprima del gioco dentro un cellulare (come «Porta la PN sempre con te»): niente riquadro, il telefono ha già la sua ombra */
 .ar-flappy .flappy-anteprima { border-radius: 0 !important; overflow: visible !important; box-shadow: none !important; width: min(100%, 300px) !important; }
 .ar-flappy .flappy-anteprima img { aspect-ratio: auto !important; object-fit: contain !important; filter: drop-shadow(0 18px 24px rgba(70, 45, 20, 0.2)); }
 .ar-flappy .flappy-play { bottom: 24% !important; }
 
-/* Gioco: telefono grande a sinistra; a destra la notifica, l'avviso dell'Assemblea, i pulsanti e la classifica */
+/* Gioco: telefono grande a sinistra; a destra i pulsanti e la classifica */
 #sez-flappy .flappy-riga { align-items: center; }
 #sez-flappy .flappy-anteprima { width: min(100%, 360px) !important; }
 #sez-flappy .flappy-tasti { width: min(100%, 360px); }
-#sez-flappy .notifica-anteprima { width: 100%; justify-self: center; }
-#sez-flappy .flappy-avviso { display: block; margin: 0; padding: 0 !important; background: none; text-align: center !important; font-size: 0.95rem; }
-#sez-flappy .flappy-avviso b { display: inline-block; margin-bottom: 4px; padding: 3px 8px; border-radius: 8px; background: rgba(195, 42, 27, 0.12); color: #C32A1B; }
+
 #sez-flappy .flappy-play { bottom: 47% !important; }   /* il ▶ sul cielo, non sopra i pulsanti del menu */
 
 /* Survival Guide: titolo al centro, come il paragrafo */
 @media (min-width: 560px) { #sez-survival .sv-titolo { justify-self: center !important; text-align: center !important; } #sez-survival .ar-card > p { text-align: center !important; } }
 
-
-/* In fondo all'area: i social di chi organizza e la riga finale, con i pulsanti dei colori dell'area (blu, rosso o giallo) */
+/* In fondo all'area: la riga finale, con i pulsanti dei colori dell'area (blu, rosso o giallo) */
 .ar-fine { display: grid; justify-items: center; gap: 14px; margin: clamp(30px, 5vw, 48px) auto 10px; padding-top: 22px; border-top: 1px solid rgba(70, 45, 20, 0.15); max-width: 760px; text-align: center; }
 .ar-fine .fine { margin: 0; font-size: 0.85rem; color: var(--inchiostro); }
-.ar-fine .social a { background: var(--btn, var(--blu)); color: var(--btn-testo, #fff); }
-.ar-fine .social a:hover, .ar-fine .social a:focus-visible { background: var(--btn-hover, var(--rosso)); }
 
 /* Teletrasporto (pannello del gioco): da telefono il menu dei luoghi e i pulsanti vanno uno sotto l'altro, larghi quanto lo schermo */
 .fa-tele select, .fa-tele .ar-btn { box-sizing: border-box; max-width: 100%; }
@@ -824,10 +621,6 @@ html.flappy-aperto { overflow: hidden; }
   .fa-tele select, .fa-tele .ar-btn { width: 100%; min-height: 44px; justify-content: center; text-align: center; }
 }
 .fa-riga .ar-btn { max-width: 100%; white-space: normal; text-align: center; }
-
-/* App Store e Google Play uno sotto l'altro, larghi uguali (quanto il più largo) */
-.ar-store { display: grid !important; grid-template-columns: max-content; justify-content: center; }
-.ar-store .ar-btn { justify-content: center; }
 
 /* Survival Guide: titolo, testo e sotto le icone (italiano e inglese) del colore della propria area; Fee Feste solo l'italiano */
 #sez-survival .ar-card { display: block !important; text-align: center !important; }
@@ -840,61 +633,43 @@ html.flappy-aperto { overflow: hidden; }
 .sv-icona:hover { transform: translateY(-3px); }
 #riservata.t-blu .sv-icona.sv-blu, #riservata.t-rosso .sv-icona.sv-rosso, #riservata.t-giallo .sv-icona.sv-giallo { display: block; }
 
-/* Gioco: l'avviso dell'Assemblea Generale e l'anteprima della notifica stanno in un box bianco */
-.flappy-info { display: grid; gap: 12px; justify-items: center; width: min(100%, 440px); margin: 0 auto 6px; padding: 14px 14px 16px; box-sizing: border-box; background: #ffffff; border-radius: 16px; box-shadow: 0 8px 22px rgba(70, 45, 20, 0.12); }
-.flappy-info .notifica-anteprima { background: #f6f3ee; }
-
 /* Survival Guide da PC: testo e icone al centro della sezione */
 #sez-survival .ar-card > p { margin-left: auto !important; margin-right: auto !important; }
 #sez-survival .sv-icone { width: 100% !important; margin-left: auto !important; margin-right: auto !important; justify-content: center !important; }
 .badge-avviso { margin: 0 auto 14px; }   /* aspetto: .evidenzia */
-/* Sezioni a orario (social.ts): fuori dal loro momento non si vedono e non stanno nel menu */
+/* Sezioni a orario (scripts/area/orari.ts): fuori dal loro momento non si vedono e non stanno nel menu */
 #riservata .ar-sez.fuori-orario { display: none !important; }
 /* Social Programme: il tema della festa, come un invito */
 .tema-festa { text-align: center; background: #fff; border-radius: 18px; border-top: 8px solid var(--rosso); padding: 18px 18px 22px; box-shadow: 0 8px 22px rgba(70,45,20,.12); max-width: 640px; margin: 0 auto; width: 100%; box-sizing: border-box; }
 .tema-festa p { margin: 10px auto 0; max-width: 34em; }
-.tema-festa .tema-pre { font-family: var(--display); color: var(--blu); font-size: clamp(1.3rem, 4vw, 1.7rem); text-transform: uppercase; margin: 0; line-height: 1; }
+
 .tema-festa .tema-nome { font-family: var(--display); color: var(--rosso); font-size: clamp(2.2rem, 8vw, 3.4rem); text-transform: uppercase; margin: 2px 0 6px; line-height: 1; }
 .tema-festa b { color: var(--rosso); }
-.tema-figure { display: flex; justify-content: center; align-items: flex-end; gap: 8px; }
-.tema-figure img { width: 48%; max-width: 260px; height: auto; }
+
 .tema-rosso .tema-dress { font-weight: 600; }
-/* Test con Arcigay */
-#sez-test { text-align: center; justify-items: center; }
-#sez-test > p { margin-left: auto; margin-right: auto; max-width: 34em; }
-.test-logo { width: min(260px, 70%); height: auto; background: #fff; border-radius: 14px; padding: 10px 14px; }
-.test-promemoria { width: min(100%, 520px); background: #fff; border-radius: 16px; padding: 14px; box-sizing: border-box; box-shadow: 0 8px 22px rgba(70,45,20,.12); }
-.test-promemoria > p { margin: 0 0 10px; }
-.test-form { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px; }
-.test-form label { display: grid; gap: 4px; font-weight: 600; text-align: left; }
-.test-form select, .test-form input { font: inherit; min-height: 44px; padding: 6px 10px; border: 2px solid var(--tema, var(--blu)); border-radius: 10px; background: #fff; }
-.test-stato { margin: 10px 0 0; font-weight: 600; }
-.test-stato:empty { display: none; }
-.test-annulla { font: inherit; font-weight: 700; border: 2px solid var(--tema, var(--rosso)); color: var(--tema-titolo, var(--rosso)); background: #fff; border-radius: 999px; padding: 6px 14px; min-height: 40px; cursor: pointer; margin-left: 6px; }
-/* Bacheca: titolo e cornice nel colore dell'area (rosso, blu o giallo), sfondo leggermente colorato, campanella accanto al titolo */
+
+/* Bacheca: titolo e cornice nel colore dell'area (rosso, blu o giallo), sfondo leggermente colorato */
 #riservata #sez-live { border: 3px solid var(--tema, var(--blu)); background: color-mix(in srgb, var(--tema, var(--blu)) 9%, #fffdf8); }
 #riservata #avvisi-box > h2 { color: var(--tema-titolo, var(--blu)); display: flex; align-items: center; justify-content: center; gap: 0.3em; }
 #riservata #avvisi-box > h2::before { content: ""; width: 0.8em; height: 0.8em; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a1.5 1.5 0 0 1 1.5 1.5v.6A7 7 0 0 1 19 11v4l2 3H3l2-3v-4a7 7 0 0 1 5.5-6.9v-.6A1.5 1.5 0 0 1 12 2zm-2.5 18h5a2.5 2.5 0 0 1-5 0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a1.5 1.5 0 0 1 1.5 1.5v.6A7 7 0 0 1 19 11v4l2 3H3l2-3v-4a7 7 0 0 1 5.5-6.9v-.6A1.5 1.5 0 0 1 12 2zm-2.5 18h5a2.5 2.5 0 0 1-5 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
 #riservata #avvisi li { background: #fff; border-left: 6px solid var(--tema, var(--rosso)); box-shadow: 0 4px 12px rgba(70, 45, 20, 0.1); }
 #riservata #avvisi li .av-titolo, #riservata #avvisi li > b { color: var(--tema-titolo, var(--blu)); }
 #riservata.t-giallo #avvisi li .av-titolo, #riservata.t-giallo #avvisi li > b { color: #9a6f00; }
-.tema-figura { display: block; width: 100%; max-width: 560px; height: auto; margin: 6px auto 0; border-radius: 12px; }
+
 /* Scritte in grassetto nel colore dell'area (rosso, blu o giallo scuro, per leggerlo bene sul chiaro); non nei pulsanti e nei riquadri già colorati */
 #riservata[class*="t-"] { --tema-grassetto: var(--tema-titolo); }
 #riservata.t-giallo { --tema-grassetto: #8C6B00; }
-#riservata[class*="t-"] #contenuto :is(b, strong):not(:is(button, .ar-btn, .ar-cat, .flappy-avviso, .notifica-anteprima, .badge-box, table thead) *) { color: var(--tema-grassetto); }
+
 /* Box del tema della festa nel colore dell'area (non sempre rosso) */
 #riservata .tema-festa { border-top-color: var(--tema, var(--rosso)); }
 #riservata .tema-festa .tema-nome { color: var(--tema-titolo, var(--rosso)); }
 /* Testo normale dei paragrafi sempre nero (i grassetti hanno il colore dell'area) */
-#riservata #contenuto p:not(.ar-sez-esn, .ar-cat, .flappy-avviso, .ar-k) { color: #161616; }
+
 .tema-elenco { list-style: disc outside !important; text-align: left; max-width: 32em; margin: 12px auto 0; padding-left: 1.3em; display: grid; gap: 8px; color: #161616; }
 .tema-elenco li { display: list-item !important; list-style: inherit !important; }
 .tema-elenco li::marker { color: var(--tema, var(--rosso)); font-size: 1.2em; }
-/* Logo di Arcigay senza riquadro bianco */
-#sez-test .test-logo { background: none; padding: 0; border-radius: 0; }
 
-/* Conto alla rovescia in cima all'area (scripts/area/conto.ts), nel colore dell'area: rosso, blu o giallo */
+/* Conto alla rovescia in cima all'area (moduli/conto/app/modulo.ts), nel colore dell'area: rosso, blu o giallo */
 .conto-area { position: relative; display: flex; flex-direction: column; width: min(460px, 100%); box-sizing: border-box; margin: 0 auto 14px; padding: 14px 18px 12px; background: #fff; border-radius: 16px; border-top: 8px solid var(--tema, var(--rosso)); box-shadow: 0 8px 22px rgba(70, 45, 20, 0.12); text-align: center; }
 .conto-area .label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #161616; opacity: 0.75; }
 .conto-area .cells { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6px; }
@@ -917,18 +692,14 @@ html.flappy-aperto { overflow: hidden; }
 .biglietto-nota[hidden] { display: none; }
 
 /* Info su luogo e orario della serata di sabato, sotto il tema della festa */
-.festa-info { margin-top: 14px; }
-.festa-info .festa-dove { margin: 6px auto 0; font-size: 1.05rem; }
-.festa-info a { color: var(--tema-titolo, var(--blu)); font-weight: 700; text-decoration: underline; }
 
 /* Social Programme: sezione fissa con i due giorni */
-.social-intro { max-width: 34em; margin: 0 auto 14px; text-align: center; }
+
 .tema-giorno { margin: 0 auto 4px !important; max-width: none !important; width: 100%; text-align: center; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; color: #161616; opacity: 0.7; }
 .tema-festa + .tema-festa { margin-top: 14px; }
 #rooming-file { margin-top: 6px; }
 
 /* Social Programme: blocco "Luogo e orario" sotto il tema di sabato */
-.tema-sotto { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.18); }
 
 /* Social Programme venerdì: due carte (Rezdora / Umarell) che al tocco mostrano la spiegazione */
 .tema-carte { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px auto 0; max-width: 34em; align-items: start; }
@@ -954,7 +725,6 @@ html.flappy-aperto { overflow: hidden; }
 .tema-scena .fig-umarell { right: 0; width: 56.5%; z-index: 1; }
 .tema-scena[data-sel="rezdora"] .fig-rezdora, .tema-scena[data-sel="umarell"] .fig-umarell { transform: scale(1.03); filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); z-index: 3; }
 .tema-scena[data-sel="rezdora"] .fig-umarell, .tema-scena[data-sel="umarell"] .fig-rezdora { opacity: .3; }
-.pann-giallo > .hotel-nota { text-align: center; margin: 0 auto 14px; max-width: 34em; }
 
 /* Social Programme: i tre blocchi del box (Luogo e orario, Info utili, Tema della festa) */
 .tema-sez { font-family: var(--display); color: var(--tema-titolo, var(--rosso)); font-size: clamp(1.6rem, 5.5vw, 2.1rem); text-transform: uppercase; line-height: 1; margin: 1.4rem 0 .4rem; padding-top: 1.2rem; border-top: 1px solid rgba(0,0,0,.12); }
@@ -972,8 +742,6 @@ html.flappy-aperto { overflow: hidden; }
 .evidenzia, #riservata #contenuto p.evidenzia { display: block; margin: 16px auto 0; padding: 12px 16px; max-width: 34em; border-radius: 12px; background: color-mix(in srgb, var(--tema, #C32A1B) 12%, transparent); color: var(--evid, #C32A1B); font-weight: 700; line-height: 1.4; text-align: center; }
 .evidenzia b, .evidenzia strong, #riservata[class*="t-"] #contenuto .evidenzia :is(b, strong) { color: var(--evid, #C32A1B); }
 
-.contatti-off { display: flex; justify-content: center; margin-top: 8px; }
-
 /* sezione Pre: un solo box, le parti separate da una linea */
 #sez-pre .pre-sep, #sez-post .pre-sep { margin-top: 30px; padding-top: 26px; border-top: 1px solid rgba(0, 0, 0, 0.1); }
 
@@ -983,7 +751,7 @@ html.flappy-aperto { overflow: hidden; }
 /* Fee Feste: serate fuori dal loro Pack (la visibilità a orario usa hidden, questa no) */
 .fuori-pack { display: none !important; }
 
-/* canarino dell'area pubblica: arriva in volo da destra e si posa di fianco al timer, alla stessa altezza (conto.ts); il posato è lo stesso della pagina pubblica */
+/* canarino dell'area pubblica: arriva in volo da destra e si posa di fianco al timer, alla stessa altezza (moduli/conto/app/modulo.ts) */
 .conto-uccello { position: absolute; right: 6px; bottom: calc(100% - 6px); width: 120px; aspect-ratio: 1; pointer-events: none; z-index: 3; }
 .conto-volo { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
 .conto-volo .uc { display: block; width: 100%; height: auto; animation: none; }
@@ -993,21 +761,18 @@ html.flappy-aperto { overflow: hidden; }
 @media (min-width: 700px) { .conto-uccello { right: 20px; bottom: calc(100% - 8px); width: 160px; } }
 @media (prefers-reduced-motion: reduce) { .conto-volo { display: none; } }
 
-/* Colori dell'area (blu Partecipanti, rosso OC e Staff, giallo Fee Feste): evidenziazioni, cornici dei contatti e scritte */
+/* Colori dell'area (blu Partecipanti, rosso OC e Staff, giallo Fee Feste): evidenziazioni e scritte */
 #riservata.t-blu { --evid: var(--blu); }
 #riservata.t-rosso { --evid: var(--rosso); }
 #riservata.t-giallo { --evid: #7F6100; }   /* giallo scuro: 4,5:1 o più sul riquadro chiaro (il precedente #B07F00 faceva 3,3:1) */
-#riservata .contatto .avatar::after, #riservata .contatto-scheda .avatar::after, #fin-contatto .contatto-scheda .avatar::after { content: ""; position: absolute; inset: 0; background: var(--tema, #A32100); -webkit-mask: url(/assets/anello.svg) center / 100% 100% no-repeat; mask: url(/assets/anello.svg) center / 100% 100% no-repeat; transition: transform 0.6s ease; pointer-events: none; }
-#riservata .contatto .avatar .anello, #riservata .contatto-scheda .avatar .anello, #fin-contatto .contatto-scheda .avatar .anello { visibility: hidden; }
-#riservata .contatto:hover .avatar::after, #riservata .contatto:focus-visible .avatar::after { transform: rotate(25deg); }
 
 /* Evidenziazioni (tutte uguali, nel colore dell'area): box con bordo scuro, «Attenzione!» in grassetto davanti e il resto normale.
-   Vale per .evidenzia, per il disclaimer del rooming e per l'avviso dell'Assemblea sotto «Gioca». */
-.evidenzia, #riservata #contenuto p.evidenzia, .pann-rooming .rooming-disclaimer, #sez-flappy .flappy-avviso b { display: block; box-sizing: border-box; margin: 16px auto 0; padding: 12px 16px; max-width: 34em; border: 2px solid var(--evid, #C32A1B); border-radius: 12px; background: color-mix(in srgb, var(--tema, #C32A1B) 12%, transparent); color: var(--evid, #C32A1B); font-size: 1rem; font-weight: 400; line-height: 1.4; text-align: center; }
+   Vale per .evidenzia e per il disclaimer del rooming. */
+.evidenzia, #riservata #contenuto p.evidenzia, .pann-rooming .rooming-disclaimer { display: block; box-sizing: border-box; margin: 16px auto 0; padding: 12px 16px; max-width: 34em; border: 2px solid var(--evid, #C32A1B); border-radius: 12px; background: color-mix(in srgb, var(--tema, #C32A1B) 12%, transparent); color: var(--evid, #C32A1B); font-size: 1rem; font-weight: 400; line-height: 1.4; text-align: center; }
 .evidenzia b, .evidenzia strong, #riservata[class*="t-"] #contenuto .evidenzia :is(b, strong), .rooming-disclaimer b { font-weight: 400; color: inherit; }
-.evidenzia::before, .rooming-disclaimer::before, #sez-flappy .flappy-avviso b::before { content: "Attenzione! "; font-weight: 700; }
-html[data-lang="en"] .evidenzia::before, html[data-lang="en"] .rooming-disclaimer::before, html[data-lang="en"] #sez-flappy .flappy-avviso b::before { content: "Please note: "; }
-#sez-flappy .flappy-avviso b { margin: 0 auto 8px; }
+.evidenzia::before, .rooming-disclaimer::before { content: "Attenzione! "; font-weight: 700; }
+html[data-lang="en"] .evidenzia::before, html[data-lang="en"] .rooming-disclaimer::before { content: "Please note: "; }
+
 .pann-rooming .rooming-disclaimer { margin: 14px auto 6px; }
 #riservata #contenuto p.rooming-disclaimer { color: var(--evid, #C32A1B); }
 
@@ -1021,92 +786,14 @@ html[data-lang="en"] .evidenzia::before, html[data-lang="en"] .rooming-disclaime
 /* sezione spenta dal pannello per quest'area */
 #riservata .ar-sez.spenta { display: none !important; }
 
-/* guida del primo accesso (scripts/area/guida.ts) */
-.app-guida .guida { text-align: center; }
-.app-guida .gd-passo[hidden] { display: none; }
-.app-guida .gd-icona { height: 92px; margin: 2px auto 10px; display: grid; place-items: center; }
-.app-guida .gd-icona img { height: 84px; width: auto; max-width: 140px; object-fit: contain; }
-.app-guida .guida h3 { margin: 0 0 10px; }
-.app-guida .guida p { margin: 0; font-size: 1.05rem; line-height: 1.5; text-align: left; }
-.app-guida .gd-punti { display: flex; gap: 7px; justify-content: center; margin: 18px 0 4px; }
-.app-guida .gd-punti i { width: 9px; height: 9px; border-radius: 50%; background: #cfd2ee; }
-.app-guida .gd-punti i.on { background: var(--blu, #2E3192); width: 22px; border-radius: 6px; }
-.app-guida .gd-barra { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
-.app-guida .gd-barra .ok { margin: 0; flex: 1; }
-.app-guida .gd-sec { border: 0; background: none; font: inherit; font-weight: 700; color: var(--blu, #2E3192); padding: 12px 8px; cursor: pointer; }
-.app-guida .gd-sec[hidden] { display: none; }
-.app-guida.con-bersaglio { background: transparent; }
-.app-guida.scheda-su { place-items: start center; }
-.app-guida .guida { position: relative; z-index: 2; }
-.gd-anello { position: fixed; z-index: 1; border-radius: 16px; pointer-events: none; box-shadow: 0 0 0 4px #ffd21f, 0 0 0 9999px rgba(20, 18, 50, 0.62); opacity: 1; transition: opacity .35s ease; }
-.gd-anello.sfuma { opacity: 0; transition: none; }
-.gd-anello[hidden] { display: none; }
-@media (min-width: 700px) { .app-guida.scheda-su { place-items: center; } }
-
-
-/* Guide (area e accesso): testo centrato; parole importanti in grassetto nel colore dell'area (blu partecipante e accesso, rosso OC, giallo scuro Fee) */
-#guida { --evid: var(--blu, #2E3192); }
-#guida.t-rosso { --evid: var(--rosso, #A32100); }
-#guida.t-giallo { --evid: #8C6B00; }   /* stesso giallo dei titoli dell'area (--tema-titolo) */
-.app-guida .guida p { text-align: center; }
-.app-guida .guida p b { font-weight: 800; color: var(--evid, var(--blu, #2E3192)); }
-
-/* con la guida aperta la pagina può scorrere oltre la fine: l'elemento evidenziato non finisce mai sotto la scheda */
-html.guida-aperta body { padding-bottom: 75vh; }
-
-/* da computer: la scheda sta a destra e la pagina si stringe a sinistra, così non copre mai ciò che si evidenzia */
-@media (min-width: 1440px) {
-  .app-guida#guida { place-items: center end; padding: 0 28px 0 0; }
-  .app-guida#guida .guida { max-width: 370px; margin-left: 0; }   /* tutto a destra, vicino al bordo dello schermo */
-  html.guida-aperta body { padding-bottom: 50vh; }   /* nessun cambio di larghezza: la scheda sta sopra l'area, senza spostarla */
-}
-
 /* Pulsanti in alto nell'area riservata: nel colore dell'area (blu Partecipanti, rosso OC e Staff, giallo Fee Feste) */
 html { --ab: var(--blu); --at: var(--blu); --ax: #fff; }
 html:has(#riservata.t-rosso) { --ab: var(--rosso); --at: var(--rosso); --ax: #fff; }
 html:has(#riservata.t-giallo) { --ab: #F2BE00; --at: #7a5c00; --ax: #3a2800; }
-.top .btn-esci, .top .btn-campana, .top .ar-menu-btn, .top .lingua { border-color: var(--ab); color: var(--at); }
+.top .btn-esci, .top .ar-menu-btn, .top .lingua { border-color: var(--ab); color: var(--at); }
 .top .lingua button { color: var(--at); }
-.top .lingua button[aria-pressed="true"], .top .btn-campana.attiva, .top .ar-menu-btn[aria-expanded="true"] { background: var(--ab); color: var(--ax); }
-.top .btn-esci:hover, .top .btn-campana:hover:not(:disabled) { background: var(--ab); border-color: var(--ab); color: var(--ax); }
-
-/* guida da cellulare: scheda più piccola, al centro dello schermo (l'elemento evidenziato sta sopra) */
-@media (max-width: 1439px) {
-  .app-guida#guida { place-items: center; padding: 12px; }
-  .app-guida#guida .guida { max-width: 330px; padding: 16px 16px 12px; }
-  .app-guida#guida .gd-icona { height: 56px; margin: 0 auto 6px; }
-  .app-guida#guida .gd-icona img { height: 52px; }
-  .app-guida#guida .guida h3 { font-size: 1.2rem; margin-bottom: 6px; }
-  .app-guida#guida .guida p { font-size: 0.92rem; line-height: 1.42; }
-  .app-guida#guida .gd-punti { margin: 10px 0 2px; }
-  .app-guida#guida .gd-barra { margin-top: 8px; }
-  .app-guida#guida .gd-barra .ok { padding: 9px; }
-  .app-guida#guida .gd-sec { padding: 8px 6px; font-size: 0.9rem; }
-}
-
-/* titoli delle schede della guida: nel colore dell'area, più grandi da computer */
-.app-guida#guida .guida h3 { color: var(--evid, var(--blu, #2E3192)); }
-@media (min-width: 1100px) {
-  .app-guida#guida .guida h3 { font-size: 2.2rem; line-height: 1.1; margin-bottom: 14px; }
-  .app-guida#guida .guida p { font-size: 1.12rem; }
-}
-
-/* «Salta» in alto a sinistra della scheda; in basso solo Indietro e Avanti */
-.app-guida .gd-salta-alto { position: absolute; top: 8px; right: 10px; padding: 8px 6px; z-index: 3; }
-.app-guida .gd-barra { justify-content: space-between; }
-
-/* pulsante Help in alto (solo nella pagina di accesso) */
-.top .btn-help { flex: none; background: transparent; border: 2px solid var(--ab, var(--blu)); color: var(--at, var(--blu)); border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
-.top .btn-help:hover { background: var(--ab, var(--blu)); color: var(--ax, #fff); }
-.top .btn-help[hidden] { display: none; }
-
-/* barra di avanzamento al posto dei pallini */
-.app-guida#guida .gd-punti { display: block; height: 7px; border-radius: 7px; background: #e1e3f4; margin: 16px 0 4px; width: 100%; box-sizing: border-box; overflow: hidden; }
-.app-guida#guida .gd-punti i { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--evid, var(--blu, #2E3192)); transition: width .35s ease; }
-@media (max-width: 1099px) {
-  .app-guida#guida .guida h3 { font-size: 2.1rem; line-height: 1.05; }
-  .app-guida#guida .gd-punti { margin: 10px 0 2px; }
-}
+.top .lingua button[aria-pressed="true"], .top .ar-menu-btn[aria-expanded="true"] { background: var(--ab); color: var(--ax); }
+.top .btn-esci:hover { background: var(--ab); border-color: var(--ab); color: var(--ax); }
 
 /* badge direttamente nella sezione: fronte visibile, un tocco lo gira sul retro */
 #sez-badge .badge-box { margin-top: 10px; }
@@ -1116,7 +803,7 @@ html:has(#riservata.t-giallo) { --ab: #F2BE00; --at: #7a5c00; --ax: #3a2800; }
 #sez-badge .badge-hint { color: var(--tema-titolo, var(--blu)); }
 #sez-badge .badge-box[hidden] { display: none; }
 
-/* i pulsanti non hanno mai il cerchio rosso del focus: nella guida niente, altrove un anello giallo solo da tastiera */
+/* focus: niente contorno dentro la guida, anello giallo solo da tastiera altrove */
 .app-guida button:focus, .app-guida button:focus-visible { outline: none; }
 .area button:focus-visible, .top button:focus-visible, .ar-btn:focus-visible { outline: 3px solid var(--giallo); outline-offset: 3px; }
 
@@ -1130,8 +817,9 @@ html:has(#riservata.t-giallo) { --ab: #F2BE00; --at: #7a5c00; --ax: #3a2800; }
 .cal-turno { position: absolute; box-sizing: border-box; overflow: hidden; padding: 2px 3px; background: color-mix(in srgb, var(--tema, var(--rosso)) 16%, #fff); border-left: 3px solid var(--tema, var(--rosso)); border-radius: 5px; font-size: 0.7rem; line-height: 1.15; text-align: left; }
 .cal-turno small { display: block; font-size: 0.62rem; opacity: 0.8; font-variant-numeric: tabular-nums; }
 .cal-turno span { display: block; font-weight: 700; overflow-wrap: anywhere; }
-.cal-turno.in-corso { background: var(--tema, var(--rosso)); color: #fff; }
+
 .cal-turno.finito { opacity: 0.5; }
+.cal-turno.in-corso { background: var(--tema, var(--rosso)); color: #fff; }
 .turni-cal .turni-giorno { text-transform: uppercase; text-align: center; color: var(--tema-titolo, var(--rosso)); font-size: 2.1rem; line-height: 1.1; margin: 0.8em 0 0.3em; letter-spacing: 0.02em; }
 
 /* tendine dei turni: un giorno per tendina, si apre e si chiude toccando */
@@ -1147,6 +835,7 @@ html:has(#riservata.t-giallo) { --ab: #F2BE00; --at: #7a5c00; --ax: #3a2800; }
 /* info del turno toccato nel calendario */
 button.cal-turno { font: inherit; font-size: 0.7rem; line-height: 1.15; color: inherit; cursor: pointer; text-align: left; border-top: 0; border-right: 0; border-bottom: 0; }
 button.cal-turno.in-corso { color: #fff; }
+
 .cal-turno.scelto { box-shadow: 0 0 0 2px var(--tema, var(--rosso)); z-index: 2; }
 .cal-info { position: relative; margin-top: 10px; }
 .cal-info .turni-lista { margin-top: 0; }
@@ -1165,10 +854,10 @@ button.cal-turno.in-corso { color: #fff; }
 
 /* Alloggio e cene (OC e Staff): titoli in maiuscolo, centrati, nel colore dell'area riservata */
 #sez-alloggi-oc .turni-giorno { text-transform: uppercase; text-align: center; color: var(--tema-titolo, var(--rosso)); font-size: 1.5rem; line-height: 1.1; margin: 1em 0 0.3em; letter-spacing: 0.02em; }
+#sez-alloggi-oc .turni-giorno.titolo-cene { font-size: 2.2rem; }
 #sez-alloggi-oc .turni-lista li { border-left-color: var(--tema, var(--rosso)); }
 #sez-alloggi-oc .turni-att { color: var(--tema-titolo, var(--rosso)); }
 /* «Cene» più grande degli altri titoli della sezione */
-#sez-alloggi-oc .turni-giorno.titolo-cene { font-size: 2.2rem; }
 
 /* Pack Fee Feste sotto il nome: titolo nel font di titolo, nel giallo del nome, e «Comprende» più grande */
 #riservata #contenuto .ar-profilo.c-giallo .ar-pacchetti b { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; color: var(--txt); text-shadow: 0 1px 0 rgba(150, 105, 0, 0.35); letter-spacing: 0.01em; }
@@ -1187,40 +876,14 @@ button.cal-turno.in-corso { color: #fff; }
 #riservata #avvisi li.av-link, #riservata #avvisi li[data-vai-url] { cursor: pointer; }
 #riservata #avvisi li.av-link::after, #riservata #avvisi li[data-vai-url]::after { content: "→"; float: right; margin: -1.6em 0 0 0.5em; font-weight: 700; color: var(--tema-titolo, var(--blu)); }
 #riservata #avvisi li.av-link:focus-visible { outline: 3px solid var(--tema, var(--rosso)); outline-offset: 2px; }
+
 .sez-evidenziata { animation: sez-lampo 1.6s ease-out; }
 @keyframes sez-lampo { 0%, 35% { box-shadow: 0 0 0 4px var(--tema, var(--rosso)); } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .sez-evidenziata { animation: none; } }
 
-/* Check-in e check-out: «non ancora fatto» in grigio, «effettuato» in verde */
-.check-stati { list-style: none; margin: 0.8em 0 0; padding: 0; display: grid; gap: 10px; }
-.check-stato { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 14px; border-radius: 14px; font-weight: 700; font-size: 1.15rem; background: #f1ede6; color: #6b6558; }
-.check-icona { width: 1.4em; height: 1.4em; flex: none; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
-.check-stato[data-fatto="si"] { background: #e3f5e8; color: #17703a; }
-.check-stato[data-fatto="si"] .check-icona { background: #17703a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / 80% no-repeat; border-color: #17703a; }
-.check-nota { margin: 0.8em 0 0; font-size: 0.9rem; opacity: 0.8; }
-
-/* ODG dell'Assemblea (dal foglio di Drive): giorni a tendina, orario a sinistra, il punto in corso in evidenza. Il disclaimer è un .evidenzia (regola 12). */
-.odg { width: 100%; margin-bottom: 18px; }
-.odg-agg { margin: 10px 0 0; font-size: 0.9rem; opacity: 0.75; text-align: center; }
-.odg-agg b { text-transform: capitalize; font-variant-numeric: tabular-nums; }
-.odg-lista { list-style: none; margin: 0; padding: 0 12px 12px; text-align: left; }
-.odg-voce { display: grid; grid-template-columns: 4.2em 1fr; gap: 10px; align-items: start; padding: 9px 10px; margin-top: 6px; background: #fff; border-left: 4px solid var(--tema, var(--rosso)); border-radius: 8px; }
-.odg-ora { font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; line-height: 1.25; }
-.odg-prev { display: block; font-size: 0.8rem; font-weight: 400; opacity: 0.6; }   /* l'orario previsto, barrato, sotto quello nuovo */
-.odg-corpo { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
-.odg-arg { font-weight: 700; line-height: 1.3; }
-.odg-corpo small { opacity: 0.75; }
-.odg-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
-.odg-tag { font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--tema, var(--rosso)) 14%, #fff); color: var(--tema-titolo, var(--rosso)); }
-.odg-tag.adesso { background: var(--tema, var(--rosso)); color: #fff; }
-.odg-tag.annullato { background: #e9e3dd; color: #6b5f55; }
-.odg-voce.in-corso { background: color-mix(in srgb, var(--tema, var(--rosso)) 12%, #fff); border-left-width: 8px; }
-.odg-voce.annullata .odg-arg, .odg-voce.annullata .odg-ora { text-decoration: line-through; opacity: 0.55; }
-.odg-sessione { margin: 12px 0 2px; font-weight: 700; color: var(--tema-titolo, var(--rosso)); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.04em; }
-
 /* ---------- Allineamento al design system ESN: aree toccabili di almeno 44 × 44 px (DESIGN.md §7) ----------
    Stesso strato invisibile di sito.css ("Area di tocco"), senza cambiare la grafica. */
-.ar-menu-btn, .test-annulla { position: relative; }
-.ar-menu-btn::before, .test-annulla::before, .app-guida .chiudi-g::before, .cal-chiudi::before, .pw-occhio::before {
+.ar-menu-btn { position: relative; }
+.ar-menu-btn::before, .app-guida .chiudi-g::before, .cal-chiudi::before, .pw-occhio::before {
   content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%;
 }

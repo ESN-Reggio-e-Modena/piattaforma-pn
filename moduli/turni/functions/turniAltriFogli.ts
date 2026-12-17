@@ -11,7 +11,7 @@
 import { chiaveNome } from "../../lib/nomi.js";
 import { compatto, hhmm, minutiDa } from "../../lib/orari.js";
 import { giornoDeiTurni } from "./turni.js";
-import { descrizioneDi, giornoNelTesto, parole, piuGiorni, type Blocco, type Spiegazione } from "./turniBibbia.js";
+import { descrizioneDi, giornoNelTesto, piuGiorni, type Blocco, type Spiegazione } from "./turniBibbia.js";
 
 export const MARGINE_PRIMA = 15, MARGINE_DOPO = 30;
 const nomiIn = (testo: string) => testo.split(",").map((n) => compatto(n)).filter(Boolean);

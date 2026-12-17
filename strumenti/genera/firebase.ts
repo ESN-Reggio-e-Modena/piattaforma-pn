@@ -1,6 +1,6 @@
 // Compone firebase.json, gli indici Firestore e .firebaserc dai manifesti e da edizione/firebase.yaml.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import type { Manifesto } from "./manifesto.js";
 
 export type ConfigFirebase = {

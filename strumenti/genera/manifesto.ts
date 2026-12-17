@@ -11,12 +11,12 @@ const id = z
   .string({ error: "manca l'id del modulo" })
   .regex(/^[a-z][a-z0-9-]*$/, "l'id del modulo può contenere solo lettere minuscole, numeri e trattini");
 const testo = (cosa: string) => z.string({ error: `manca ${cosa}` }).trim().min(1, `manca ${cosa}`);
-const lista = <T extends z.ZodTypeAny>(schema: T, cosa: string) => z.array(schema).default([]);
+const lista = <T extends z.ZodTypeAny>(schema: T) => z.array(schema).default([]);
 
 const schedaPannello = z
   .object({
     nome: testo("il nome della scheda"),
-    ruoli: lista(testo("il ruolo"), "i ruoli").default([]),
+    ruoli: lista(testo("il ruolo")).default([]),
     script: z.string().optional(),
   })
   .strict();
@@ -67,8 +67,8 @@ const schema = z
     categoria: z.enum(["generico", "esempio-2026"], {
       error: "la categoria deve essere «generico» oppure «esempio-2026»",
     }),
-    richiede: lista(id, "le dipendenze"),
-    richiedeGruppi: lista(id, "i gruppi richiesti"),
+    richiede: lista(id),
+    richiedeGruppi: lista(id),
     sezioneArea: z
       .object({
         id,
@@ -90,17 +90,17 @@ const schema = z
     // `indice`: il file che esporta le Function del modulo; senza (`functions: {}`) il modulo porta solo librerie
     functions: z.object({ indice: testo("l'indice delle Functions").optional() }).strict().optional(),
     regole: z.object({ firestore: z.string().optional(), storage: z.string().optional() }).strict().optional(),
-    collezioni: lista(testo("la collezione"), "le collezioni"),
-    campiProfilo: lista(campoProfilo, "i campi del profilo"),
-    ruoli: lista(testo("il ruolo"), "i ruoli"),
-    interruttori: lista(interruttore, "gli interruttori"),
-    linkLive: lista(linkLive, "i link live"),
-    fontiDrive: lista(fonteDrive, "le fonti Drive"),
-    testi: lista(testoModulo, "i testi"),
+    collezioni: lista(testo("la collezione")),
+    campiProfilo: lista(campoProfilo),
+    ruoli: lista(testo("il ruolo")),
+    interruttori: lista(interruttore),
+    linkLive: lista(linkLive),
+    fontiDrive: lista(fonteDrive),
+    testi: lista(testoModulo),
     opzioni: z.record(z.string(), z.unknown()).default({}),
-    indici: lista(z.unknown(), "gli indici"),
-    headerHosting: lista(z.unknown(), "gli header di Hosting"),
-    dipendenzeNpm: lista(testo("la dipendenza"), "le dipendenze npm"),
+    indici: lista(z.unknown()),
+    headerHosting: lista(z.unknown()),
+    dipendenzeNpm: lista(testo("la dipendenza")),
   })
   .strict();
 

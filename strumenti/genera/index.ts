@@ -11,7 +11,7 @@ import { componiImport } from "./importa.js";
 import { componiSito } from "./sito.js";
 import { componiClienti } from "./clienti.js";
 import { assemblaFunctions, controllaFonti } from "./functions.js";
-import { leggiManifesto, trovaManifesti, type Manifesto } from "./manifesto.js";
+import { trovaManifesti, type Manifesto } from "./manifesto.js";
 import { leggiModuliAccesi, risolviModuli } from "./moduli.js";
 import { componiRegistro, scriviRegistroApp } from "./registro.js";
 import { componiRegole, type FrammentoRegole } from "./regole.js";
@@ -20,7 +20,7 @@ import { unisciTesti } from "./testi.js";
 export type OpzioniGenera = { radice?: string; acceso?: string[] | "tutti" | "nessuno" };
 export type EsitoGenera = { acceso: string[] };
 
-const regolaModulo = (radice: string, modulo: Manifesto, tipo: "firestore" | "storage"): FrammentoRegole | null => {
+const regolaModulo = (modulo: Manifesto, tipo: "firestore" | "storage"): FrammentoRegole | null => {
   const file = modulo.regole?.[tipo];
   if (!file) return null;
   const percorso = join(modulo.cartella, file);
@@ -65,11 +65,11 @@ export const genera = (o: OpzioniGenera = {}): EsitoGenera => {
   const storageSorgente = readFileSync(join(radice, "firebase", "storage.rules"), "utf8");
   const firestore = componiRegole(
     firestoreSorgente,
-    moduli.map((m) => regolaModulo(radice, m, "firestore")).filter((f): f is FrammentoRegole => f !== null),
+    moduli.map((m) => regolaModulo(m, "firestore")).filter((f): f is FrammentoRegole => f !== null),
   );
   const storage = componiRegole(
     storageSorgente,
-    moduli.map((m) => regolaModulo(radice, m, "storage")).filter((f): f is FrammentoRegole => f !== null),
+    moduli.map((m) => regolaModulo(m, "storage")).filter((f): f is FrammentoRegole => f !== null),
   );
   for (const modulo of moduli) controllaFunctions(modulo);
   controllaFonti(moduli);

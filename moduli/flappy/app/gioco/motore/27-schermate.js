@@ -301,14 +301,6 @@ function installaInfo(modo) {
   installaModo = modo; assegnaFormOpen(true); assegnaPressed(null); vInstalla.hidden = false;
 }
 function chiudiInstalla() { vInstalla.hidden = true; assegnaFormOpen(false); try { cv.focus({ preventScroll: true }); } catch (e) {} }
-// il tocco sul pulsante basta a far partire la richiesta del browser (non serve altro)
-export function installaGioco() {
-  if (FC.standalone) return;
-  if (FC.haIcona()) installaInfo('presente');
-  else if (FC.incorporato) installaInfo('apri');
-  else if (FC.haPrompt()) FC.installa();
-  else installaInfo('istruzioni');
-}
 function drawHowto() {
   text(tr('COME SI GIOCA', 'HOW TO PLAY'), W / 2, 22, { s: 2, c: '#ffe14d', c2: '#f5a91d' });
   panel(10, 44, 160, 218);

@@ -68,7 +68,7 @@ const sezioneAstro = (id: string) =>
     "",
   ].join("\n");
 
-const leggimi = (id: string, nome: string) =>
+const leggimi = (nome: string) =>
   [
     `# Modulo ${nome}`,
     "",
@@ -105,7 +105,7 @@ export const creaModulo = (radice: string, o: OpzioniModulo): { id: string; cart
   writeFileSync(join(cartella, "modulo.yaml"), manifestoYaml({ id, nome, descrizione, ordine, gruppi }));
   writeFileSync(join(cartella, "testi.yaml"), testiYaml(id, nome));
   writeFileSync(join(cartella, "app", "Sezione.astro"), sezioneAstro(id));
-  writeFileSync(join(cartella, "LEGGIMI.md"), leggimi(id, nome));
+  writeFileSync(join(cartella, "LEGGIMI.md"), leggimi(nome));
   return { id, cartella };
 };
 

@@ -1,5 +1,5 @@
 // Genera le costanti dei gruppi da edizione/gruppi.yaml: app e Functions leggono le stesse.
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { leggiEdizione } from "./edizione.js";
 

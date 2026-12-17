@@ -42,21 +42,19 @@
   .fc-msg { min-height: 1.3em; margin-top: 8px !important; font-weight: 700; color: #c0392b; }
   .fc-msg.ok { color: #2e7d32; }
   .fc-azioni { display: flex; gap: 10px; margin-top: 8px; }
-  .fc-azioni button, .fc-lingue button {
+  .fc-azioni button {
     flex: 1; padding: 9px 6px; cursor: pointer; text-transform: uppercase;
     font: 700 14px ui-monospace, "Cascadia Mono", Menlo, Consolas, "Courier New", monospace;
     letter-spacing: .2px; color: #3a2108; background: #fff; border: 3px solid #2b1a0d; border-radius: 0;
     box-shadow: 0 3px 0 #2b1a0d;
   }
   .fc-azioni .fc-si { background: #ffd23f; }
-  .fc-azioni button:active, .fc-lingue button:active { transform: translateY(2px); box-shadow: 0 1px 0 #2b1a0d; }
+  .fc-azioni button:active { transform: translateY(2px); box-shadow: 0 1px 0 #2b1a0d; }
   .fc-azioni button:disabled { opacity: .55; cursor: default; }
-  .fc-nota { margin-top: 10px !important; font-size: 12px; color: #7a4a14; }
+
   .fc-check { display:flex !important; align-items:flex-start; gap:10px; margin:14px 0 8px !important; font-weight:700; line-height:1.45; }
   .fc-check input { width:20px; height:20px; flex:none; margin:1px 0 0; accent-color:#2e7d32; }
-  .fc-lingue { display:flex; justify-content:flex-end; gap:6px; margin-bottom:8px; }
-  .fc-lingue button { flex:0 0 auto; padding:4px 9px; font-size:12px; }
-  .fc-lingue button.attiva { background:#2e3192; color:#fff; }
+
   .fc-card .fc-copy { max-height:42vh; overflow:auto; padding-right:4px; }
   .fc-card .fc-copy p { margin:0 0 9px; }
   .fc-card .fc-copy-evento { padding:8px; background:#ffe6a4; border:2px solid #c69a55; font-size:12px; line-height:1.4; }

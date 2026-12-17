@@ -3,8 +3,6 @@
 import { z } from "zod";
 import { giorniEvento } from "./lib/date";
 
-export const GRUPPI = ["oc", "fee", "partecipante"] as const;
-
 const nonVuoto = (cosa: string) => z.string({ error: `manca ${cosa}` }).trim().min(1, `manca ${cosa}`);
 
 /** Un testo in due lingue. Può contenere solo HTML semplice (<strong>, <b>, <em>, <i>, <br>, <a>). */
@@ -37,20 +35,6 @@ export const programma = z.object({
 }).strict();
 export type Programma = z.infer<typeof programma>;
 
-/** Formato strutturato delle sezioni dell'area (non usato: l'area è portata 1:1 dalla vecchia versione, i testi stanno in area.yaml come `testi`). */
-export const area = z.array(z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/, "l'id può contenere solo lettere minuscole, numeri e trattini"),
-  titolo: testo,
-  testo: testo.optional(),
-  immagine: z.string().optional(),
-  pulsante: testo.optional(),
-  link: https.optional(),
-  file: z.string().regex(/^[\w.-]+\.pdf$/, "il file deve essere un PDF in comunicazione/materiali").optional(),
-  visibileA: z.array(z.enum(GRUPPI, { error: "visibileA accetta solo oc, fee, partecipante" })).min(1, "visibileA non può essere vuoto"),
-  inArrivo: z.boolean().optional(),
-}).strict());
-export type SezioneArea = z.infer<typeof area>[number];
-
 export const accesso = z.object({
   versioneInformativa: nonVuoto("la versione dell'informativa"),
   testi,
@@ -63,7 +47,7 @@ export const hotel = z.array(z.object({ nome: nonVuoto("il nome dell'hotel"), in
 export const colori = z.record(z.string().regex(/^[a-z-]+$/), z.string().regex(/^#[0-9A-Fa-f]{6}$/, "il colore deve essere nel formato #RRGGBB"));
 
 /** Quale schema usare per ogni file (percorso relativo a comunicazione/contenuti). Gli altri sono `testi`. */
-export const SCHEMI: Record<string, z.ZodType> = {
+const SCHEMI: Record<string, z.ZodType> = {
   "programma.yaml": programma,
   "accesso.yaml": accesso,
   "sigle.yaml": sigle,
