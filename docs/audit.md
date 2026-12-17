@@ -13,9 +13,9 @@ Stessi comandi prima e dopo. Copertura misurata con `@vitest/coverage-v8` (aggiu
 | `npm run valida` | 0, 3 s | 0, 1 s |
 | `npm run tipi` | 0, 2 s | 0, 1 s |
 | `npm run build` | 0, 4 s | 0, 2 s (5 pagine) |
-| `npm test` | 0, 55 s, 120 + 192 + 125 test | 0, 20 s, 120 + 222 + 147 test |
+| `npm test` | 0, 55 s, functions 120 + strumenti 192 + app 125 test (più 25 di regole Firestore) | 0, 20 s, functions 120 + strumenti 222 + app 147 test (più 25 di regole Firestore) |
 | `npm run test:moduli` | 0, 53 s, 234 + 31 test | 0, 17 s, 234 + 31 test |
-| Copertura functions / strumenti / app (statements) | 77,76 % / 90,64 % / 97,27 % | 77,76 % (invariata) / 90,77 % / 97,35 %: nessuna scende (rami degli strumenti 81,38 → 81,50 %; il corpo di `descriviOverflow` gira dentro Chromium e la copertura di Node non lo vede: è escluso con `v8 ignore` e provato da `strumenti/test/a11y.test.ts`) |
+| Copertura functions / strumenti / app (statements) | 77,76 % / 90,64 % / 97,27 % | 77,76 % (invariata) / 90,77 % / 97,35 %: nessuna scende (rami degli strumenti 81,38 → 81,50 %; il corpo di `descriviOverflow` gira dentro Chromium e la copertura di Node non lo vede: è escluso con `v8 ignore` e provato da `strumenti/test/a11y.test.ts` solo dove un Chromium è già in cache: su una macchina senza, i 4 test «in un browser vero» si saltano, e così nella CI, che non lo installa) |
 | `npm run a11y` | non esisteva; a mano: 6 violazioni serious nel profilo neutro | 0 serious/critical, 0 scorrimenti orizzontali, 5 schermate dichiarate non provate (vedi sotto), codice 0 in 59 s |
 
 ## Modularità
@@ -44,7 +44,7 @@ Il codice è già diviso in moduli (`moduli/`) e configurato in `edizione/`. Un 
 | Importante | `app/src/styles/area.css:717` | A 360 px il pulsante del menu dell'area non aveva nome per lo screen reader (`button-name`) | Risolto in `8643f3c`: `app/test/design.test.ts` e `npm run a11y` |
 | Importante | `app/src/styles/area.css:279` | Giallo delle Fee Feste con contrasto 1,9:1 (titoli, cifre, grassetto): `color-contrast` | Risolto in `8643f3c`: ora `#8C6B00`, almeno 4,5:1 |
 | Importante | `app/src/styles/area.css:999` | Testo degli avvisi evidenziati nell'area gialla (`--evid` `#B07F00`) con contrasto 3,3:1 sul riquadro; il controllo automatico non lo vedeva | Risolto: ora `#7F6100`, almeno 5,1:1; `app/test/design.test.ts` |
-| Importante | `strumenti/lib/a11y.ts` (`descriviOverflow`) | `overflow-x: hidden` su `.area` nascondeva la barra: un blocco largo tagliato passava come verde | Risolto: ora si guarda ogni elemento; `strumenti/test/a11y.test.ts` (prova con Chromium vero) |
+| Importante | `strumenti/lib/a11y.ts` (`descriviOverflow`) | `overflow-x: hidden` su `.area` nascondeva la barra: un blocco largo tagliato passava come verde | Risolto: ora si guarda ogni elemento; `strumenti/test/a11y.test.ts` (prova con Chromium vero, saltata dove non c'è: non gira nella CI) |
 | Importante | `app/src/styles/area.css:72,75` | A 360 px nome e titoli di sezione con una parola lunga («Partecipante», «Accommodation») uscivano dalla colonna e venivano tagliati | Risolto: `overflow-wrap: anywhere`; `app/test/design.test.ts` |
 | Importante | `moduli/social/app/biglietto.ts:28` | Il nome accessibile del biglietto non conteneva il nome scritto sopra (WCAG 2.5.3) | Risolto in `8643f3c`: `app/test/biglietto.test.ts` |
 | Minore | `app/src/pages/admin.astro:19` | axe: `page-has-heading-one` (moderate) sul pannello (entrambi i profili): l'unico `<h1>` è dentro `#login`, nascosto dopo l'accesso | Aperto |
@@ -81,8 +81,8 @@ Aperti e non toccati: i tre rilievi minori sopra, i 13 avvisi moderati e le due 
 | Install, build, tipi, validatore a 0 | Verde | Tabella «Baseline e confronto» |
 | Lint a 0 | Non applicabile | ESLint non installato (vedi sopra) |
 | Test a 0, copertura non inferiore | Verde | Tabella «Baseline e confronto» |
-| Accessibilità: 0 serious/critical | Verde nei profili provati | `npm run a11y`; non provate: `/gioco` (profilo neutro), consenso al primo accesso, scelta della password; 2 moderate aperte |
-| Responsive 360, 768, 1280 px | Verde nei profili provati | `npm run a11y`: pagina e singoli elementi non escono a destra; testo tagliato in altezza non verificato |
+| Accessibilità: 0 serious/critical | Verde nei profili provati | `npm run a11y` (a mano: la CI non lo esegue); non provate: `/gioco` (profilo neutro), consenso al primo accesso, scelta della password; 2 moderate aperte |
+| Responsive 360, 768, 1280 px | Verde nei profili provati | `npm run a11y` (a mano: la CI non lo esegue): pagina e singoli elementi non escono a destra; testo tagliato in altezza non verificato |
 | Gestione degli errori | Parziale | Un errore fuorviante corretto; un annuncio meno urgente aperto |
 | Dipendenze senza avvisi gravi | Parziale | 0 gravi; 13 moderati aperti |
 | `AGENTS.md` con comandi, mappa, convenzioni, due procedure | Verde | `strumenti/test/documentazione.test.ts`; procedure provate in una copia |
