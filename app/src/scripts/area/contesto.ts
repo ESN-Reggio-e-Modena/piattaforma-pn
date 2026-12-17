@@ -3,9 +3,13 @@
 import type { Programma } from "../../schemi";
 
 export type Testo = { it: string; en: string };
-export const dati = JSON.parse(document.getElementById("dati-pagina")!.textContent!) as {
-  testi: Record<string, Testo>; versioneInformativa: string; programma: Programma["giorni"];
-};
+type DatiPagina = { testi: Record<string, Testo>; versioneInformativa: string; programma: Programma["giorni"] };
+// Il pannello /admin importa i moduli accesi (che a loro volta importano questo file) e lì #dati-pagina non esiste:
+// si legge solo se c'è, così importare gli aiutanti dell'area fuori dall'area non fa errori.
+const sorgenteDati = document.getElementById("dati-pagina")?.textContent;
+export const dati: DatiPagina = sorgenteDati
+  ? (JSON.parse(sorgenteDati) as DatiPagina)
+  : { testi: {}, versioneInformativa: "", programma: [] };
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const en = () => document.documentElement.getAttribute("data-lang") === "en";
 export const testo = (k: string) => (dati.testi[k] ? (en() ? dati.testi[k].en : dati.testi[k].it) : k).replace(/<[^>]*>/g, "");
