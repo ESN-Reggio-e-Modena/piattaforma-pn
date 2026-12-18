@@ -7,7 +7,7 @@ const stessa = (t: { it: string; en: string }) => t.it === t.en;
 ---
 <div class="giorni">
   {giorni.map((g, i) => (
-    <article class="giorno" id={`giorno-${i + 1}`} data-giorno={i + 1}>
+    <article class="giorno" id={`giorno-${i + 1}`}>
       <span class="wd"><span class="it" set:html={g.giorno.it} /><span class="en" lang="en" set:html={g.giorno.en} /></span><span class="num">{Number(g.data.slice(8))}</span><span class="mese"><span class="it" set:html={g.mese.it} /><span class="en" lang="en" set:html={g.mese.en} /></span>
       <ul class="orari">
         {g.voci.map((v) => {

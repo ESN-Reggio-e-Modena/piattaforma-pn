@@ -38,6 +38,12 @@ describe("testi", () => {
     expect(chiaviNonUsate(testi, ['const x = t("area.yaml", "usata");'])).toEqual(["nonUsata"]);
   });
 
+  it("riconosce le chiavi costruite con un pezzo di template", () => {
+    const testi = { "colazione-sab": {}, "pacchetto-pre-1": {}, altra: {} };
+    const sorgenti = ["const k = `colazione-${giorno}`;", "const p = `pacchetto-${codice}`;"];
+    expect(chiaviNonUsate(testi, sorgenti)).toEqual(["altra"]);
+  });
+
   it("rifiuta un testi.yaml che non è una mappa", () => {
     const radice = creaRadiceFinta();
     writeFileSync(join(radice, "moduli", "prova", "testi.yaml"), "- non\n- una mappa\n");

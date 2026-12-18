@@ -4,7 +4,6 @@
 // avvia Firebase una seconda volta. Aperto da solo (app sulla Home) carica il modulo dati e fa l'accesso da sé.
 // FC contiene: la rete (FC.api), i valori del gioco (FC.config, da moduli/flappy/functions/lib/flappyConfig.ts) e la fisica pura (FC.fisica).
 import { AMBIENTE } from "../lib/config";
-import { indirizzoNelBrowser } from "../lib/apriNelBrowser";
 import { FISICA, TOUR_COLONNE } from "../../../moduli/flappy/functions/lib/flappyConfig.js";
 import { cadutaVerticale, velocita } from "../../../moduli/flappy/functions/lib/flappyFisica.js";
 import { linguaEreditata, type PonteArea } from "../../../moduli/flappy/app/gioco/accesso";
@@ -42,15 +41,11 @@ const crea = (uid: string, isAdmin: boolean, creaApi: CreaApi) => {
     debug: AMBIENTE === "locale",
     /** già aperto dalla Home (app installata)? */
     standalone: NELLA_HOME,
-    /** dentro l'area, a tutto schermo: lì il browser non offre l'installazione */
-    incorporato: window.parent !== window,
     /** arrivati dal pulsante «aggiungi alla Home» dell'area */
     apriInstalla: new URLSearchParams(location.search).get("installa") === "1",
     haPrompt: () => promptInstalla !== null,
     /** il browser dice che il gioco è già installato (si apre dall'icona, non c'è altro da aggiungere) */
     haIcona: () => giaInstallato,
-    /** apre la pagina per aggiungere il gioco nel browser vero (quando ci si trova dentro l'app della PN) */
-    apriNelBrowser: () => { location.href = indirizzoNelBrowser("/gioco?installa=1"); },
     installa: async (): Promise<string> => {
       const p = promptInstalla;
       if (!p) return "no";

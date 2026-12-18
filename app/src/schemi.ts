@@ -15,7 +15,7 @@ export type Testo = z.infer<typeof testo>;
 const https = z.string().regex(/^https:\/\/\S+$/, "il link deve iniziare con https://");
 const ora = z.string().regex(/^([01]?\d|2[0-3]):[0-5]\d$/, "l'orario deve essere nel formato HH:MM");
 
-/** File generico: chiave → testo IT/EN (home, conferenza, città, oc, …). */
+/** File generico: chiave → testo IT/EN (home.yaml, area.yaml, …). */
 export const testi = z.record(z.string(), testo);
 
 export const programma = z.object({

@@ -1,4 +1,4 @@
-// Effetti dell'area (aggiungi alla Home, canarino).
+// Effetti dell'area: installazione dell'app con la sua guida, ricerca nelle sigle e scelta della lingua.
   (function () {
     var sez = document.getElementById("app-home"); if (!sez) return;
     var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;

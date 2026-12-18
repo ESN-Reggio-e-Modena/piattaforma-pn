@@ -272,16 +272,13 @@ function drawSettings() {
 }
 // Aggiungi il gioco alla schermata Home (app installabile). Il pulsante sta nell'area riservata (sotto «Gioca»), non nel gioco:
 // porta qui con ?installa=1 e questa finestra parte da sola dopo la schermata iniziale.
-// FC (scripts/gioco.ts) sa se siamo già nella Home (standalone), se il browser offre l'installazione (haPrompt/installa)
-// e se il gioco è dentro l'area a tutto schermo (incorporato): lì l'installazione non è possibile, si apre prima la pagina intera.
+// FC (scripts/gioco.ts) sa se siamo già nella Home (standalone) e se il browser offre l'installazione (haPrompt/installa).
 let vInstalla, tInstallaTit, tInstallaTesto, bInstallaOk;
 let installaModo = 'istruzioni';
 function installaInfo(modo) {
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const passi = l => '<ol class="fc-passi">' + l.map(x => '<li>' + x + '</li>').join('') + '</ol>';
   const testi = {
-    apri: tr('Per aggiungere il gioco alla schermata Home serve aprirlo in una pagina intera.', 'To add the game to your Home Screen it has to be opened on a full page.'),
-    browser: tr("Sei nell'app della PN: da qui il telefono non può aggiungere un'altra app. Apri il gioco nel browser e aggiungilo da lì.", 'You are in the PN app: from here your phone cannot add another app. Open the game in the browser and add it from there.'),
     presente: tr("Flappy Canary è già installato su questo telefono: aprilo dall'icona nella schermata Home (o tra le tue app).", 'Flappy Canary is already installed on this phone: open it from the icon on your home screen (or in your apps).'),
     prompt: tr('Aggiungi Flappy Canary alla schermata Home per giocare con un solo tocco.', 'Add Flappy Canary to your Home Screen to play with a single tap.'),
     istruzioni: ios
@@ -297,7 +294,7 @@ function installaInfo(modo) {
         : tr('Dal menu del browser, o dall\'icona nella barra dell\'indirizzo, scegli «Installa Flappy Canary». Dal cellulare è più comodo: apri questa pagina e tocca di nuovo «Aggiungi alla Home».', 'From the browser menu, or the icon in the address bar, choose “Install Flappy Canary”. It is easier from your phone: open this page there and tap “Add to Home” again.')
   };
   tInstallaTit.textContent = tr('AGGIUNGI ALLA HOME', 'ADD TO HOME SCREEN'); tInstallaTesto.innerHTML = testi[modo];
-  bInstallaOk.textContent = modo === 'browser' ? tr('Apri nel browser', 'Open in browser') : modo === 'apri' ? tr('Apri', 'Open') : modo === 'prompt' ? tr('Aggiungi', 'Add') : tr('Ho capito', 'Got it');
+  bInstallaOk.textContent = modo === 'prompt' ? tr('Aggiungi', 'Add') : tr('Ho capito', 'Got it');
   installaModo = modo; assegnaFormOpen(true); assegnaPressed(null); vInstalla.hidden = false;
 }
 function chiudiInstalla() { vInstalla.hidden = true; assegnaFormOpen(false); try { cv.focus({ preventScroll: true }); } catch (e) {} }
@@ -413,9 +410,7 @@ export function iniziaSchermate() {
   bInstallaOk = document.getElementById('fc-i-ok');
   bInstallaOk.addEventListener('click', () => {
     const modo = installaModo; chiudiInstalla();
-    if (modo === 'apri') { try { window.top.location.href = '/gioco?installa=1'; } catch (e) { window.open('/gioco?installa=1', '_top'); } }
-    else if (modo === 'prompt') FC.installa();
-    else if (modo === 'browser') FC.apriNelBrowser();
+    if (modo === 'prompt') FC.installa();
   });
   vInstalla.addEventListener('pointerdown', e => { if (e.target === vInstalla) chiudiInstalla(); });
   vInstalla.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') chiudiInstalla(); });

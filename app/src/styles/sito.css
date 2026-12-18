@@ -126,7 +126,6 @@ b, strong { color: var(--blu); }
 .orari .att { color: var(--blu); font-size: 1.05rem; text-decoration: none; }
 .orari a.att { font-weight: 700; text-decoration: underline; text-decoration-color: var(--giallo); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .orari a.att:hover { color: var(--rosso); }
-.giorno.oggi { box-shadow: 0 0 0 5px var(--rosso), 0 18px 40px rgba(10, 10, 60, 0.35); translate: 0 -6px; }
 
 @media (max-width: 760px) { .giorni { grid-template-columns: 1fr; } }
 

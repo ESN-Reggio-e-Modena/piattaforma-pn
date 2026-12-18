@@ -71,6 +71,8 @@ export const unisciTesti = (o: {
 /** Chiavi di area.yaml che nessun sorgente dell'app o dei moduli cita. */
 export const chiaviNonUsate = (testi: Record<string, unknown>, sorgenti: string[]): string[] => {
   const citata = (sorgente: string, chiave: string) =>
-    sorgente.includes(`"${chiave}"`) || sorgente.includes(`'${chiave}'`) || sorgente.includes(`\`${chiave}\``);
+    sorgente.includes(`"${chiave}"`) || sorgente.includes(`'${chiave}'`) || sorgente.includes(`\`${chiave}\``) ||
+    // chiave costruita da un pezzo di template: `colazione-${giorno}`, `pacchetto-${codice}`
+    [...sorgente.matchAll(/`([^`$]*)\$\{/g)].some((m) => m[1]!.endsWith("-") && chiave.startsWith(m[1]!));
   return Object.keys(testi).filter((chiave) => !sorgenti.some((s) => citata(s, chiave)));
 };

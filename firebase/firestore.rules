@@ -41,7 +41,7 @@ service cloud.firestore {
     }
 
     // Flappy Canary: lo stato e la classifica li leggono i giocatori (chi ha accesso all'area), li scrivono solo le Functions.
-    // La classifica si legge solo se l'admin l'ha resa visibile. Nomi, partite in corso, iscritti push e chiavi: chiusi del tutto.
+    // La classifica si legge solo se l'admin l'ha resa visibile. Nomi, partite in corso e chiavi: chiusi del tutto.
     function admingioco() { return ruolo('comunicazione') || ruolo('organizzatore') || ruolo('dev'); }
     match /flappy/impostazioni {
       allow read: if iscritto() || admingioco();

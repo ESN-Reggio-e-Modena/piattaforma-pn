@@ -16,7 +16,7 @@ export const fileProtetto = async (percorso: string, cacheNome?: string, aggiorn
     try {
       const vecchio = await (await caches.open(cacheNome)).match(chiaveCache);
       if (vecchio) {
-        // un documento che l'organizzazione ha sostituito (e di cui è arrivata la notifica) si riscarica: la copia in cache non basta
+        // un documento che l'organizzazione ha sostituito (la versione è cambiata) si riscarica: la copia in cache non basta
         if (controllaVersione && navigator.onLine) {
           const nuova = await versione().catch(() => null);
           if (nuova && vecchio.headers.get("x-versione") !== nuova) return scarica();

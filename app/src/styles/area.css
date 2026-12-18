@@ -211,7 +211,7 @@
 .btn-esci { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-left: auto; background: #fff; color: var(--rosso); border: 2px solid var(--rosso); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
 .btn-esci:hover { background: var(--rosso); color: #fff; }
 .btn-esci + .btn-torna { margin-left: 0; }
-@media (max-width: 520px) { .btn-esci, .btn-torna { padding: 6px 10px; font-size: 0.75rem; } .btn-torna .lungo { display: none; } }
+@media (max-width: 520px) { .btn-esci, .btn-torna { padding: 6px 10px; font-size: 0.75rem; } }
 /* v5 */
 
 .busta { width: 100% !important; max-width: 580px; }
@@ -289,7 +289,7 @@
 .intoll-riga { font-size: 1.15rem; }
 .intoll-riga b { color: var(--tema-titolo, var(--blu)); }
 
-@media (max-width: 600px) {  .sigle-tab { font-size: 0.88rem; } }
+@media (max-width: 600px) { .sigle-tab { font-size: 0.88rem; } }
 
 /* sigle: chiuse finché non si tocca l'icona */
 details.sigle { padding: 0 !important; overflow: hidden; }
@@ -461,10 +461,6 @@ html.flappy-aperto { overflow: hidden; }
   .ar-sez.ar-larga#sez-codice { max-width: 1000px; }
   #sez-codice .ar-griglia { grid-auto-columns: minmax(0, 300px); justify-content: center !important; gap: 18px; }
 }
-
-/* pulsante secondario (contorno): «Aggiungi il gioco alla Home» sotto «Gioca», nel colore della pagina */
-
-   /* giallo su bianco non si legge: testo blu */
 
 /* tutti i box bianchi dell'area hanno la stessa larghezza; i paragrafi si adattano e restano centrati */
 .ar-sez.pann, .ar-sez.pann.ar-larga, .ar-sez.ar-larga { max-width: 1000px; width: 100%; box-sizing: border-box; margin-left: auto; margin-right: auto; }
@@ -660,10 +656,13 @@ html.flappy-aperto { overflow: hidden; }
 #riservata[class*="t-"] { --tema-grassetto: var(--tema-titolo); }
 #riservata.t-giallo { --tema-grassetto: #8C6B00; }
 
+#riservata[class*="t-"] #contenuto :is(b, strong):not(:is(button, .ar-btn, .ar-cat, .badge-box, table thead) *) { color: var(--tema-grassetto); }
+
 /* Box del tema della festa nel colore dell'area (non sempre rosso) */
 #riservata .tema-festa { border-top-color: var(--tema, var(--rosso)); }
 #riservata .tema-festa .tema-nome { color: var(--tema-titolo, var(--rosso)); }
 /* Testo normale dei paragrafi sempre nero (i grassetti hanno il colore dell'area) */
+#riservata #contenuto p:not(.ar-sez-esn, .ar-cat) { color: #161616; }
 
 .tema-elenco { list-style: disc outside !important; text-align: left; max-width: 32em; margin: 12px auto 0; padding-left: 1.3em; display: grid; gap: 8px; color: #161616; }
 .tema-elenco li { display: list-item !important; list-style: inherit !important; }
@@ -691,9 +690,7 @@ html.flappy-aperto { overflow: hidden; }
 .biglietto-nota { font-size: 0.9rem; line-height: 1.4; max-width: 34em; }
 .biglietto-nota[hidden] { display: none; }
 
-/* Info su luogo e orario della serata di sabato, sotto il tema della festa */
-
-/* Social Programme: sezione fissa con i due giorni */
+/* Giorno della serata (Pre, Post, Pranzo, Social) sopra il tema */
 
 .tema-giorno { margin: 0 auto 4px !important; max-width: none !important; width: 100%; text-align: center; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; color: #161616; opacity: 0.7; }
 .tema-festa + .tema-festa { margin-top: 14px; }

@@ -260,7 +260,7 @@ const apriArea = async (u: User, gruppo: string, claims: Record<string, unknown>
   anteprimaAperta = false;
   vista("area"); window.scrollTo(0, 0); // il badge arriva dopo, senza bloccare
   costruisciMenu();
-  avviaVaiAllaSezione(); vaiAllaSezioneDelLink();   // toccando una notifica o un avviso si arriva alla sezione
+  avviaVaiAllaSezione(); vaiAllaSezioneDelLink();   // toccando un avviso o aprendo /area#sez-… si arriva alla sezione
 
   void caricaBadge(p, gruppo);
 };

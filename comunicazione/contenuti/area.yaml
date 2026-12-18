@@ -30,9 +30,6 @@ dove-dormire-in-citta:
     partecipanti e contatti utili."
   en: "Where to stay in the city: partner hotels, discounts for participants
     and useful contacts."
-sconti-hotel-mappa:
-  it: "Gli hotel con gli sconti sono indicati con l'icona {icona-sconto}."
-  en: "Hotels with discounts are marked with the {icona-sconto} icon."
 apri-gli-sconti-hotel:
   it: Apri gli Sconti Hotel
   en: Open the Hotel Discounts
@@ -42,9 +39,6 @@ intolleranze:
 preferenze-alimentari:
   it: "Preferenze alimentari:"
   en: "Dietary requirements:"
-in-arrivo:
-  it: In arrivo
-  en: Coming soon
 luoghi-orari-consigli-e-tutto:
   it: "La guida per vivere la PN al meglio: i luoghi degli eventi e come
     raggiungerli, gli orari, come muoversi in città e tanti consigli utili.
@@ -53,9 +47,6 @@ luoghi-orari-consigli-e-tutto:
   en: "The guide to making the most of the PN: where the events are and how to get
     there, times, getting around the city and plenty of useful tips. Keep
     it at hand during the three days: it answers almost every question."
-apri-la-survival-guide:
-  it: Apri la Survival Guide
-  en: Open the Survival Guide
 qui-troverai-il-file-con:
   it: "Qui trovi in quale hotel dormi, il numero della tua camera e con chi la
     condividi; sotto, il file con l'organizzazione di tutte le stanze."
@@ -67,9 +58,6 @@ rooming-nessun-cambio:
 gli-hotel:
   it: Gli hotel
   en: The hotels
-gli-hotel-sono-i-segnaposto:
-  it: "L'elenco degli hotel con i link sarà disponibile qui a breve."
-  en: "The list of hotels with links will be available here soon."
 trasporti-a-more:
   it: Trasporti
   en: Getting around
@@ -111,22 +99,6 @@ flappy-testo:
   en: "Play with the PN canary and discover Modena on your phone, between one
     session and the next.<br><b>There will be prizes for the top 3 on the
     leaderboard at the end of the 3 days of the event!</b>"
-flappy-notifica-titolo:
-  it: Flappy Canary è di nuovo attivo!
-  en: Flappy Canary is back!
-flappy-notifica-testo:
-  it: "Il canarino si è svegliato: torna a volare su Modena."
-  en: "The canary is awake: come and fly over Modena again."
-flappy-notifica-ora:
-  it: ora
-  en: now
-flappy-assemblea:
-  it: "<b>Durante l'Assemblea Generale il gioco non sarà
-    disponibile.</b><br>Quando torna disponibile arriverà una notifica: attivale
-    dal gioco (Impostazioni) per riceverla."
-  en: "<b>The game will not be available during the General Assembly.</b><br>You
-    will get a notification when it is back: turn notifications on in the game
-    (Settings) to receive it."
 menu-sezioni:
   it: Sezioni
   en: Sections
@@ -292,9 +264,6 @@ colazione-sab:
 colazione-dom:
   it: Colazione di domenica
   en: Sunday breakfast
-badge-attesa:
-  it: Il tuo badge sarà disponibile a breve
-  en: Your badge will be available soon
 # --- Bozze del 24/11 per le novità R17–R20 (testi di Claude, da rivedere dal WG Comunicazione) ---
 turni:
   it: I miei turni
@@ -398,21 +367,6 @@ contatti-titolo:
 contatti-intro:
   it: Hai bisogno di aiuto durante la PN? Scrivi agli organizzatori.
   en: Need help during the PN? Write to the organisers.
-ruolo-capo-oc:
-  it: Capo OC
-  en: Head of OC
-ruolo-vice-capo-oc:
-  it: Vice capo OC
-  en: Deputy head of OC
-ruolo-safe-team:
-  it: Safe team
-  en: Safe team
-scrivimi-su-whatsapp:
-  it: Scrivimi su WhatsApp
-  en: Message me on WhatsApp
-chiama:
-  it: Chiama
-  en: Call
 flappy-home:
   it: Aggiungi il gioco alla Home
   en: Add the game to your Home Screen
@@ -424,11 +378,6 @@ flappy-home-copiato:
 social-titolo:
   it: Social Programme
   en: Social Programme
-social-intro:
-  it: 'Controlla questa sezione <b>venerdì e sabato</b> per avere tutte le info:
-    temi delle feste, info utili e turni delle navette.'
-  en: 'Check this section on <b>Friday and Saturday</b> for all the info: party
-    themes, useful info and shuttle times.'
 tema-ven-giorno:
   it: Venerdì 11 dicembre
   en: Friday 11 December
@@ -585,12 +534,6 @@ opz-info2:
 opz-contatto:
   it: "Per info sull'OFF scrivi o chiama:"
   en: "For info about OFF, write or call:"
-ruolo-membro-wg-social:
-  it: Membro WG Social Programme
-  en: Social Programme WG member
-opz-whatsapp:
-  it: Scrivi su WhatsApp
-  en: Write on WhatsApp
 opz-pulsante:
   it: Pre tesseramento OFF
   en: OFF pre-membership form
@@ -652,9 +595,6 @@ pre-embassy-testo:
     scelta</b>."
   en: "Includes access to the <b>all-you-can-eat buffet</b> and <b>a drink of your
     choice</b>."
-ruolo-capo-wg-prepost:
-  it: Capo WG Pre-Post e Logistica
-  en: Pre-Post and Logistics WG leader
 post-contatto:
   it: "Per info sul Post scrivi o chiama:"
   en: "For info about the Post, write or call:"
@@ -802,27 +742,15 @@ checkin-info-fee:
     organizzatori."
   en: "<b>Fee Feste check-in</b> — time and location will be published here by
     the organisers."
-ruolo-checkin:
-  it: Referente per il check-in
-  en: Check-in contact
 checkin-info-hotel:
   it: "<b>Check-in hotel:</b> le istruzioni per l'hotel saranno pubblicate qui."
   en: "<b>Hotel check-in:</b> hotel instructions will be published here."
-checkin-nota:
-  it: "Lo stato si aggiorna da solo quando l'OC approva il tuo check-in."
-  en: "The status updates by itself when the OC approves your check-in."
 checkin-welcome-kit:
   it: "<b>Welcome kit:</b> cosa contiene e come si ritira al check-in."
   en: "<b>Welcome kit:</b> what is inside and how to collect it at check-in."
 checkin-welcome-kit-apri:
   it: "Apri la spiegazione del welcome kit"
   en: "Open the welcome kit guide"
-checkin-in-no:
-  it: Check-in non ancora fatto
-  en: Check-in not done yet
-checkin-in-si:
-  it: Check-in effettuato
-  en: Check-in done
 navetta-titolo:
   it: La tua navetta
   en: Your shuttle
@@ -850,9 +778,6 @@ navetta-gruppo:
 navetta-responsabili:
   it: OC a bordo
   en: OC on board
-navetta-ritorni:
-  it: Navette di ritorno
-  en: Return shuttles
 navetta-ritorni-nota:
   it: Le navette di ritorno partono a riempimento. Gli orari li comunichiamo sul
     gruppo.
